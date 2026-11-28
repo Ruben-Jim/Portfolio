@@ -37,7 +37,15 @@
     .brand span { color: var(--gold); }
     .nav a.back { color: var(--muted); text-decoration: none; font-size: 14px; }
     .nav a.back:hover { color: var(--text); }
-    main { padding: 56px 0 80px; }
+    main.wrap { padding-top: 56px; padding-bottom: 80px; }
+    /* One kit: a wide feature card (screenshot left, details right). Two or more: the grid. */
+    @media (min-width: 760px) {
+      .kits:has(> .kit:only-child) { grid-template-columns: 1fr; }
+      .kit:only-child { flex-direction: row; align-items: stretch; }
+      .kit:only-child img { width: 58%; aspect-ratio: 16 / 10; border-bottom: 0; border-right: 1px solid var(--line); }
+      .kit:only-child .kit-body { align-content: center; padding: 32px; gap: 10px; }
+      .kit:only-child h2 { font-size: 26px; }
+    }
     .label { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
     h1 { font-size: clamp(30px, 5vw, 46px); letter-spacing: -0.02em; line-height: 1.15; margin: 8px 0 12px; text-wrap: balance; }
     .lede { color: var(--muted); max-width: 60ch; margin: 0 0 36px; }
@@ -72,7 +80,7 @@
   </style>
   <!-- Test mode: admin only (kits-gate.js). These three load first so the page hides before it paints. -->
   <script src="/assets/js/config.js?v=reviews-tab-20261020"></script>
-  <script src="/assets/js/kits-catalog.js?v=gate2-20261125"></script>
+  <script src="/assets/js/kits-catalog.js?v=gate3-20261128"></script>
   <script src="/assets/js/kits-gate.js?v=gate1-20261125"></script>
 </head>
 <body>

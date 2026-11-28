@@ -31,6 +31,9 @@
         /* Portfolio project page (/portfolio/<slug>/) that shows this kit's design: it gets a
            "Get this as a template kit" link. Empty = no link. */
         project: 'courses-platform',
+        /* Private Pro repo (owner/name, same as KITS in functions/kit-store.js). The thank-you
+           page links buyers to its invitation page and shows the clone command. */
+        repo: 'Ruben-Jim/courses-kit-pro',
         image: '/assets/images/kits/courses/home.webp',
         includes: [
           'Full source code, all 23 screens',

@@ -118,6 +118,23 @@
     .yes { color: var(--gold); font-weight: 700; }
     .no { color: rgba(255,255,255,.2); }
     .compare-cta td { padding: 18px; }
+    .compare-cta .btn { white-space: nowrap; }
+    /* Phones: Lite/Pro shrink to the checkmarks so the feature names get the width. */
+    @media (max-width: 600px) {
+      .compare { font-size: 14px; }
+      .compare th, .compare td { padding: 12px 10px; }
+      .compare th:first-child, .compare td:first-child { padding-left: 14px; }
+      .compare th:not(:first-child), .compare td:not(:first-child) { width: 64px; padding-left: 4px; padding-right: 4px; }
+      .compare thead th { font-size: 11px; }
+      .compare td:not(:first-child) { white-space: nowrap; }
+      .compare-cta { display: none; }
+      .compare tbody tr:nth-last-child(2) td { border-bottom: 0; }
+    }
+    .compare-actions { display: none; }
+    @media (max-width: 600px) {
+      .compare-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    }
+    @media (max-width: 600px) { .cta-row .btn { min-width: 240px; } }
 
     /* Steps */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
@@ -151,7 +168,7 @@
   </style>
   <!-- Test mode: admin only (kits-gate.js). These three load first so the page hides before it paints. -->
   <script src="/assets/js/config.js?v=reviews-tab-20261020"></script>
-  <script src="/assets/js/kits-catalog.js?v=gate2-20261125"></script>
+  <script src="/assets/js/kits-catalog.js?v=gate3-20261128"></script>
   <script src="/assets/js/kits-gate.js?v=gate1-20261125"></script>
 </head>
 <body>
@@ -181,7 +198,7 @@
 
       <div class="cta-row">
         <a class="btn btn-gold" href="https://github.com/Ruben-Jim/courses-kit-lite" target="_blank" rel="noopener" data-kit-lite>Try Lite free on GitHub</a>
-        <a class="btn btn-ghost" href="/kits/checkout?kit=courses" data-kit-buy>Get Pro · <span data-kit-price></span></a>
+        <a class="btn btn-ghost" href="/kits/checkout?kit=courses" data-kit-buy><span>Get Pro · <span data-kit-price></span></span></a>
       </div>
       <p class="fine"><span data-kit-lite-hint>Lite is free and open source (MIT) · <a href="#lite">Compare Lite and Pro</a> · </span><a href="https://courses.expo.app" target="_blank" rel="noopener">View the live demo ↗</a><br />Pro: one-time payment · Source code delivered on GitHub · Free updates</p>
 
@@ -295,6 +312,10 @@
             </tr>
           </tbody>
         </table>
+        <div class="compare-actions">
+          <a class="btn btn-ghost" href="https://github.com/Ruben-Jim/courses-kit-lite" target="_blank" rel="noopener" data-kit-lite>Get Lite</a>
+          <a class="btn btn-gold" href="/kits/checkout?kit=courses" data-kit-buy>Get Pro</a>
+        </div>
       </div>
     </section>
 

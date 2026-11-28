@@ -1,0 +1,11 @@
+[     169ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:1
+[   58531ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[   60494ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[   62652ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[   64568ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[   66497ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[   68431ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[  245555ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[  246946ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[  248296ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1
+[  260999ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://js.stripe.com/v3/:1

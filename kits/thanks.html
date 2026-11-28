@@ -19,11 +19,24 @@
     b { color: var(--text); }
     .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 15px Poppins, sans-serif; text-decoration: none; margin-top: 12px; }
     .btn-gold { background: var(--gold); color: #12100a; }
-    .btn-ghost { border: 1px solid var(--line); color: var(--text); margin-left: 8px; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    [data-actions] { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+    [data-actions] .btn { margin-top: 0; }
+    .steps { list-style: none; counter-reset: s; text-align: left; margin: 26px 0 6px; padding: 18px 18px 6px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.02); }
+    .steps li { counter-increment: s; position: relative; padding-left: 38px; margin-bottom: 14px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #12100a; background: var(--gold); }
+    .steps b { color: var(--text); }
+    code { display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: #07090e; border: 1px solid var(--line); color: var(--text); font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
+    .help { margin: 14px 0 0; font-size: 14px; }
+    [data-actions] .steps, [data-actions] .help { flex-basis: 100%; min-width: 0; }
+    body { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .card { min-width: 0; }
+    .help a { color: var(--gold); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   </style>
   <!-- Test mode: admin only (kits-gate.js). These three load first so the page hides before it paints. -->
   <script src="/assets/js/config.js?v=reviews-tab-20261020"></script>
-  <script src="/assets/js/kits-catalog.js?v=gate2-20261125"></script>
+  <script src="/assets/js/kits-catalog.js?v=gate3-20261128"></script>
   <script src="/assets/js/kits-gate.js?v=gate1-20261125"></script>
 </head>
 <body>
@@ -49,13 +62,29 @@
         $('[data-body]').innerHTML = body;
         $('[data-actions]').innerHTML = actionsHtml || '';
       }
-      var home = '<a class="btn btn-ghost" href="/">Home</a>';
+      var home = '<a class="btn btn-ghost" href="/kits/">Back to kits</a>';
       var retry = '<a class="btn btn-gold" href="/kits/checkout?kit=' + encodeURIComponent(q.get('kit') || '') + '">Try again</a>';
+      var help = '<p class="help">Need help? <a href="/contact">Message me</a>.</p>';
+      var esc = function (s) { return String(s).replace(/[<>&"]/g, ''); };
+
+      /** After a successful payment: the invite button, three setup steps, help. */
+      function welcome(intro) {
+        var repo = kit.repo ? esc(kit.repo) : '';
+        var invite = repo ? 'https://github.com/' + repo + '/invitations' : 'https://github.com/notifications';
+        var steps =
+          '<ol class="steps">' +
+          '<li><b>Accept the invite.</b> Use the button above or the link in your email. It can take a minute to arrive.</li>' +
+          '<li><b>Clone the repo.</b>' + (repo ? '<code>git clone https://github.com/' + repo + '.git</code>' : '') + '</li>' +
+          '<li><b>Run it.</b><code>npm install &amp;&amp; npx expo start</code>Then open the README to rebrand it from one config file.</li>' +
+          '</ol>';
+        show('🎉', "You're in!", intro,
+          '<a class="btn btn-gold" href="' + invite + '" target="_blank" rel="noopener">Accept your GitHub invite</a>' + home + steps + help);
+      }
 
       var secret = q.get('payment_intent_client_secret');
       if (!secret || !STRIPE_PUBLISHABLE_KEY || typeof Stripe === 'undefined') {
         if (q.get('redirect_status') === 'succeeded') {
-          return show('🎉', "You're in!", 'Thanks for buying <b>' + kit.name + '</b>. Check your email for the link to accept your GitHub invite.', home);
+          return welcome('Thanks for buying <b>' + kit.name + '</b>. Your GitHub invite is on its way, and the link to accept it is in your email too.');
         }
         return show('🤔', 'No order found', 'If you just paid, check your email for your receipt and GitHub invite.', retry + home);
       }
@@ -64,10 +93,8 @@
         var pi = r.paymentIntent;
         var status = pi && pi.status;
         if (status === 'succeeded') {
-          var email = pi.receipt_email ? ' (<b>' + pi.receipt_email.replace(/[<>&"]/g, '') + '</b>)' : '';
-          show('🎉', "You're in!",
-            'Thanks for buying <b>' + kit.name + '</b>. We\'re sending a GitHub invite to the private repo and an email' + email + ' with the link to accept it. It usually arrives within a minute.',
-            '<a class="btn btn-gold" href="https://github.com/notifications" target="_blank" rel="noopener">Open GitHub</a>' + home);
+          var email = pi.receipt_email ? ' (<b>' + esc(pi.receipt_email) + '</b>)' : '';
+          welcome('Thanks for buying <b>' + kit.name + '</b>. We\'re sending a GitHub invite to the private repo and an email' + email + ' with the link to accept it. It usually arrives within a minute.');
         } else if (status === 'processing') {
           show('⏳', 'Payment processing', "Your payment is still processing. You'll get an email with your GitHub invite as soon as it goes through.", home);
         } else {

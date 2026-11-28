@@ -117,8 +117,9 @@ Do these in order; test mode keeps working until step 4.
 
 ## Adding a kit
 
-1. Add `<id>` to `kits` in `assets/js/kits-catalog.js`, with `liteUrl` and, if a portfolio project shows the
-   same design, its slug in `project`.
+1. Add `<id>` to `kits` in `assets/js/kits-catalog.js`, with `liteUrl`, `repo` (the private Pro repo, same as
+   `KITS` in kit-store.js; the thank-you page links to its invitation page), and, if a portfolio project shows
+   the same design, its slug in `project`.
 2. Add `<id>` to `KITS` in `functions/kit-store.js` (amount in cents + private repo), add the repo to the
    GitHub fine-grained token's repository list, deploy the two functions.
 3. Copy `kits/courses.html` → `kits/<id>.html`, change copy/screenshots, call `fillPrices('<id>')`.
