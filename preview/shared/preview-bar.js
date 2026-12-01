@@ -3,6 +3,29 @@
    The bar says who the preview is for and links to the booking page.
    Dismissing it hides it for this browser tab only (sessionStorage). */
 (function () {
+  // ── Open tracking: tells Ruben (admin push + Prospects card) when a prospect
+  // opens their preview. functions/preview-opens.js counts registered slugs only.
+  // Skipped in any browser where Ruben signed in to admin (prospects.js sets
+  // cwr-preview-self) or that opened a preview with ?me=1 once.
+  (function track() {
+    var SELF = 'cwr-preview-self';
+    try {
+      if (/[?&]me=1(&|$)/.test(location.search)) localStorage.setItem(SELF, '1');
+      if (localStorage.getItem(SELF) === '1') return;
+    } catch (e) { /* storage blocked: still count it */ }
+    if (!/(^|\.)rubenjimenez\.dev$/.test(location.hostname)) return; // not on localhost or preview URLs
+    var m = location.pathname.match(/^\/preview\/([a-z0-9-]+)\/(?:([a-z]+)\/)?/);
+    if (!m) return;
+    try {
+      fetch('https://us-central1-portfolio-2578e.cloudfunctions.net/previewOpen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: m[1], page: m[2] || 'home' }),
+        keepalive: true
+      }).catch(function () { /* tracking never breaks the page */ });
+    } catch (e) { /* old browsers */ }
+  })();
+
   var KEY = 'cwr-preview-bar-hidden';
   var client = (document.body && document.body.getAttribute('data-preview-client')) || '';
   try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) { /* storage blocked: show the bar */ }

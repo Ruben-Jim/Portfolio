@@ -34,6 +34,14 @@ Live now: `fresno-indoor` (home, pickup, links) and `thank-you-hibachi` (home, q
 3. Put the images in `img/`, make `og.jpg` (client logo + one photo + "Website preview / <Client> / Built by CodeWithRuben").
 4. `npm run dev` and check each page on desktop and phone widths, then push a branch for a Cloudflare preview URL, then merge to `master`.
 
+## Open tracking
+
+`preview/shared/preview-bar.js` posts `{ slug, page }` to the public `previewOpen` Cloud Function (`functions/preview-opens.js`) on every page load on rubenjimenez.dev.
+
+- It only counts **registered** slugs: set "Preview slug" on the prospect's card in Admin → Prospects (writes `agencyPreviews/<slug>`). Do this before sending the link.
+- One admin push per visit (a 30-minute gap starts a new visit), switchable under Phone notifications → Preview opens. The card shows visits, last opened and pages seen.
+- Your own opens don't count: any browser that signed in to admin, or that opened a preview with `?me=1` once, is skipped. The card's "Preview" link adds `?me=1` for you.
+
 ## When a prospect passes or signs
 
 - Passed: delete `preview/<slug>/` in a normal commit. The URL starts returning the branded 404.

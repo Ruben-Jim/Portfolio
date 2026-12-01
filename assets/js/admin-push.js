@@ -27,7 +27,8 @@
     { key: 'bookings', label: 'Bookings', hint: 'A call booked through Schedule' },
     { key: 'portal', label: 'Client portal', hint: 'New ticket, ticket reply, contract signed, care plan request' },
     { key: 'reviews', label: 'Reviews', hint: 'A review sent from the review form' },
-    { key: 'daily', label: 'Morning reminder', hint: '8:00 AM: follow-ups due and renewals this week' }
+    { key: 'daily', label: 'Morning reminder', hint: '8:00 AM: follow-ups due and renewals this week' },
+    { key: 'previews', label: 'Preview opens', hint: 'A prospect opened their /preview/ page (once per visit)' }
   ];
   var TAB_FOR = {
     conversation: 'messages',
@@ -35,6 +36,7 @@
     booking: 'planner',
     client: 'client-projects',
     review: 'testimonials',
+    preview: 'prospects',
     overview: 'overview'
   };
 

@@ -16,7 +16,16 @@
 (function (global) {
   'use strict';
 
+  // This file only loads for a signed-in admin, so mark this browser: preview pages
+  // (preview/shared/preview-bar.js) don't count Ruben's own opens.
+  try { global.localStorage.setItem('cwr-preview-self', '1'); } catch (e) { /* private mode */ }
+
   var PATH = 'agencyProspects';
+  // Prospect previews at rubenjimenez.dev/preview/<slug>/ (preview/README.md).
+  // agencyPreviews/<slug> = { client, prospectId, updatedAt, stats } — stats come from
+  // the previewOpen function (functions/preview-opens.js).
+  var PREVIEWS_PATH = 'agencyPreviews';
+  var PREVIEW_SLUG_RE = /^[a-z0-9][a-z0-9-]{1,58}$/;
   var PIPELINE_PATH = 'pipelineLeads';
   var DAILY_GOAL = 30;
   // Council plan (2026-10-10): quote at least 3 explicit prices a day.
@@ -345,7 +354,9 @@
 
   var prospects = [];
   var byId = {};
+  var previews = {};
   var unsub = null;
+  var unsubPreviews = null;
   var els = {};
   var bound = false;
   var filter = 'due';
@@ -396,7 +407,16 @@
   var firstLoad = null;
   var resolveFirstLoad = null;
 
+  function subscribePreviews() {
+    if (unsubPreviews) return;
+    unsubPreviews = global.rtdbOnValue(ref(PREVIEWS_PATH), function (snap) {
+      previews = (snap && typeof snap.val === 'function' ? snap.val() : null) || {};
+      if (prospects.length) renderList();
+    }, function (err) { console.warn('Previews:', err); });
+  }
+
   function subscribe() {
+    subscribePreviews();
     if (unsub) return;
     firstLoad = firstLoad || new Promise(function (r) { resolveFirstLoad = r; });
     unsub = global.rtdbOnValue(ref(PATH), function (snap) {
@@ -560,6 +580,17 @@
   async function saveFields(id, fields) {
     fields.updatedAt = now();
     await global.rtdbUpdate(ref(PATH + '/' + id), fields);
+  }
+
+  // Registers the slug so previewOpen counts it (unregistered slugs are ignored).
+  // Keeps any stats already collected.
+  async function registerPreview(slug, id) {
+    var p = byId[id];
+    await global.rtdbUpdate(ref(PREVIEWS_PATH + '/' + slug), {
+      client: (p && p.business) || slug,
+      prospectId: id,
+      updatedAt: now()
+    });
   }
 
   async function removeProspect(id) {
@@ -727,6 +758,32 @@
     return /^https?:\/\//i.test(w) ? w : 'https://' + w;
   }
 
+  function previewUrl(slug) { return 'https://rubenjimenez.dev/preview/' + slug + '/'; }
+
+  function agoText(ms) {
+    var mins = Math.round((Date.now() - ms) / 60000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return mins + ' min ago';
+    var hrs = Math.round(mins / 60);
+    if (hrs < 24) return hrs + ' h ago';
+    return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  function previewLine(p) {
+    if (!p.previewSlug) return '';
+    var st = (previews[p.previewSlug] || {}).stats || {};
+    var visits = Number(st.visits) || 0;
+    var seen = visits
+      ? '<strong>Opened ' + visits + (visits === 1 ? ' visit' : ' visits') + '</strong> · last ' + esc(agoText(Number(st.lastOpenedAt))) +
+        (st.pages ? ' · ' + esc(Object.keys(st.pages).join(', ')) : '')
+      : 'Not opened yet';
+    // Inline styles: style.css is cached long by its ?v= in the 20 shells.
+    return '<p class="prospect-preview" style="margin:6px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center">' +
+      '<a href="' + esc(previewUrl(p.previewSlug)) + '?me=1" target="_blank" rel="noopener">Preview</a> · ' + seen + ' ' +
+      '<button type="button" class="outreach-btn" data-act="copy-preview">Copy link</button>' +
+    '</p>';
+  }
+
   function card(p, today) {
     var touches = touchList(p);
     var last = touches[touches.length - 1];
@@ -752,6 +809,7 @@
         (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">Website</a>' : (p.website ? '' : '<span>No website</span>')) +
         (p.scriptId ? '<span>Script: ' + esc(p.scriptId) + '</span>' : '') +
       '</p>' +
+      previewLine(p) +
       '<p class="prospect-next">' + nextLine + (last ? ' · last: ' + esc((OUTCOME_BY_ID[last.kind] || {}).label || last.kind) + ' ' + esc(dateKey(new Date(last.at))) : '') + '</p>' +
       '<div class="prospect-actions">' +
         (p.scriptId ? '<button type="button" class="outreach-btn outreach-btn--primary" data-act="script">Open script</button>' : '') +
@@ -776,6 +834,7 @@
         '<label class="prospect-field">Email<input type="email" class="form-input" data-field="email" value="' + esc(p.email) + '"></label>' +
         '<label class="prospect-field">Next follow-up<input type="date" class="form-input" data-field="nextAt" value="' + esc(p.nextAt || '') + '"></label>' +
         '<label class="prospect-field">Script id<input type="text" class="form-input" data-field="scriptId" value="' + esc(p.scriptId) + '"></label>' +
+        '<label class="prospect-field">Preview slug <em>(/preview/&lt;slug&gt;/)</em><input type="text" class="form-input" data-field="previewSlug" value="' + esc(p.previewSlug || '') + '" placeholder="fresno-indoor" autocapitalize="off" spellcheck="false"></label>' +
       '</div>' +
       '<div class="prospect-actions">' +
         '<button type="button" class="outreach-btn" data-act="save">Save details</button>' +
@@ -894,8 +953,19 @@
       else if (act === 'save') {
         var c = btn.closest('.prospect-card');
         var val = function (f) { var el = c.querySelector('[data-field="' + f + '"]'); return el ? el.value.trim() : ''; };
-        run(saveFields(id, { owner: val('owner'), email: val('email'), nextAt: val('nextAt') || null, scriptId: val('scriptId') })
+        var slug = val('previewSlug').toLowerCase();
+        if (slug && !PREVIEW_SLUG_RE.test(slug)) { status('Preview slug: lowercase letters, numbers and dashes, like fresno-indoor.', true); return; }
+        run(saveFields(id, { owner: val('owner'), email: val('email'), nextAt: val('nextAt') || null, scriptId: val('scriptId'), previewSlug: slug || null })
+          .then(function () { return slug ? registerPreview(slug, id) : null; })
           .then(function () { status('Saved.'); }));
+      } else if (act === 'copy-preview') {
+        var pp = byId[id];
+        if (pp && pp.previewSlug) {
+          var url = previewUrl(pp.previewSlug);
+          var done = function () { if (global.CwrUI) global.CwrUI.toast('Preview link copied'); };
+          if (global.navigator.clipboard) global.navigator.clipboard.writeText(url).then(done, function () { status(url); });
+          else status(url);
+        }
       } else if (act === 'delete') {
         var p = byId[id];
         if (p) {

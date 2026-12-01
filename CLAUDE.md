@@ -26,6 +26,7 @@ CWR's marketing site, plus the admin hub (pipeline CRM, DM inbox, blog/portfolio
 - Website previews for prospects live in `preview/<slug>/` (home, one flow like `quote/` or `pickup/`, `links/`, `img/`, `og.jpg`). Read `preview/README.md` before adding one.
 - They're standalone pages: no `style.css`/`script.js`, not part of the 20 shells, never in `sitemap.xml` and never linked from the public site. `/preview/` itself redirects home so there's no list of prospects.
 - Every page has noindex (meta + the `/preview/*` header in `cloudflare/_headers`), OG tags with `og:image` at `https://rubenjimenez.dev/preview/<slug>/og.jpg`, and the shared CWR bar (`<body data-preview-client="…">` + `/preview/shared/preview-bar.js`). Preflight checks all three.
+- Open tracking: preview-bar.js → public `previewOpen` function (`functions/preview-opens.js`) → `agencyPreviews/<slug>/stats` + an admin push per visit (type `previews`). Only slugs registered from a prospect card count. Test: `scripts/test-preview-opens.mjs`.
 - A prospect who passes: delete their folder. One who signs: their real build lives elsewhere; redirect or delete the folder.
 
 ### Commands

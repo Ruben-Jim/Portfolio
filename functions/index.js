@@ -1226,6 +1226,12 @@ const PUBLIC_JSON = { region: "us-central1", cors: true, invoker: "public", memo
 exports.portalApi = onRequest(PUBLIC_JSON, jsonEndpoint((body) =>
   portalApi.handle(admin.database(), body, Date.now(), (ev) => pushToAdmin(adminPush.forPortal(ev)))));
 
+// A prospect opened rubenjimenez.dev/preview/<slug>/ (functions/preview-opens.js):
+// counts registered previews only, one admin push per visit.
+const previewOpens = require("./preview-opens");
+exports.previewOpen = onRequest(PUBLIC_JSON, jsonEndpoint((body) =>
+  previewOpens.handle(admin.database(), body, Date.now(), (ev) => pushToAdmin(adminPush.forPreviewOpen(ev)))));
+
 exports.dmSession = onRequest(PUBLIC_JSON, jsonEndpoint((body, req) =>
   dmSession.handle({ db: admin.database(), auth: admin.auth() }, body, clientIp(req), Date.now())));
 

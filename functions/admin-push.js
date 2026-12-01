@@ -3,14 +3,14 @@
  * phone / computer Ruben turned on in admin (Overview → Phone notifications).
  *
  * Devices: adminPushDevices/<id> = { token, label, createdAt, lastSeenAt }
- * Switches: adminPushPrefs = { messages, bookings, portal, reviews, daily }
+ * Switches: adminPushPrefs = { messages, bookings, portal, reviews, daily, previews }
  *           (a missing switch is on)
  *
  * Messages are data-only: admin-sw.js shows them, so there is never a second
  * notification from the browser. Every builder returns null when the event
  * shouldn't buzz. Pure except sendAdminPush, which takes db + messaging.
  */
-const TYPES = ["messages", "bookings", "portal", "reviews", "daily"];
+const TYPES = ["messages", "bookings", "portal", "reviews", "daily", "previews"];
 const PACIFIC = "America/Los_Angeles";
 // A message older than this when its trigger runs was migrated or replayed.
 const STALE_MS = 10 * 60 * 1000;
@@ -221,6 +221,23 @@ function isDeadToken(err) {
  * Send one notification to every device. Never throws for a send failure —
  * a push must not break the message, booking or ticket that caused it.
  */
+const PREVIEW_PAGE_LABELS = { home: "home page", quote: "quote flow", pickup: "pickup sign-up", links: "link page" };
+
+/** A prospect opened their /preview/<slug>/ page (functions/preview-opens.js). */
+function forPreviewOpen(ev) {
+  if (!ev || !ev.slug) return null;
+  const client = clip(ev.client || ev.slug, 60);
+  const visits = Number(ev.visits) || 1;
+  const ord = visits === 2 ? "2nd" : visits === 3 ? "3rd" : visits + "th";
+  return {
+    type: "previews",
+    title: visits <= 1 ? client + " opened their preview" : client + " is back · " + ord + " visit",
+    body: "Viewing the " + (PREVIEW_PAGE_LABELS[ev.page] || "home page") + " · /preview/" + str(ev.slug) + "/",
+    url: "/admin?open=preview&id=" + encodeURIComponent(str(ev.slug)),
+    tag: "preview-" + str(ev.slug),
+  };
+}
+
 async function sendAdminPush(db, messaging, n, opts) {
   opts = opts || {};
   if (!n) return { sent: 0, removed: 0, skipped: "none" };
@@ -250,6 +267,7 @@ async function sendAdminPush(db, messaging, n, opts) {
 }
 
 module.exports = {
+  forPreviewOpen,
   TYPES,
   clip,
   prefOn,
