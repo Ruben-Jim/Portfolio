@@ -1,0 +1,15 @@
+# Cloudflare Workers static assets: copied to _site/_redirects by
+# scripts/build-site.mjs. Rules run before file lookup; the first match wins.
+# Only paths with no real file belong here.
+
+# Short testimonial links (scripts/test-review-link.mjs, CwrReviewLink.newCode).
+# 404.html keeps its redirect script as a backup.
+/review/:code/  /testimonial?token=:code  302
+/review/:code   /testimonial?token=:code  302
+
+# Client portal by path: /portal/<token> renders portal.html, which reads the
+# token from the path (client-portal.js getPortalToken). Links use
+# /portal.html?token=…, which is a real file and needs no rule.
+# Target is /portal, not /portal.html: html_handling would 307 the .html form
+# and drop the token from the address bar.
+/portal/*  /portal  200

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copy index.html to the GitHub Pages route shells, stamping per-route SEO
+ * Copy index.html to the route shells (served from _site/ on Cloudflare), stamping per-route SEO
  * into the RAW HTML.
  *
  * Why this exists: GitHub Pages serves a static copy of index.html at every
@@ -26,7 +26,7 @@ import { loadPricing, fillTokens } from './lib/prices.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'index.html');
 const SEO_JS = join(ROOT, 'assets/js/seo.js');
-// Where the route shells + 404.html are written. Default: repo root (GitHub Pages).
+// Where the route shells + 404.html are written. Default: repo root (GitHub Pages, until cutover).
 // scripts/build-site.mjs sets SITE_OUT=_site so only the publish folder gets them.
 const OUT = process.env.SITE_OUT ? join(ROOT, process.env.SITE_OUT) : ROOT;
 
@@ -241,7 +241,7 @@ function report(label, misses) {
 
 console.log('Syncing SPA shells from index.html\n');
 
-// 404.html: branded not-found page for GitHub Pages (not the full SPA shell).
+// 404.html: branded not-found page (wrangler.jsonc not_found_handling: "404-page").
 {
   const templatePath = join(ROOT, 'assets/templates/site-404.html');
   try {

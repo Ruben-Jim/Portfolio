@@ -18,6 +18,8 @@
  *    Offline, the live comparison is skipped with a warning.
  * 7. Guide PDFs: every client guide in assets/docs/projects/ has a PDF built
  *    from its current text and screenshots (scripts/build-guide-pdfs.mjs).
+ * 8. Hosting: wrangler.jsonc serves ./_site (never the repo root), and
+ *    build-site.mjs copies cloudflare/_headers + _redirects into it.
  */
 import { projectPageFiles } from './lib/project-pages.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -134,10 +136,34 @@ for (const g of staleGuides(ROOT)) {
   fail(`guide PDF out of date: ${g.md} (${g.reason}) — run node scripts/build-guide-pdfs.mjs, then commit the PDFs`);
 }
 
+// 8. Hosting: Cloudflare serves exactly _site/, with _headers and _redirects. --
+{
+  let cfg = null;
+  try {
+    // JSONC: drop // and /* */ comments (outside strings) and trailing commas.
+    const raw = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8')
+      .replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m, str) => str || '')
+      .replace(/,(\s*[}\]])/g, '$1');
+    cfg = JSON.parse(raw);
+  } catch (err) {
+    fail(`wrangler.jsonc missing or unreadable: ${err && err.message}`);
+  }
+  if (cfg) {
+    const dir = String((cfg.assets && cfg.assets.directory) || '').replace(/^\.\//, '').replace(/\/+$/, '');
+    if (dir !== '_site') fail(`wrangler.jsonc assets.directory is "${cfg.assets && cfg.assets.directory}" — it must be ./_site (never the repo root)`);
+    if (cfg.main) fail('wrangler.jsonc has "main": this site is assets-only; a Worker script needs a security review first');
+  }
+  const build = readFileSync(join(ROOT, 'scripts/build-site.mjs'), 'utf8');
+  for (const name of ['_headers', '_redirects']) {
+    try { readFileSync(join(ROOT, 'cloudflare', name), 'utf8'); } catch { fail(`cloudflare/${name} missing: _site/ would be built without it`); }
+    if (!build.includes(`'${name}'`)) fail(`scripts/build-site.mjs no longer copies cloudflare/${name} into _site/`);
+  }
+}
+
 if (failures.length) {
   console.error(`\n✗ preflight: ${failures.length} problem(s)\n`);
   for (const f of failures) console.error('  ✗ ' + f.replace(/\n/g, '\n    '));
   console.error('\nPush blocked. Fix the above, or push with --no-verify if you must.\n');
   process.exit(1);
 }
-console.log(`✓ preflight: JS syntax, ${shells.length} shells + ${projectPages.length} project pages in sync, tests, no secrets, no browser popups, ${pricesNote}, guide PDFs current`);
+console.log(`✓ preflight: JS syntax, ${shells.length} shells + ${projectPages.length} project pages in sync, tests, no secrets, no browser popups, ${pricesNote}, guide PDFs current, hosting config`);

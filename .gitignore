@@ -13,3 +13,4 @@ assets/images/projects/**/*.mov
 assets/video/**/*.mp4
 assets/video/**/*.webm
 assets/video/**/*.mov
+.wrangler/

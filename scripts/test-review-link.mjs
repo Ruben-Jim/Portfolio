@@ -43,8 +43,8 @@ ok(new Set(codes).size === codes.length, '3000 codes, no repeats');
 ok(new Set(codes.join('')).size >= 50, 'uses (nearly) the whole alphabet');
 ok(api.codeFromPath('/review/Ab3dK9xQ') === 'Ab3dK9xQ' && api.codeFromPath('/about') === '', 'codeFromPath');
 
-// GitHub Pages serves 404.html (built from assets/templates/site-404.html) for
-// /review/<code>, so it must carry the same script, word for word.
+// /review/<code> is redirected by cloudflare/_redirects; 404.html (built from
+// assets/templates/site-404.html) is the backup, so it must carry the same script, word for word.
 for (const f of ['assets/templates/site-404.html', '404.html']) {
   const other = fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
   const om = other.match(/<script id="review-link-redirect">([\s\S]*?)<\/script>/);

@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * Build the publish folder for EAS Hosting:  node scripts/build-site.mjs
+ * Build the publish folder for Cloudflare Workers:  node scripts/build-site.mjs
  *
- * Copies ONLY the public site into _site/ and generates the route shells there.
- * Everything else — functions/, scripts/, rules, docs, CLAUDE.md — stays in the
- * repo but is never served (GitHub Pages served the whole repo root).
+ * Copies ONLY the public site into _site/ and generates the route shells there,
+ * plus cloudflare/_headers and cloudflare/_redirects at its root. Everything
+ * else — functions/, scripts/, rules, docs, CLAUDE.md — stays in the repo but is
+ * never served (GitHub Pages, retired after the DNS switch, served the repo root).
  *
- * Deploy:  npx eas-cli deploy --export-dir _site          (preview URL)
- *          npx eas-cli deploy --export-dir _site --prod   (production)
+ * wrangler.jsonc serves ./_site as static assets. Deploys run from Cloudflare
+ * Workers Builds on push (master = production, other branches = preview URLs).
+ * By hand:  npm run deploy:preview   (wrangler versions upload: preview URL)
+ *           npm run deploy           (wrangler deploy: production)
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -69,8 +72,27 @@ const sync = spawnSync(process.execPath, [join(ROOT, 'scripts/sync-spa-shells.mj
 });
 if (sync.status !== 0) process.exit(sync.status || 1);
 
-// Guard: nothing private may end up in the publish folder.
-const PRIVATE = /(^|\/)(functions|scripts|node_modules|\.git|\.claude|\.cursor|\.githooks)(\/|$)|\.(md|rules|mjs)$|(^|\/)(database\.rules\.json|firebase\.json|serve\.json|package(-lock)?\.json|\.env.*)$/;
+// Cloudflare routing + headers: cloudflare/_headers and _redirects go to the root of _site/.
+const CLOUDFLARE_FILES = ['_headers', '_redirects'];
+for (const name of CLOUDFLARE_FILES) {
+  const src = join(ROOT, 'cloudflare', name);
+  if (!existsSync(src)) {
+    console.error(`✗ missing cloudflare/${name}`);
+    process.exit(1);
+  }
+  cpSync(src, join(OUT, name));
+}
+
+// Guard: nothing private may end up in the publish folder. _headers and
+// _redirects are allowed (Cloudflare reads them, they aren't served); config
+// like wrangler.jsonc, .node-version and cloudflare/ itself must never be there.
+const PRIVATE = /(^|\/)(functions|scripts|node_modules|cloudflare|\.git|\.claude|\.cursor|\.githooks)(\/|$)|\.(md|rules|mjs|jsonc)$|(^|\/)(database\.rules\.json|firebase\.json|serve\.json|package(-lock)?\.json|wrangler\.(json|toml)|CNAME|app\.json|\.node-version|\.env.*)$/;
+for (const name of CLOUDFLARE_FILES) {
+  if (!existsSync(join(OUT, name))) {
+    console.error(`✗ ${OUT_NAME}/${name} missing: Cloudflare would serve without it`);
+    process.exit(1);
+  }
+}
 const leaks = [];
 (function walk(dir, rel) {
   for (const name of readdirSync(dir)) {

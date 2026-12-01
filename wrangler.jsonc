@@ -1,0 +1,23 @@
+// rubenjimenez.dev on Cloudflare Workers: static assets only, no Worker script.
+// Publish folder is _site/ (npm run build). Never point this at the repo root:
+// functions/, scripts/, rules and docs must stay private. Preflight checks it.
+// Workers Builds: the dashboard Worker name must match "name" below.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "rubenjimenez-dev",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./_site",
+    // /about → 307 /about/ (folder index), /linktree serves linktree.html,
+    // /linktree.html → 307 /linktree. Same clean URLs GitHub Pages gave.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get the branded 404.html with a 404 status (as on GitHub
+    // Pages). Its inline script still sends /review/<code> on, as a backup
+    // to the rule in cloudflare/_redirects.
+    "not_found_handling": "404-page"
+  },
+  // workers.dev URL + per-version preview URLs, for testing before the DNS
+  // switch and for non-production branch builds.
+  "workers_dev": true,
+  "preview_urls": true
+}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Trailing slashes are required: GitHub Pages 301s /about -> /about/, and a
+  Trailing slashes are required: Cloudflare redirects /about -> /about/, and a
   sitemap should only ever list final, non-redirecting URLs.
   /blog is intentionally absent while it is noindex (see robots.txt).
 -->

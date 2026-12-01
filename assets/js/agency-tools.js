@@ -5794,9 +5794,9 @@
 
   function installPageUrlFor(hubId) {
     if (!hubId) return '';
-    // Query form, matching clientPortalUrl(). The site is static GitHub Pages —
-    // it has no rewrite support, so /get/<id> 404s. Same reason portal links are
-    // /portal.html?token=… rather than /portal/<token>.
+    // Query form, matching clientPortalUrl(). /get/<id> has no rewrite in
+    // cloudflare/_redirects, so it would 404. Portal links use /portal.html?token=…
+    // too (/portal/<token> also works now, but older links use the query form).
     var base = String(window.PORTFOLIO_PUBLIC_ORIGIN || location.origin || '').replace(/\/$/, '');
     return base + '/get.html?id=' + encodeURIComponent(hubId);
   }

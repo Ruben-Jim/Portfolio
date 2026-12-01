@@ -1,16 +1,20 @@
 {
   "name": "portfolio",
   "private": true,
-  "description": "rubenjimenez.dev — static site hosted on EAS Hosting (see scripts/build-site.mjs)",
+  "description": "rubenjimenez.dev — static site on Cloudflare Workers static assets (wrangler.jsonc, scripts/build-site.mjs)",
   "scripts": {
     "build": "node scripts/build-site.mjs",
+    "dev": "node scripts/build-site.mjs && wrangler dev",
+    "deploy": "node scripts/build-site.mjs && wrangler deploy",
+    "deploy:preview": "node scripts/build-site.mjs && wrangler versions upload",
     "preflight": "node scripts/preflight.mjs",
-    "deploy:preview": "node scripts/build-site.mjs && EXPO_NO_DOTENV=1 npx eas-cli@latest deploy --export-dir _site",
-    "deploy:prod": "node scripts/build-site.mjs && EXPO_NO_DOTENV=1 npx eas-cli@latest deploy --export-dir _site --prod",
     "claude-usage": "node scripts/claude-usage.mjs",
     "claude-usage:all": "node scripts/claude-usage.mjs --all",
     "upload-media": "node scripts/upload-media.mjs",
     "sync": "node scripts/sync-spa-shells.mjs",
     "sync-projects": "node scripts/sync-projects.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
   }
 }
