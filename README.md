@@ -30,10 +30,10 @@ vCard is a fully responsive personal portfolio website, responsive for all devic
 - **Cloud Functions:** Testimonial invites and admin reply email still require a Firebase ID token (`getAdminIdToken`) — those stay unavailable until Firebase admin sign-in is added back.
 - **Features:** Contact messages, blog/portfolio admin, pipeline CRM, testimonial invites, DM inbox (where enabled).
 
-Deploy rules, RTDB rules, functions, and hosting after changing allowlists:
+Deploy rules, RTDB rules, and functions after changing allowlists (the site itself deploys from Cloudflare on push, not Firebase Hosting):
 
 ```bash
-firebase deploy --only firestore:rules,database,functions,hosting
+firebase deploy --only firestore:rules,database,functions
 ```
 
 Admin-only emails (`admin_reply`, `testimonial_request`) require a valid Firebase ID token; public contact/hire-me forms stay unauthenticated.
@@ -49,7 +49,7 @@ Admin-only emails (`admin_reply`, `testimonial_request`) require a valid Firebas
 - **Headers:** noindex on admin/portal/messages/get/testimonial/preview, security headers, year-long cache on `?v=` JS/CSS, one day on images (`cloudflare/_headers`).
 - Preflight fails if `wrangler.jsonc` points anywhere but `./_site` or the `_headers`/`_redirects` copy is gone.
 
-GitHub Pages served the repo root until the DNS switch to Cloudflare. TODO after cutover: delete [`CNAME`](CNAME) and the unused `hosting` block in [`firebase.json`](firebase.json).
+GitHub Pages served the repo root until 2026-11-30, when DNS moved to Cloudflare; it's unpublished, and `CNAME` and the Firebase Hosting config are gone. The site is not on Firebase Hosting either.
 
 ### Troubleshooting
 
