@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Friday Night Pickup — Fresno Indoor Soccer (preview)</title>
+<meta name="description" content="Save your spot for Friday Night Pickup at Fresno Indoor Soccer: 5v5, 10:30PM–12AM, $10. A website preview by CodeWithRuben.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubenjimenez.dev/preview/fresno-indoor/pickup/">
+<meta property="og:title" content="Friday Night Pickup — Fresno Indoor Soccer (preview)">
+<meta property="og:description" content="Save your spot for Friday Night Pickup at Fresno Indoor Soccer: 5v5, 10:30PM–12AM, $10. A website preview by CodeWithRuben.">
+<meta property="og:image" content="https://rubenjimenez.dev/preview/fresno-indoor/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rubenjimenez.dev/preview/fresno-indoor/og.jpg">
+<link rel="icon" href="/preview/fresno-indoor/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0D;color:#F4F4F2;font-family:Inter,system-ui,sans-serif}
+a{color:#F4F4F2;text-decoration:none}a:hover{color:#3ED6B8}
+button{font-family:inherit;cursor:pointer}input{font-family:inherit}
+.app{max-width:480px;margin:0 auto;min-height:calc(100dvh - 44px);display:flex;flex-direction:column;border-left:1px solid #1A1A1E;border-right:1px solid #1A1A1E}
+.step{display:none;flex-direction:column;gap:14px}.step.on{display:flex}
+.h1{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:44px;line-height:.95}
+.card{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:14px;color:#F4F4F2;text-align:left;background:#131316;border:2px solid #26262C}
+.card.sel{background:#10302A;border-color:#3ED6B8}
+.card.col{flex-direction:column;align-items:flex-start;gap:4px}
+.badge{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#3ED6B8;color:#0B0B0D}
+.badge.full{background:#3A1426;color:#F78DB8}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#C9C9D1}
+input{background:#131316;border:1px solid #44444C;border-radius:12px;padding:14px;color:#F4F4F2;font-size:16px}
+.foot{padding:14px 20px 28px;border-top:1px solid #26262C;background:#131316;display:flex;gap:10px}
+.btn-main{flex:1;height:54px;border:none;background:#3ED6B8;color:#0B0B0D;border-radius:999px;font-size:16px;font-weight:700}
+.btn-ghost{border:1px solid #44444C;background:transparent;color:#F4F4F2;padding:0 20px;border-radius:999px;font-size:15px;font-weight:600;height:54px}
+</style>
+<link rel="stylesheet" href="/preview/shared/preview-bar.css">
+
+</head>
+<body data-preview-client="Fresno Indoor Soccer">
+<div class="app">
+<header style="padding: 14px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #26262C">
+<a href="/preview/fresno-indoor/" aria-label="Back to home" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #26262C; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+</a>
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px">FRIDAY NIGHT PICKUP</span>
+<span id="stepText" style="margin-left: auto; color: #A3A3AD; font-size: 13px; font-weight: 600">Step 1 of 2</span>
+</header>
+<main style="flex: 1; padding: 22px 20px">
+<section class="step on" data-step="1">
+<h1 class="h1">PICK YOUR <span style="color: #3ED6B8">FRIDAY</span></h1>
+<p style="margin: 0; color: #C9C9D1; font-size: 15px; line-height: 1.5">5v5 · 10:30PM–12AM · $10. Spots are first come, first served.</p>
+<div id="nights" style="display: flex; flex-direction: column; gap: 14px"></div>
+</section>
+<section class="step" data-step="2">
+<h1 class="h1">WHO'S <span style="color: #3ED6B8">PLAYING?</span></h1>
+<label>Name<input type="text" placeholder="Your name" autocomplete="name"></label>
+<label>Mobile (for the reminder text)<input type="tel" placeholder="(559) 555-5555" autocomplete="tel"></label>
+<span style="font-size: 13px; color: #C9C9D1">How do you want to pay?</span>
+<div id="pays" style="display: flex; flex-direction: column; gap: 14px"></div>
+</section>
+<section class="step" data-step="3" style="align-items: flex-start; padding-top: 24px; gap: 16px">
+<span style="font-family: 'Permanent Marker', cursive; color: #F0418C; font-size: 26px">You're in.</span>
+<h1 class="h1" style="font-size: 54px">SEE YOU <span id="chosen" style="color: #3ED6B8"></span></h1>
+<div style="width: 100%; box-sizing: border-box; background: #131316; border: 1px solid #26262C; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="display: flex; justify-content: space-between"><span style="color: #C9C9D1">Check-in</span><strong>10:15PM</strong></span>
+<span style="display: flex; justify-content: space-between"><span style="color: #C9C9D1">Where</span><strong>5075 N Cedar Ave</strong></span>
+<span style="display: flex; justify-content: space-between"><span style="color: #C9C9D1">Payment</span><strong id="payLabel"></strong></span>
+</div>
+<p style="margin: 0; color: #C9C9D1; font-size: 14px; line-height: 1.5">We'll text you a reminder Friday afternoon. Can't make it? Cancel from the text so someone else gets your spot.</p>
+<button type="button" id="done" class="btn-ghost" style="height: auto; padding: 14px 22px">Done</button>
+</section>
+</main>
+<div class="foot" id="foot">
+<button type="button" id="back" class="btn-ghost" hidden>Back</button>
+<button type="button" id="next" class="btn-main">Continue</button>
+</div>
+</div>
+<script src="/preview/shared/preview-bar.js"></script>
+<script>(function(){
+  // Sample nights for the preview: the next three Fridays, the third one full.
+  var nights=[], d=new Date(); d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));
+  for(var i=0;i<3;i++){var n=new Date(d);n.setDate(d.getDate()+7*i);nights.push({date:n,left:[6,14,0][i]});}
+  var PAY=[{id:'now',title:'Pay $10 now',sub:'Card or Apple Pay. Skip the line at check-in.'},{id:'door',title:'Pay at the door',sub:'Cash or card. Your spot is held until 10:30PM.'}];
+  var st={step:1,night:0,pay:'now'};
+  var fmt=function(x){return x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});};
+  var $=function(id){return document.getElementById(id);};
+  function render(){
+    $('nights').innerHTML='';
+    nights.forEach(function(n,i){
+      var b=document.createElement('button');b.type='button';b.className='card'+(st.night===i?' sel':'');
+      b.innerHTML='<span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><strong style="font-size:18px"></strong><span style="font-size:13px;color:#C9C9D1">10:30PM–12AM</span></span><span class="badge'+(n.left?'':' full')+'"></span>';
+      b.querySelector('strong').textContent=fmt(n.date);
+      b.querySelector('.badge').textContent=n.left?n.left+' spots left':'Full · waitlist';
+      b.onclick=function(){st.night=i;render();};
+      $('nights').appendChild(b);
+    });
+    $('pays').innerHTML='';
+    PAY.forEach(function(p){
+      var b=document.createElement('button');b.type='button';b.className='card col'+(st.pay===p.id?' sel':'');
+      b.innerHTML='<strong style="font-size:16px"></strong><span style="font-size:13px;color:#C9C9D1"></span>';
+      b.querySelector('strong').textContent=p.title;b.querySelector('span').textContent=p.sub;
+      b.onclick=function(){st.pay=p.id;render();};
+      $('pays').appendChild(b);
+    });
+    document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',+s.dataset.step===st.step);});
+    $('stepText').textContent=st.step<3?'Step '+st.step+' of 2':'';
+    $('foot').hidden=st.step===3;
+    $('back').hidden=st.step!==2;
+    var n=nights[st.night];
+    $('next').textContent=st.step===1?(n.left?'Continue':'Join the waitlist'):(st.pay==='now'?'Pay $10 & save my spot':'Save my spot');
+    $('chosen').textContent=n.date.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}).toUpperCase();
+    $('payLabel').textContent=st.pay==='now'?'Paid · $10':'$10 at the door';
+  }
+  $('next').onclick=function(){st.step++;render();window.scrollTo(0,0);};
+  $('back').onclick=function(){st.step=1;render();};
+  $('done').onclick=function(){st.step=1;render();};
+  render();
+})();</script>
+</body>
+</html>

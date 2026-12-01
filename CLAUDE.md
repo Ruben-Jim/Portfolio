@@ -22,6 +22,12 @@ CWR's marketing site, plus the admin hub (pipeline CRM, DM inbox, blog/portfolio
 - **Admin popups: never use the browser's `confirm()` / `alert()` / `prompt()`.** Use `window.CwrUI` (`assets/js/admin-ui.js`): `await CwrUI.confirm({ title, message, confirmLabel, tone: 'danger' })`, `CwrUI.choose`, `CwrUI.prompt`, and `CwrUI.toast(msg, { tone })`. Preflight fails on browser popups.
 - **Admin overlays stack by layer, not by number.** Give a new drawer, modal or sheet root `data-layer="drawer|modal|modal-raised|confirm"` and no `z-index`. Variables are in `style.css` (`--z-drawer` … `--z-toast`). Floating buttons get `data-float` and hide while any overlay is open.
 
+### Prospect previews (`/preview/<slug>/`)
+- Website previews for prospects live in `preview/<slug>/` (home, one flow like `quote/` or `pickup/`, `links/`, `img/`, `og.jpg`). Read `preview/README.md` before adding one.
+- They're standalone pages: no `style.css`/`script.js`, not part of the 20 shells, never in `sitemap.xml` and never linked from the public site. `/preview/` itself redirects home so there's no list of prospects.
+- Every page has noindex (meta + the `/preview/*` header in `cloudflare/_headers`), OG tags with `og:image` at `https://rubenjimenez.dev/preview/<slug>/og.jpg`, and the shared CWR bar (`<body data-preview-client="…">` + `/preview/shared/preview-bar.js`). Preflight checks all three.
+- A prospect who passes: delete their folder. One who signs: their real build lives elsewhere; redirect or delete the folder.
+
 ### Commands
 - Local: `python3 -m http.server`, or `serve` with `serve.json`
 - Tests: `node scripts/test-*.mjs` (9 suites)

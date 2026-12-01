@@ -22,7 +22,7 @@
  *    build-site.mjs copies cloudflare/_headers + _redirects into it.
  */
 import { projectPageFiles } from './lib/project-pages.mjs';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -158,6 +158,36 @@ for (const g of staleGuides(ROOT)) {
     try { readFileSync(join(ROOT, 'cloudflare', name), 'utf8'); } catch { fail(`cloudflare/${name} missing: _site/ would be built without it`); }
     if (!build.includes(`'${name}'`)) fail(`scripts/build-site.mjs no longer copies cloudflare/${name} into _site/`);
   }
+}
+
+// 9. Previews: /preview/<slug>/ pages stay out of search and carry the link card + CWR bar.
+{
+  const previewRoot = join(ROOT, 'preview');
+  const pages = [];
+  (function walk(dir) {
+    let names = [];
+    try { names = readdirSync(dir); } catch { return; }
+    for (const name of names) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (name === 'index.html') pages.push(full);
+    }
+  })(previewRoot);
+  for (const file of pages) {
+    const rel = file.slice(ROOT.length + 1);
+    const html = readFileSync(file, 'utf8');
+    if (!/<meta name="robots" content="noindex/.test(html)) fail(`${rel}: missing <meta name="robots" content="noindex, nofollow">`);
+    if (rel === 'preview/index.html') continue; // the /preview/ redirect page
+    const slug = rel.split('/')[1];
+    if (slug === 'shared') continue;
+    if (!html.includes(`property="og:image" content="https://rubenjimenez.dev/preview/${slug}/og.jpg"`)) fail(`${rel}: og:image must be https://rubenjimenez.dev/preview/${slug}/og.jpg`);
+    if (!html.includes('/preview/shared/preview-bar.js') || !html.includes('data-preview-client=')) fail(`${rel}: missing the CodeWithRuben preview bar (data-preview-client + /preview/shared/preview-bar.js)`);
+    try { statSync(join(previewRoot, slug, 'og.jpg')); } catch { fail(`preview/${slug}/og.jpg missing (1200×630 link card)`); }
+  }
+  try {
+    if (readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').includes('/preview')) fail('sitemap.xml lists a /preview page: previews must stay out of search');
+  } catch {}
+  if (!readFileSync(join(ROOT, 'scripts/build-site.mjs'), 'utf8').includes("'preview'")) fail("scripts/build-site.mjs PUBLIC no longer includes 'preview'");
 }
 
 if (failures.length) {

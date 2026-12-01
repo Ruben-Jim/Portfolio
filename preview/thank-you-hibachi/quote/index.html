@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Get your hibachi party price — Thank You Hibachi (preview)</title>
+<meta name="description" content="Pick your date, area and guest count to see an instant hibachi party estimate. A website preview for Thank You Hibachi by CodeWithRuben.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubenjimenez.dev/preview/thank-you-hibachi/quote/">
+<meta property="og:title" content="Get your hibachi party price — Thank You Hibachi (preview)">
+<meta property="og:description" content="Pick your date, area and guest count to see an instant hibachi party estimate. A website preview for Thank You Hibachi by CodeWithRuben.">
+<meta property="og:image" content="https://rubenjimenez.dev/preview/thank-you-hibachi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rubenjimenez.dev/preview/thank-you-hibachi/og.jpg">
+<link rel="icon" href="/preview/thank-you-hibachi/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A09}
+a{color:#F6F1EA;text-decoration:none}a:hover{color:#FFC23D}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+</style>
+<link rel="stylesheet" href="/preview/shared/preview-bar.css">
+<style>[data-if][hidden]{display:none!important}
+@media (max-width: 900px){
+  .qbody{flex-direction:column}
+  .qbody main{padding:24px 18px!important}
+  .qbody aside{width:auto!important;border-left:none!important;border-top:1px solid #2A2724;padding:24px 18px!important}
+  header{padding:14px 18px!important;flex-wrap:wrap;gap:10px}
+  header > a[href^="tel"]{display:none}
+  .qbody main div[style*="gap: 20px"]{flex-wrap:wrap}
+  .qbody main div[style*="gap: 20px"] > *{flex:1 1 240px!important}
+  .qbody main div[style*="repeat(3, minmax(0, 1fr))"]{grid-template-columns:1fr!important}
+  .qbody main h1{font-size:40px!important}
+}</style>
+</head>
+<body data-preview-client="Thank You Hibachi">
+<div style="min-height: calc(100dvh - 44px); box-sizing: border-box; background: #0B0A09; color: #F6F1EA; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+<header style="border-bottom: 1px solid #2A2724; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="/preview/thank-you-hibachi/" style="display: flex; align-items: center; gap: 10px; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 26px"><img src="/preview/thank-you-hibachi/img/logo.png" alt="Thank You Hibachi logo" style="width: 44px; height: 44px; object-fit: contain"><span>Thank You <span style="color: #E8261F">Hibachi</span></span></a>
+<div style="display: flex; gap: 8px; align-items: center">
+<template data-for="steps" data-as="st">
+<span style="{{st.style}}">{{st.label}}</span>
+</template>
+</div>
+<a href="tel:9092944719" style="color: #CFC6BB; font-size: 14px">(909) 294-4719</a>
+</header>
+
+<div class="qbody" style="flex: 1; display: flex; min-height: 0">
+<main style="flex: 1; padding: 40px 48px; display: flex; flex-direction: column; gap: 24px; min-width: 0">
+
+<div data-if="s1" style="display: contents">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 52px; line-height: 1.1">Tell us about <span style="color: #E8261F">your party</span></h1>
+<div style="display: flex; gap: 20px">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CFC6BB">Event date
+<input type="date" value="2026-12-19" style="background: #161412; border: 1px solid #4A4540; border-radius: 12px; padding: 14px; color: #F6F1EA; font-size: 16px; color-scheme: dark">
+</label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CFC6BB">Start time
+<input type="time" value="18:00" style="background: #161412; border: 1px solid #4A4540; border-radius: 12px; padding: 14px; color: #F6F1EA; font-size: 16px; color-scheme: dark">
+</label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; color: #CFC6BB">Where is the party?</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<template data-for="areas" data-as="ar">
+<button type="button" data-on="ar.pick" style="{{ar.style}}">{{ar.name}}</button>
+</template>
+</div>
+</div>
+<div style="display: flex; gap: 20px">
+<div style="flex: 1; background: #161412; border: 1px solid #2A2724; border-radius: 16px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between">
+<span><strong style="font-size: 18px">Adults</strong><br><span style="color: #A39A90; font-size: 13px">13 and up</span></span>
+<span style="display: flex; align-items: center; gap: 14px">
+<button type="button" aria-label="Fewer adults" data-on="adultsDown" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4A4540; background: transparent; color: #F6F1EA; font-size: 22px">−</button>
+<strong style="font-size: 24px; min-width: 32px; text-align: center"><span data-text="adults"></span></strong>
+<button type="button" aria-label="More adults" data-on="adultsUp" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4A4540; background: transparent; color: #F6F1EA; font-size: 22px">+</button>
+</span>
+</div>
+<div style="flex: 1; background: #161412; border: 1px solid #2A2724; border-radius: 16px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between">
+<span><strong style="font-size: 18px">Kids</strong><br><span style="color: #A39A90; font-size: 13px">12 and under</span></span>
+<span style="display: flex; align-items: center; gap: 14px">
+<button type="button" aria-label="Fewer kids" data-on="kidsDown" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4A4540; background: transparent; color: #F6F1EA; font-size: 22px">−</button>
+<strong style="font-size: 24px; min-width: 32px; text-align: center"><span data-text="kids"></span></strong>
+<button type="button" aria-label="More kids" data-on="kidsUp" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4A4540; background: transparent; color: #F6F1EA; font-size: 22px">+</button>
+</span>
+</div>
+</div>
+</div>
+</div>
+
+<div data-if="s2" style="display: contents">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h1 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 52px; line-height: 1.1">Build <span style="color: #E8261F">your menu</span></h1>
+<p style="margin: 0; color: #CFC6BB; line-height: 1.6">Every guest gets salad, fried rice, grilled veggies and 2 classic proteins (chicken, steak, shrimp, salmon or tofu). Upgrades are per guest.</p>
+<span style="font-size: 13px; letter-spacing: 2px; color: #FFC23D; font-weight: 600">PREMIUM UPGRADES</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<template data-for="upgrades" data-as="up">
+<button type="button" data-on="up.toggle" style="{{up.style}}"><strong style="font-size: 17px">{{up.name}}</strong><span style="color: #CFC6BB; font-size: 14px">{{up.price}}</span></button>
+</template>
+</div>
+<span style="font-size: 13px; letter-spacing: 2px; color: #FFC23D; font-weight: 600">ADD-ONS</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<template data-for="addons" data-as="ad">
+<button type="button" data-on="ad.toggle" style="{{ad.style}}"><strong style="font-size: 17px">{{ad.name}}</strong><span style="color: #CFC6BB; font-size: 14px">{{ad.price}}</span></button>
+</template>
+</div>
+</div>
+</div>
+
+<div data-if="s3" style="display: contents">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h1 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 52px; line-height: 1.1">Where do we <span style="color: #E8261F">send it?</span></h1>
+<p style="margin: 0; color: #CFC6BB; line-height: 1.6">No payment yet. The chef checks the date and texts you to confirm, then you get a deposit link to hold your spot.</p>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CFC6BB">Full name
+<input type="text" placeholder="Your name" style="background: #161412; border: 1px solid #4A4540; border-radius: 12px; padding: 14px; color: #F6F1EA; font-size: 16px">
+</label>
+<div style="display: flex; gap: 20px">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CFC6BB">Mobile number
+<input type="tel" placeholder="(555) 555-5555" style="background: #161412; border: 1px solid #4A4540; border-radius: 12px; padding: 14px; color: #F6F1EA; font-size: 16px">
+</label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CFC6BB">Email
+<input type="email" placeholder="you@email.com" style="background: #161412; border: 1px solid #4A4540; border-radius: 12px; padding: 14px; color: #F6F1EA; font-size: 16px">
+</label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CFC6BB">Event address or city
+<input type="text" placeholder="Street, city" style="background: #161412; border: 1px solid #4A4540; border-radius: 12px; padding: 14px; color: #F6F1EA; font-size: 16px">
+</label>
+</div>
+</div>
+
+<div data-if="s4" style="display: contents">
+<div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start; padding-top: 40px">
+<span style="width: 72px; height: 72px; border-radius: 50%; background: #E8261F; display: flex; align-items: center; justify-content: center">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>
+</span>
+<h1 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 64px; line-height: 1.05">Thank you! <span style="color: #E8261F">(You're welcome.)</span></h1>
+<p style="margin: 0; color: #CFC6BB; font-size: 18px; line-height: 1.6; max-width: 560px">Your request is in. The chef will text you within [ ] hours to confirm the date. Once confirmed, you'll get a link to pay your <span data-text="deposit"></span> deposit and lock it in.</p>
+<button type="button" data-on="restart" style="border: 1px solid #4A4540; background: transparent; color: #F6F1EA; padding: 14px 24px; border-radius: 999px; font-size: 15px; font-weight: 600">Start another quote</button>
+</div>
+</div>
+
+<div style="margin-top: auto; display: flex; justify-content: space-between">
+<div data-if="showBack" style="display: contents">
+<button type="button" data-on="back" style="border: 1px solid #4A4540; background: transparent; color: #F6F1EA; padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: 600">Back</button>
+</div>
+<span></span>
+<div data-if="showNext" style="display: contents">
+<button type="button" data-on="next" style="border: none; background: #E8261F; color: #FFFFFF; padding: 16px 32px; border-radius: 999px; font-size: 16px; font-weight: 700"><span data-text="nextLabel"></span></button>
+</div>
+</div>
+</main>
+
+<aside style="width: 380px; background: #161412; border-left: 1px solid #2A2724; padding: 40px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; letter-spacing: 2px; color: #FFC23D; font-weight: 600">YOUR ESTIMATE</span>
+<span style="font-family: Anton, sans-serif; font-size: 64px; line-height: 1"><span data-text="total"></span></span>
+<span style="color: #A39A90; font-size: 13px">Sample pricing for this preview</span>
+<div style="border-top: 1px solid #2A2724; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<template data-for="lines" data-as="ln">
+<span style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #CFC6BB">{{ln.label}}</span><span>{{ln.amount}}</span></span>
+</template>
+</div>
+<div data-if="minApplied" style="display: contents">
+<span style="background: #2B1A0E; color: #FFD677; border-radius: 10px; padding: 10px 12px; font-size: 13px">Party minimum applied</span>
+</div>
+<div style="margin-top: auto; border-top: 1px solid #2A2724; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #CFC6BB">
+<span style="display: flex; justify-content: space-between"><span>Deposit after chef confirms</span><strong style="color: #F6F1EA"><span data-text="deposit"></span></strong></span>
+<span>Area: <span data-text="areaName"></span>. Balance due on event day. A travel fee may apply for longer drives.</span>
+</div>
+</aside>
+</div>
+</div>
+<script src="/preview/shared/preview-bar.js"></script>
+<script>(function(){
+  // Sample pricing for the preview. Swap in the chef's real numbers when building it for real.
+  var P={pricePerAdult:60,pricePerKid:30,minimum:600,depositPct:25};
+  var s={step:1,area:'Inland Empire',adults:15,kids:5,up:{},add:{}};
+  function set(p){for(var k in p)s[k]=p[k];render();}
+  function vals(){
+    var pa=P.pricePerAdult,pk=P.pricePerKid,min=P.minimum,dp=P.depositPct;
+    var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+    var guests=s.adults+s.kids;
+    var UP=[{id:'filet',name:'Filet mignon',per:10},{id:'scallop',name:'Scallops',per:8},{id:'lobster',name:'Lobster tail',per:15}];
+    var AD=[{id:'noodle',name:'Yakisoba noodles',per:5},{id:'gyoza',name:'Gyoza',per:6},{id:'edamame',name:'Edamame',per:4}];
+    var chip=function(on){return 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px; border-radius: 14px; text-align: left; color: #F6F1EA; '+(on?'background: #2B1A0E; border: 2px solid #FFC23D':'background: #161412; border: 2px solid #2A2724');};
+    var toggle=function(key,id){return function(){var o={};for(var k in s[key])o[k]=s[key][k];o[id]=!o[id];var p={};p[key]=o;set(p);};};
+    var lines=[{label:s.adults+' adults × '+money(pa),amount:money(s.adults*pa)}];
+    if(s.kids)lines.push({label:s.kids+' kids × '+money(pk),amount:money(s.kids*pk)});
+    var sub=s.adults*pa+s.kids*pk;
+    UP.map(function(x){return['up',x];}).concat(AD.map(function(x){return['add',x];})).forEach(function(kx){var k=kx[0],x=kx[1];
+      if(s[k][x.id]){lines.push({label:x.name+' × '+guests,amount:money(x.per*guests)});sub+=x.per*guests;}});
+    var total=Math.max(sub,min);
+    var areas=['Los Angeles','Orange County','Inland Empire','San Diego','SFV'];
+    var labels=['1  Party','2  Menu','3  Contact'];
+    return {
+      s1:s.step===1,s2:s.step===2,s3:s.step===3,s4:s.step===4,
+      steps:labels.map(function(l,i){return{label:l,style:'padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; '+(s.step===i+1?'background: #E8261F; color: #FFFFFF':s.step>i+1?'background: #2B1A0E; color: #FFD677':'background: #161412; color: #A39A90')};}),
+      areas:areas.map(function(a){return{name:a,pick:function(){set({area:a});},style:'padding: 12px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; '+(s.area===a?'background: #FFC23D; color: #0B0A09; border: 1px solid #FFC23D':'background: transparent; color: #F6F1EA; border: 1px solid #4A4540')};}),
+      adults:s.adults,kids:s.kids,
+      adultsUp:function(){set({adults:s.adults+1});},adultsDown:function(){set({adults:Math.max(1,s.adults-1)});},
+      kidsUp:function(){set({kids:s.kids+1});},kidsDown:function(){set({kids:Math.max(0,s.kids-1)});},
+      upgrades:UP.map(function(x){return{name:x.name,price:'+$'+x.per+' per guest',toggle:toggle('up',x.id),style:chip(s.up[x.id])};}),
+      addons:AD.map(function(x){return{name:x.name,price:'+$'+x.per+' per guest',toggle:toggle('add',x.id),style:chip(s.add[x.id])};}),
+      lines:lines,total:money(total),minApplied:sub<min,deposit:money(total*dp/100),areaName:s.area,
+      showBack:s.step>1&&s.step<4,showNext:s.step<4,
+      nextLabel:s.step===3?'Send to the chef':'Continue',
+      next:function(){set({step:s.step+1});window.scrollTo(0,0);},back:function(){set({step:s.step-1});},
+      restart:function(){set({step:1});}
+    };
+  }
+  var esc=function(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+  var V={};
+  function render(){
+    V=vals();
+    document.querySelectorAll('[data-if]').forEach(function(el){el.hidden=!V[el.getAttribute('data-if')];});
+    document.querySelectorAll('[data-text]').forEach(function(el){el.textContent=V[el.getAttribute('data-text')];});
+    document.querySelectorAll('template[data-for]').forEach(function(t){
+      var name=t.getAttribute('data-for'),as=t.getAttribute('data-as');
+      var p=t.parentNode;p.querySelectorAll('[data-gen="'+name+'"]').forEach(function(n){n.remove();});
+      var html=(V[name]||[]).map(function(item,i){
+        return t.innerHTML.replace(/data-on="(\w+)\.(\w+)"/g,function(m,v,k){return 'data-on="'+name+':'+i+':'+k+'"';})
+          .replace(/\{\{\s*(\w+)\.(\w+)\s*\}\}/g,function(m,v,k){return v===as?esc(item[k]):m;});
+      }).join('');
+      var box=document.createElement('div');box.innerHTML=html;
+      Array.prototype.slice.call(box.children).forEach(function(n){n.setAttribute('data-gen',name);p.insertBefore(n,t);});
+    });
+  }
+  document.addEventListener('click',function(ev){
+    var el=ev.target.closest('[data-on]');if(!el)return;
+    var key=el.getAttribute('data-on'),parts=key.split(':');
+    var fn=parts.length===3?(V[parts[0]][+parts[1]]||{})[parts[2]]:V[key];
+    if(typeof fn==='function')fn();
+  });
+  render();
+})();</script>
+</body>
+</html>

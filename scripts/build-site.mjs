@@ -31,6 +31,7 @@ const PUBLIC = [
   'linktree.html',
   'link-in-bio.html',
   'kits',                // template kit sales pages (kits/courses.html)
+  'preview',             // prospect previews /preview/<slug>/ (noindex; see preview/README.md)
   'testimonial.html',
   'admin.webmanifest',   // home-screen admin app (added on /admin only)
   'admin-sw.js',         // admin push notifications; must sit at the root
