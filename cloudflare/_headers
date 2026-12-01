@@ -55,6 +55,10 @@
 /assets/css/portfolio-markdown.css
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+# examples/instagram/*.html (post capture pages) link it relatively, no ?v=.
+/assets/css/ig-mockup.css
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
 /assets/js/dm-migration.js
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
