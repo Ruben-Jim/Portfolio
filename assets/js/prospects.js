@@ -781,6 +781,7 @@
     return '<p class="prospect-preview" style="margin:6px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center">' +
       '<a href="' + esc(previewUrl(p.previewSlug)) + '?me=1" target="_blank" rel="noopener">Preview</a> · ' + seen + ' ' +
       '<button type="button" class="outreach-btn" data-act="copy-preview">Copy link</button>' +
+      '<button type="button" class="outreach-btn" data-act="add-preview">Change</button>' +
     '</p>';
   }
 
@@ -815,6 +816,7 @@
         (p.scriptId ? '<button type="button" class="outreach-btn outreach-btn--primary" data-act="script">Open script</button>' : '') +
         (tel && st !== 'dead' ? '<a class="outreach-btn" data-act="deposit-text" href="' + esc(depositSmsHref(p)) + '">Text deposit ($' + DEPOSIT_AMOUNT + ')</a>' : '') +
         ((st === 'replied' || st === 'mockup') && !p.leadId ? '<button type="button" class="outreach-btn outreach-btn--pipeline" data-act="promote">Add to pipeline</button>' : '') +
+        (!p.previewSlug && st !== 'dead' ? '<button type="button" class="outreach-btn" data-act="add-preview">Add preview</button>' : '') +
         '<button type="button" class="outreach-btn" data-act="toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'Close' : 'Log outcome') + '</button>' +
       '</div>' +
       (open ? detail(p, touches) : '') +
@@ -940,6 +942,12 @@
       var act = btn.getAttribute('data-act');
       var id = cardId(btn);
       if (act === 'toggle') { expanded[id] = !expanded[id]; renderList(); }
+      else if (act === 'add-preview') {
+        expanded[id] = true;
+        renderList();
+        var field = els.root.querySelector('.prospect-card[data-id="' + id + '"] [data-field="previewSlug"]');
+        if (field) { field.scrollIntoView({ block: 'center' }); field.focus(); }
+      }
       else if (act === 'toggle-add') setAddOpen(els.addPanel.hidden);
       else if (act === 'toggle-niches') {
         showNiches = !showNiches;
