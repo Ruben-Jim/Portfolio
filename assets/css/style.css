@@ -34976,8 +34976,10 @@ body.amn-on article.admin.active {
 }
 
 /* Kit store entry points (menu, footer, project pages): hidden until the store is open
-   (live key) or the admin is signed in. window.syncKitsEntryPoints sets the class. */
-html:not(.kits-entry-on) [data-kits-entry] { display: none !important; }
+   (live key) or the admin is signed in. window.syncKitsEntryPoints sets .kits-entry-on; the
+   inline #kits-entry-early script in index.html sets .kits-entry-guess from the last visit so
+   they don't pop in a second after load. */
+html:not(.kits-entry-on):not(.kits-entry-guess) [data-kits-entry] { display: none !important; }
 .project-page-kit {
   display: block; max-width: 46ch; margin: 18px auto 0; padding-top: 16px; text-align: center; line-height: 1.6;
   border-top: 1px solid hsla(0, 0%, 100%, 0.08); color: var(--light-gray-70, hsla(0, 0%, 84%, 0.7)); font-size: var(--fs-7);

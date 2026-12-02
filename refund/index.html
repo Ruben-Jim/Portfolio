@@ -35,6 +35,35 @@
     })(window);
   </script>
   <meta charset="UTF-8">
+  <script id="kits-entry-early">
+    /* Kits menu items ([data-kits-entry]) only show once script.js confirms the admin (test mode)
+       or the open store, about a second after load. Remember the last answer on this browser and
+       show them from the first paint (.kits-entry-guess, style.css). When Firebase reports the
+       sign-in, the real answer (.kits-entry-on) takes over and the guess is dropped. */
+    (function () {
+      var KEY = 'cwr_kits_entry', root = document.documentElement;
+      function save(on) { try { if (on) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} }
+      try { if (localStorage.getItem(KEY) === '1') root.classList.add('kits-entry-guess'); } catch (e) {}
+      function isOn() { return root.classList.contains('kits-entry-on'); }
+      function settle() { save(isOn()); root.classList.remove('kits-entry-guess'); }
+      new MutationObserver(function () { if (isOn()) save(true); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+      var tries = 0;
+      (function waitForAuth() {
+        if (typeof window.onAuthStateChanged !== 'function' || !window.firebaseAuth) {
+          if (++tries > 60) { settle(); return; } // no auth after ~6s: settle on what script.js decided
+          setTimeout(waitForAuth, 100); return;
+        }
+        window.onAuthStateChanged(window.firebaseAuth, function (user) {
+          // Signed out: settle now. Signed in: give script.js up to 4s to mark the admin.
+          var waited = 0;
+          (function check() {
+            if (!user || isOn() || waited >= 4000) { settle(); return; }
+            waited += 200; setTimeout(check, 200);
+          })();
+        });
+      })();
+    })();
+  </script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- SPA routes (/portfolio, /admin, …): relative ./assets/* must resolve from site root -->
@@ -111,7 +140,7 @@
     - custom css link
   -->
   <link rel="preload" as="image" href="/assets/images/hero/brand-r.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=kits2-20261125">
+  <link rel="stylesheet" href="/assets/css/style.css?v=kits3-20261202">
   <link rel="stylesheet" href="/assets/css/customer-chat.css?v=cc-20261123">
   <link rel="stylesheet" href="/assets/css/portfolio-markdown.css?v=guide-lang-20261109">
   <style id="admin-auth-critical">
