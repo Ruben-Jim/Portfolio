@@ -18,7 +18,9 @@
   var PATH = 'agencyPricing';
   var MONTHLY = { essential: 79, standard: 150, priority: 300 };
   var TIERS = ['essential', 'standard', 'priority'];
-  var DEFAULTS = { yearlyDiscountPct: 45, promo: { enabled: false, months: 3, pct: 50 } };
+  // Matches the live /agencyPricing.yearlyDiscountPct (35% since late 2026); used before it loads and for the
+  // typed fallbacks sync-prices checks. Shelton/proCleaning keep 45% via their per-project override.
+  var DEFAULTS = { yearlyDiscountPct: 35, promo: { enabled: false, months: 3, pct: 50 } };
 
   var config = normalizeConfig(null);
   var listeners = [];
@@ -58,7 +60,7 @@
   }
 
   /**
-   * Whole-dollar math, rounded up so 45% keeps today's $522 Essential price.
+   * Whole-dollar math, rounded up (45% gives $522 Essential, 35% gives $617).
    * Done in integers — 1800 * 0.7 is 1259.9999… in floating point.
    */
   function quote(tier, pctOverride) {

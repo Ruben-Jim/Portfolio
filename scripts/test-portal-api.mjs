@@ -108,7 +108,7 @@ data.agencyBusinessDocuments.D7 = { clientName: 'Pro Cleaning', type: 'invoice',
 const pick = await handle(db, { action: 'requestPlan', token: TA, planTier: 'standard', billingPreference: 'annual', total: 1, amount: 1 }, NOW);
 const inv = pick.invoice && getAt('agencyBusinessDocuments/' + pick.invoice.id);
 ok(inv && inv.type === 'invoice' && inv.status === 'sent', 'picking a plan creates an unpaid invoice');
-ok(inv && inv.total === 990, 'annual Standard billed at the site price, not a number from the browser');
+ok(inv && inv.total === 1170, 'annual Standard billed at the site price (35% default), not a number from the browser');
 ok(inv && inv.invoiceNumber === 'INV-2027-0008', 'invoice takes the next number for the year');
 ok(inv && inv.dueDate === '2027-01-30', 'invoice due 15 days out');
 ok(inv && inv.clientName === 'Shelton Springs' && inv.maintenancePlanId === 'standard' && inv.maintenanceBilling === 'annual' &&

@@ -118,8 +118,8 @@ store['outreach-ads'].checked = true;
 store['outreach-ads'].change();   // carpet + running ads → cleaning-ads
 ok(store['outreach-var-demo'].value==='https://procleaning.expo.app',
    `demo link prefilled from script data (got "${store['outreach-var-demo'].value}")`);
-store['outreach-steps'].children[0].click();   // back to Text
-ok(body().includes('procleaning.expo.app'), 'preview uses the prefilled demo link');
+store['outreach-steps'].children[2].click();   // Email (first texts carry no link; the email does)
+ok(body().includes('procleaning.expo.app'), 'email uses the prefilled demo link');
 
 // Email opens admin's own compose drawer with the script text (not a mailto: link).
 let composed = null;

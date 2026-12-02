@@ -53,7 +53,7 @@ ok(Object.keys(NICHES).every((id) => /cold call/i.test(byId[id].call) && /Voicem
   'each call opener says it is a cold call, and has a voicemail');
 
 // Channel rules.
-ok(ALL.every((id) => /Reply STOP to opt out\.$/.test(byId[id].text.trim())), 'every text ends with "Reply STOP to opt out."');
+ok(ALL.every((id) => /Not for you\? Just say so and I won’t text again\.$/.test(byId[id].text.trim())), 'every text ends with the opt-out ("Not for you? Just say so…")');
 const subjectWords = ALL.map((id) => [id, byId[id].subject.replace(/^Subject:\s*/, '').trim().split(/\s+/).length]);
 ok(ALL.every((id) => /^Subject: /.test(byId[id].subject)) && subjectWords.every(([, n]) => n >= 2 && n <= 4),
   'subjects are 2–4 words: ' + subjectWords.map(([id, n]) => id.replace('mf-', '') + ' ' + n).join(', '));
@@ -66,7 +66,7 @@ ok(ALL.every((id) => !/^Subject: Re:/i.test(byId[id].subject)), 'no fake "Re:" s
 const ready = byId['mf-mockup-ready'];
 ok(/\[demo link\]/.test(ready.text) && /\[demo link\]/.test(ready.email), 'Mockup ready sends the mockup link');
 ok(/15 minutes/.test(ready.text) && /15 minutes/.test(ready.email), 'Mockup ready asks for a 15-minute walkthrough');
-ok(/\[package\]/.test(ready.call) && /\$250 deposit/.test(ready.call), 'the walkthrough call gives the price ([package]) and the $250 deposit');
+ok(/\[package\]/.test(ready.call) && /50% to start/.test(ready.call) && !/\$250/.test(ready.call), 'the walkthrough call gives the price ([package]) and the 50% to start');
 ok(/still taking on new jobs/i.test(byId['mf-last-check'].text), 'the day-14 check-in asks if they are still taking on new jobs');
 
 // Picker group: everything mf- sits under "Mockup first".

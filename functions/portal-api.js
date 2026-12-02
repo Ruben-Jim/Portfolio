@@ -31,7 +31,7 @@ const PLAN_TITLES = { essential: "Essential Care", standard: "Standard Care", pr
 // shows prices with that file, the server bills with this one, and
 // test-portal-api.mjs fails if the two ever disagree.
 const CARE_MONTHLY = { essential: 79, standard: 150, priority: 300 };
-const CARE_DEFAULTS = { yearlyDiscountPct: 45, promoMonths: 3, promoPct: 50 };
+const CARE_DEFAULTS = { yearlyDiscountPct: 35, promoMonths: 3, promoPct: 50 }; // same as assets/js/care-pricing.js DEFAULTS
 const INVOICE_DUE_DAYS = 15;
 const CWR_TIME_ZONE = "America/Los_Angeles";
 

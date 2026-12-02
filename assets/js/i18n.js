@@ -25,9 +25,9 @@
       /* ── Home ───────────────────────────────────────────── */
       'home.brand_sub':       'Web &amp; Mobile Dev Studio',
       'home.hero_title':      'Run your business<br>from your phone',
-      'home.price_line':      'Packages from <strong>{pkg_from}</strong> · Maintenance starting as low as <strong>$44/mo</strong>',
+      'home.price_line':      'Packages from <strong>{pkg_from}</strong> · Maintenance starting as low as <strong>{ess_permo}/mo</strong>',
       'home.proof_line':      '<span class="cwr-landing-proof-accent">Fresno-based studio</span> · Web + iOS + Android · Real-time admin dashboards',
-      'home.cta_start':       'Start a project',
+      'home.cta_start':       'Get my free mockup',
       'home.cta_pricing':     'See pricing',
       'home.cta_work':        'View work',
       'home.clients_label':   'Trusted by',
@@ -57,7 +57,7 @@
       'home.testimonials_title':  'What clients say',
       'home.testimonials_link':   'Read more',
       'home.cta_title':       'Ready to run your business from your phone?',
-      'home.cta_lead':        'Packages from <strong>{pkg_from}</strong> · Maintenance starting as low as <strong>$44/mo</strong> · Fresno-based studio',
+      'home.cta_lead':        'Packages from <strong>{pkg_from}</strong> · Maintenance starting as low as <strong>{ess_permo}/mo</strong> · Fresno-based studio',
 
       /* ── About ──────────────────────────────────────────── */
       'about.title':          'About',
@@ -102,7 +102,7 @@
 
       /* ── Services & Pricing ─────────────────────────────── */
       'services.title':        'Pricing &amp; Services',
-      'services.intro':        'Housecall Pro, Jobber, GoDaddy, and tools like them rent you a template — monthly fees, their rules, and no way to own it. We license a branded website and app built around how you actually work. You pay a setup package, then a monthly care plan for hosting, updates, and support. CodeWithRuben owns the product until you buy it out. Every package includes 1 month of the care plan you pick.',
+      'services.intro':        'Housecall Pro, Jobber, GoDaddy, and tools like them rent you a generic template, with monthly fees and their rules. We build a branded website and app around how you actually work, and keep it running for you. You pay a setup package, then a monthly care plan for hosting, updates, and support. Every package includes 1 month of the care plan you pick. Want to own the code outright? There’s an Ownership Upgrade.',
 
       'services.platform_website': 'Website',
       'services.platform_web_admin': 'Website + Admin',
@@ -111,7 +111,7 @@
 
       'services.page_title':   'Starter Package',
       'services.page_sub':     'One public page for customers, plus an owner admin — like a lawn-care site with quotes, jobs, and messages. No phone app.',
-      'services.page_note':    'Fixed package \u00b7 ~1 week \u00b7 Maintenance included \u00b7 1 month only',
+      'services.page_note':    'Fixed price \u00b7 ~1 week \u00b7 First month of care included',
       'services.page_f1':      'One branded page (home) for customers',
       'services.page_f2':      'Owner admin at /admin',
       'services.page_f3':      'Quotes, inbox, and a simple job list',
@@ -131,7 +131,7 @@
 
       'services.web_title':    'Multi-Page Package',
       'services.web_sub':      'A 1\u20133 page branded site plus the same owner admin \u2014 more room than Starter Package, still no phone app.',
-      'services.web_note':     'Fixed package \u00b7 ~1\u20132 weeks \u00b7 Maintenance included \u00b7 1 month only',
+      'services.web_note':     'Fixed price \u00b7 ~1\u20132 weeks \u00b7 First month of care included',
       'services.web_f1':       'Everything in Starter Package',
       'services.web_f2':       '1\u20133 pages instead of one',
       'services.web_f3':       'Live chat, gallery, and extra forms',
@@ -140,7 +140,7 @@
 
       'services.starter_title': 'Website + App Package',
       'services.starter_sub':   'The same branded site, plus iOS &amp; Android for you and the team. Customers stay on the website \u2014 quotes and chat, not a full ops dashboard.',
-      'services.starter_note':  'Fixed package \u00b7 ~2\u20133 weeks \u00b7 Maintenance included \u00b7 1 month only',
+      'services.starter_note':  'Fixed price \u00b7 ~2\u20133 weeks \u00b7 First month of care included',
       'services.starter_f1':    'Everything in Multi-Page Package',
       'services.starter_f2':    'iOS &amp; Android for you and the team',
       'services.starter_f3':    'App store setup',
@@ -150,7 +150,7 @@
       'services.growth_badge':  'Most Popular',
       'services.growth_title':  'Growth Package',
       'services.growth_sub':    'One branded website for customers, iOS &amp; Android for the crew, and an admin to run leads, jobs, money, and the team.',
-      'services.growth_note':   'Fixed package \u00b7 3\u20134 weeks \u00b7 Maintenance included \u00b7 1 month only',
+      'services.growth_note':   'Fixed price \u00b7 3\u20134 weeks \u00b7 First month of care included',
       'services.growth_f1':     'Everything in Website + App Package',
       'services.growth_f2':     'Admin: calendar, crew, and job workflow',
       'services.growth_f3':     'Stripe, PDFs, and Tap to Pay',
@@ -165,8 +165,11 @@
       'services.faq_eyebrow': 'FAQ',
       'services.faq_title': 'Questions, answered',
       'services.faq_lead': 'Plain answers before you call.',
+      'services.faq_call_cta': 'Book a 15-min call',
+      'hire.free_note': 'Free mockup first: you see your design before you pay anything. Prefer to talk? <a href="/schedule/">Book a 15-minute call</a>',
+      'hire.submit': 'Get my free mockup',
       'services.faq_text_cta': 'Text Ruben \u2192',
-      'services.faq_start_cta': 'Start a project',
+      'services.faq_start_cta': 'Get my free mockup',
       'services.faq_q1': 'How long until my site is live?',
       'services.faq_a1': 'Most sites are live in about 1\u20132 weeks. A Link Tree page takes 3\u20135 days, and a website with its own iOS and Android app takes 2\u20133 weeks. Bigger platforms get scheduled after a short discovery call.',
       'services.faq_q2': 'What do I pay upfront?',
@@ -307,9 +310,9 @@
       /* ── Home ───────────────────────────────────────────── */
       'home.brand_sub':       'Estudio de Desarrollo Web y M\u00f3vil',
       'home.hero_title':      'Administra tu negocio<br>desde tu tel\u00e9fono',
-      'home.price_line':      'Paquetes desde <strong>{pkg_from}</strong> \u00b7 Mantenimiento desde <strong>$44/mes</strong>',
+      'home.price_line':      'Paquetes desde <strong>{pkg_from}</strong> \u00b7 Mantenimiento desde <strong>{ess_permo}/mes</strong>',
       'home.proof_line':      '<span class="cwr-landing-proof-accent">Estudio en Fresno</span> \u00b7 Web + iOS + Android \u00b7 Paneles en tiempo real',
-      'home.cta_start':       'Iniciar un proyecto',
+      'home.cta_start':       'Quiero mi dise\u00f1o gratis',
       'home.cta_pricing':     'Ver precios',
       'home.cta_work':        'Ver trabajos',
       'home.clients_label':   'Con la confianza de',
@@ -339,7 +342,7 @@
       'home.testimonials_title':  'Lo que dicen los clientes',
       'home.testimonials_link':   'Leer m\u00e1s',
       'home.cta_title':       '\u00bfListo para administrar tu negocio desde tu tel\u00e9fono?',
-      'home.cta_lead':        'Paquetes desde <strong>{pkg_from}</strong> \u00b7 Mantenimiento desde <strong>$44/mes</strong> \u00b7 Estudio en Fresno',
+      'home.cta_lead':        'Paquetes desde <strong>{pkg_from}</strong> \u00b7 Mantenimiento desde <strong>{ess_permo}/mes</strong> \u00b7 Estudio en Fresno',
 
       /* ── About ──────────────────────────────────────────── */
       'about.title':          'Nosotros',
@@ -384,7 +387,7 @@
 
       /* ── Services & Pricing ─────────────────────────────── */
       'services.title':       'Precios y Servicios',
-      'services.intro':       'Housecall Pro, Jobber, GoDaddy y herramientas as\u00ed te rentan una plantilla \u2014 cuotas mensuales, sus reglas y sin forma de ser due\u00f1o. Licenciamos un sitio y app con tu marca, armados alrededor de c\u00f3mo trabajas. Pagas un paquete de arranque y luego un plan mensual de cuidado (hospedaje, actualizaciones y soporte). CodeWithRuben es due\u00f1o del producto hasta que lo compres. Cada paquete incluye 1 mes del plan de cuidado que elijas.',
+      'services.intro':       'Housecall Pro, Jobber, GoDaddy y herramientas as\u00ed te rentan una plantilla gen\u00e9rica, con cuotas mensuales y sus reglas. Nosotros armamos un sitio y app con tu marca alrededor de c\u00f3mo trabajas, y lo mantenemos funcionando por ti. Pagas un paquete de arranque y luego un plan mensual de cuidado (hospedaje, actualizaciones y soporte). Cada paquete incluye 1 mes del plan de cuidado que elijas. \u00bfQuieres ser due\u00f1o del c\u00f3digo? Existe la Mejora de Propiedad.',
 
       'services.platform_website': 'Sitio web',
       'services.platform_web_admin': 'Sitio + Admin',
@@ -393,7 +396,7 @@
 
       'services.page_title':   'Paquete Inicial',
       'services.page_sub':     'Una p\u00e1gina p\u00fablica para clientes, m\u00e1s un panel de due\u00f1o \u2014 como un sitio de jardiner\u00eda con cotizaciones, trabajos y mensajes. Sin app de tel\u00e9fono.',
-      'services.page_note':    'Paquete fijo \u00b7 ~1 semana \u00b7 Mantenimiento incluido \u00b7 solo 1 mes',
+      'services.page_note':    'Precio fijo \u00b7 ~1 semana \u00b7 Primer mes de cuidado incluido',
       'services.page_f1':      'Una p\u00e1gina con tu marca (inicio) para clientes',
       'services.page_f2':      'Panel de due\u00f1o en /admin',
       'services.page_f3':      'Cotizaciones, bandeja y lista simple de trabajos',
@@ -413,7 +416,7 @@
 
       'services.web_title':    'Paquete Multip\u00e1gina',
       'services.web_sub':      'Un sitio de 1\u20133 p\u00e1ginas con tu marca m\u00e1s el mismo panel de due\u00f1o \u2014 m\u00e1s espacio que el Paquete Inicial, a\u00fan sin app.',
-      'services.web_note':     'Paquete fijo \u00b7 ~1\u20132 semanas \u00b7 Mantenimiento incluido \u00b7 solo 1 mes',
+      'services.web_note':     'Precio fijo \u00b7 ~1\u20132 semanas \u00b7 Primer mes de cuidado incluido',
       'services.web_f1':       'Todo lo del Paquete Inicial',
       'services.web_f2':       '1\u20133 p\u00e1ginas en vez de una',
       'services.web_f3':       'Chat en vivo, galer\u00eda y formularios extra',
@@ -422,7 +425,7 @@
 
       'services.starter_title': 'Paquete Sitio + App',
       'services.starter_sub':   'El mismo sitio con tu marca, m\u00e1s iOS y Android para ti y el equipo. Los clientes se quedan en la web \u2014 cotizaciones y chat, no un panel de operaciones.',
-      'services.starter_note':  'Paquete fijo \u00b7 ~2\u20133 semanas \u00b7 Mantenimiento incluido \u00b7 solo 1 mes',
+      'services.starter_note':  'Precio fijo \u00b7 ~2\u20133 semanas \u00b7 Primer mes de cuidado incluido',
       'services.starter_f1':    'Todo lo del Paquete Multip\u00e1gina',
       'services.starter_f2':    'iOS y Android para ti y el equipo',
       'services.starter_f3':    'Configuraci\u00f3n en las tiendas de apps',
@@ -432,7 +435,7 @@
       'services.growth_badge':  'M\u00e1s Popular',
       'services.growth_title':  'Paquete Crecimiento',
       'services.growth_sub':    'Un sitio con tu marca para clientes, iOS y Android para el equipo, y un panel para leads, trabajos, dinero y el personal.',
-      'services.growth_note':   'Paquete fijo \u00b7 3\u20134 semanas \u00b7 Mantenimiento incluido \u00b7 solo 1 mes',
+      'services.growth_note':   'Precio fijo \u00b7 3\u20134 semanas \u00b7 Primer mes de cuidado incluido',
       'services.growth_f1':     'Todo lo del Paquete Sitio + App',
       'services.growth_f2':     'Admin: calendario, equipo y flujo de trabajos',
       'services.growth_f3':     'Stripe, PDFs y Tap to Pay',
@@ -447,8 +450,11 @@
       'services.faq_eyebrow': 'Preguntas frecuentes',
       'services.faq_title': 'Preguntas, respondidas',
       'services.faq_lead': 'Respuestas claras antes de llamar.',
+      'services.faq_call_cta': 'Agenda una llamada de 15 min',
+      'hire.free_note': 'Primero un dise\u00f1o gratis: ves tu sitio antes de pagar nada. \u00bfPrefieres hablar? <a href="/schedule/">Agenda una llamada de 15 minutos</a>',
+      'hire.submit': 'Quiero mi dise\u00f1o gratis',
       'services.faq_text_cta': 'Escr\u00edbele a Ruben \u2192',
-      'services.faq_start_cta': 'Iniciar un proyecto',
+      'services.faq_start_cta': 'Quiero mi dise\u00f1o gratis',
       'services.faq_q1': '\u00bfCu\u00e1nto tarda mi sitio en estar listo?',
       'services.faq_a1': 'La mayor\u00eda de los sitios est\u00e1n listos en 1\u20132 semanas. Una p\u00e1gina Link Tree toma 3\u20135 d\u00edas, y un sitio con su propia app para iOS y Android toma 2\u20133 semanas. Las plataformas m\u00e1s grandes se programan despu\u00e9s de una breve llamada inicial.',
       'services.faq_q2': '\u00bfCu\u00e1nto pago al inicio?',

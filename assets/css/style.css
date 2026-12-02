@@ -10485,6 +10485,10 @@ article.messages.messages-dm-active > header .article-title {
   z-index: 40;
 }
 
+/* Hire Me: free-mockup line + book-a-call link under the form title. */
+.hire-form-free-note { margin-top: 10px; color: var(--light-gray-70, hsla(0,0%,84%,.7)); font-size: var(--fs-6, 14px); line-height: 1.6; }
+.hire-form-free-note a { color: var(--orange-yellow-crayola); text-decoration: underline; text-underline-offset: 3px; }
+
 .hire-package-hint {
   margin: 14px 0 0;
   font-size: var(--fs-8);

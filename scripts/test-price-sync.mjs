@@ -39,7 +39,7 @@ const en = { 'services.starter_cta': 'Choose {pkg_starter} Package', 'home.price
   ok(out[1].includes('content="Packages from $599."'), 'meta attribute template filled', out[1]);
   ok(out[2].includes('>$7,000–$14,000</div>'), 'data-package-price gets the regular label', out[2]);
   ok(out[3].includes('>Choose $1,800 Package</span>'), 'i18n element with a {pkg_} string is rendered', out[3]);
-  ok(out[4].includes('Packages from <strong>$599</strong> · care from $44/mo'), 'i18n rendering keeps markup and fills care tokens too', out[4]);
+  ok(out[4].includes('Packages from <strong>$599</strong> · care from $51/mo'), 'i18n rendering keeps markup and fills care tokens too (Essential at the 35% default)', out[4]);
   ok(out[5].includes('Untouched $1,500 figure'), 'i18n strings without {pkg_} tokens are left alone');
   ok(out[6].includes('Under ~$1,500'), 'unmarked figures are never rewritten');
   ok(renderHtml(renderHtml(html, live, en), live, en) === renderHtml(html, live, en), 'rendering twice changes nothing');
