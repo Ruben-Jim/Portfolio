@@ -11,7 +11,7 @@
     "claude-usage": "node scripts/claude-usage.mjs",
     "claude-usage:all": "node scripts/claude-usage.mjs --all",
     "upload-media": "node scripts/upload-media.mjs",
-    "sync": "node scripts/sync-spa-shells.mjs",
+    "sync": "node scripts/build-site.mjs",
     "sync-projects": "node scripts/sync-projects.mjs",
     "build:previews": "node scripts/build-previews.mjs",
     "dev:previews": "node scripts/build-previews.mjs && wrangler dev --config cloudflare/previews/wrangler.jsonc",

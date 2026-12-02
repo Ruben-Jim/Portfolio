@@ -130,10 +130,11 @@ Getting into that listicle and into Clutch costs nothing but time.
 | Structured summary for AI assistants | [`llms.txt`](llms.txt) |
 | `404.html` marked noindex | sync script |
 
-**Important:** `index.html` is the template. After editing it, always run:
+**Important:** `index.html` is the template. The route pages are made from it on every
+build (`npm run build`, and Cloudflare on push); they are not in the repo. To check them locally:
 
 ```bash
-./scripts/sync-spa-shells.sh
+npm run build   # then look in _site/<route>/index.html
 ```
 
 The script fails loudly (non-zero exit) if any tag can't be stamped, so a

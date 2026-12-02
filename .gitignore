@@ -15,3 +15,26 @@ assets/video/**/*.webm
 assets/video/**/*.mov
 .wrangler/
 _site_previews/
+
+# Page copies of index.html (route shells, project pages, 404) are made by the build in _site/
+# (scripts/sync-spa-shells.mjs). Edit index.html only; preflight fails if one is committed.
+/404.html
+/about/
+/acceptable-use/
+/accessibility/
+/admin/
+/blog/
+/business-systems/
+/contact/
+/cookies/
+/hire-me/
+/messages/
+/portfolio/
+/privacy/
+/refund/
+/resume/
+/schedule/
+/service-pricing/
+/services-pricing/
+/terms/
+/testimonials/

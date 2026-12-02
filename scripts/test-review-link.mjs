@@ -43,9 +43,9 @@ ok(new Set(codes).size === codes.length, '3000 codes, no repeats');
 ok(new Set(codes.join('')).size >= 50, 'uses (nearly) the whole alphabet');
 ok(api.codeFromPath('/review/Ab3dK9xQ') === 'Ab3dK9xQ' && api.codeFromPath('/about') === '', 'codeFromPath');
 
-// /review/<code> is redirected by cloudflare/_redirects; 404.html (built from
-// assets/templates/site-404.html) is the backup, so it must carry the same script, word for word.
-for (const f of ['assets/templates/site-404.html', '404.html']) {
+// /review/<code> is redirected by cloudflare/_redirects; 404.html (copied as-is from
+// assets/templates/site-404.html by the build) is the backup, so it must carry the same script, word for word.
+for (const f of ['assets/templates/site-404.html']) {
   const other = fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
   const om = other.match(/<script id="review-link-redirect">([\s\S]*?)<\/script>/);
   ok(!!om && om[1] === m[1], `${f} has the same review-link script`);

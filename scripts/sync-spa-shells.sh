@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Sync the route shells from index.html, stamping per-route SEO.
-# Thin wrapper kept for muscle memory — the real work is in sync-spa-shells.mjs.
-# Run after editing index.html: ./scripts/sync-spa-shells.sh
+# Kept for muscle memory: the page copies are made at build time now, so this is the build.
 set -euo pipefail
-exec node "$(cd "$(dirname "$0")" && pwd)/sync-spa-shells.mjs" "$@"
+exec node "$(cd "$(dirname "$0")" && pwd)/build-site.mjs" "$@"

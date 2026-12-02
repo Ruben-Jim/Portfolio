@@ -5,9 +5,9 @@
  *   node scripts/preflight.mjs        (also runs from .githooks/pre-push)
  *
  * 1. JS syntax: every assets/js file parses (post-builder/ as ES modules).
- * 2. Shell sync: all 20 route shells carry the same ?v= cache-busters as
- *    index.html, plus the admin loader and the pre-rendered marquee — the
- *    "edited index.html, forgot sync-spa-shells" mistake.
+ * 2. Page copies: no route shell / project page is tracked in git (the build makes
+ *    them from index.html); builds _site/ and checks each built page carries
+ *    index.html's ?v= cache-busters, the admin loader and the pre-rendered marquee.
  * 3. Tests: every scripts/test-*.mjs passes.
  * 4. Secrets: no service-account keys or private keys tracked in git.
  * 5. Popups: admin code uses the site's own dialogs (window.CwrUI), never the
@@ -52,32 +52,40 @@ function checkSyntax(dir, asModule) {
 checkSyntax('assets/js', false);
 checkSyntax('assets/js/post-builder', true);
 
-// 2. Shell sync ------------------------------------------------------------
+// 2. Page copies --------------------------------------------------------------
+// The route shells (about/, contact/, …) and project pages (portfolio/<slug>/) are made from
+// index.html by the build, into _site/ only. Build it here and check what Cloudflare will serve.
 const versions = (html) => new Set(html.match(/\.(?:js|css)\?v=[\w.-]+/g) || []);
-const source = readFileSync(join(ROOT, 'index.html'), 'utf8');
-const want = versions(source);
-const shells = readdirSync(ROOT, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && d.name !== '_site') // _site/ is build output (build-site.mjs)
-  .map((d) => join(d.name, 'index.html'))
-  .filter((p) => {
-    try { return readFileSync(join(ROOT, p), 'utf8').includes('script.js?v='); } catch { return false; }
-  });
-for (const shell of shells) {
-  const html = readFileSync(join(ROOT, shell), 'utf8');
-  const have = versions(html);
-  const missing = [...want].filter((v) => !have.has(v));
-  if (missing.length) fail(`shell out of sync: ${shell} (missing ${missing.slice(0, 3).join(', ')}) — run node scripts/sync-spa-shells.mjs`);
-  if (!html.includes('window.loadAdminBundle = function')) fail(`shell missing admin loader: ${shell}`);
-  if (!html.includes('data-marquee-ready="1"')) fail(`shell missing pre-rendered marquee: ${shell}`);
-}
-if (shells.length < 19) fail(`expected 19 route shells, found ${shells.length}`);
-
-// Project pages (portfolio/<slug>/): same cache-busters as the shell. Rebuilt by `npm run sync`.
-const projectPages = projectPageFiles(ROOT);
-for (const page of projectPages) {
-  const have = versions(readFileSync(join(ROOT, page), 'utf8'));
-  const missing = [...want].filter((v) => !have.has(v));
-  if (missing.length) fail(`project page out of sync: ${page} (missing ${missing.slice(0, 3).join(', ')}) — run npm run sync`);
+const want = versions(readFileSync(join(ROOT, 'index.html'), 'utf8'));
+// A copy in the repo is dead weight that drifts: fail if one is tracked again.
+const committedCopies = spawnSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\n')
+  .filter((f) => f === '404.html' || /^[^/]+\/index\.html$|^portfolio\/[^/]+\/index\.html$/.test(f))
+  .filter((f) => { try { return readFileSync(join(ROOT, f), 'utf8').includes('script.js?v=') || f === '404.html'; } catch { return false; } });
+if (committedCopies.length) fail(`page copies are tracked in git (the build makes them; edit index.html only): ${committedCopies.slice(0, 5).join(', ')}${committedCopies.length > 5 ? ', …' : ''} — git rm them`);
+const SITE = join(ROOT, '_site');
+const built = spawnSync(process.execPath, [join(ROOT, 'scripts/build-site.mjs')], { cwd: ROOT, encoding: 'utf8' });
+let shells = [];
+let projectPages = [];
+if (built.status !== 0) {
+  fail(`npm run build failed:\n${(built.stdout + built.stderr).split('\n').filter((l) => /✗|Error/.test(l)).slice(0, 6).join('\n')}`);
+} else {
+  shells = readdirSync(SITE, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => join(d.name, 'index.html'))
+    .filter((p) => { try { return readFileSync(join(SITE, p), 'utf8').includes('script.js?v='); } catch { return false; } });
+  for (const shell of shells) {
+    const html = readFileSync(join(SITE, shell), 'utf8');
+    const missing = [...want].filter((v) => !versions(html).has(v));
+    if (missing.length) fail(`built page out of sync: _site/${shell} (missing ${missing.slice(0, 3).join(', ')})`);
+    if (!html.includes('window.loadAdminBundle = function')) fail(`built page missing admin loader: _site/${shell}`);
+    if (!html.includes('data-marquee-ready="1"')) fail(`built page missing pre-rendered marquee: _site/${shell}`);
+  }
+  if (shells.length < 19) fail(`expected 19 route pages in _site/, found ${shells.length}`);
+  projectPages = projectPageFiles(SITE);
+  for (const page of projectPages) {
+    const missing = [...want].filter((v) => !versions(readFileSync(join(SITE, page), 'utf8')).has(v));
+    if (missing.length) fail(`built project page out of sync: _site/${page} (missing ${missing.slice(0, 3).join(', ')})`);
+  }
 }
 // Admin edits not yet in the page files: a warning only (visitors see live data; Google lags).
 {
@@ -204,4 +212,4 @@ if (failures.length) {
   console.error('\nPush blocked. Fix the above, or push with --no-verify if you must.\n');
   process.exit(1);
 }
-console.log(`✓ preflight: JS syntax, ${shells.length} shells + ${projectPages.length} project pages in sync, tests, no secrets, no browser popups, ${pricesNote}, guide PDFs current, hosting config`);
+console.log(`✓ preflight: JS syntax, build ok (${shells.length} route pages + ${projectPages.length} project pages), tests, no secrets, no browser popups, ${pricesNote}, guide PDFs current, hosting config`);

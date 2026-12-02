@@ -157,7 +157,12 @@ ok((i18n.match(/'home\.testimonials_kicker':\s*'Reviews & Testimonials',/g) || [
 ok(/'home\.testimonials_kicker':\s*'Reseñas y testimonios',/.test(i18n) && /'testimonials\.title':\s*'Reseñas y testimonios',/.test(i18n), '… and Reseñas y testimonios (es)');
 ok(/title: 'Reviews & Testimonials \| CodeWithRuben'/.test(read('assets/js/seo.js')), 'SEO title Reviews & Testimonials');
 ok(!/data-i18n="nav\.testimonials">Testimonials</.test(shell) && /data-i18n="nav\.testimonials">Reviews</.test(shell) && shell.includes('data-i18n="home.testimonials_kicker">Reviews &amp; Testimonials<') && shell.includes('data-i18n="testimonials.title">Reviews &amp; Testimonials<'), 'index.html default texts renamed');
-ok(/<title>Reviews (&amp;|&) Testimonials \| CodeWithRuben<\/title>/.test(read('testimonials/index.html')), 'the /testimonials page shell title updated');
+// The /testimonials page is built into _site/ (npm run build; preflight builds before the tests).
+if (fs.existsSync(new URL('../_site/testimonials/index.html', import.meta.url))) {
+  ok(/<title>Reviews (&amp;|&) Testimonials \| CodeWithRuben<\/title>/.test(read('_site/testimonials/index.html')), 'the built /testimonials page title updated');
+} else {
+  console.log('· /testimonials page title not checked: run npm run build first');
+}
 const v = (file, src) => (file.match(new RegExp(src.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '\\?v=([^"\']+)')) || [])[1];
 // At least the Reviews release's buster: a later feature bumping one of these is fine.
 const sinceReviews = (ver) => /(\d{8})$/.test(ver || '') && ver.match(/(\d{8})$/)[1] >= '20261020';

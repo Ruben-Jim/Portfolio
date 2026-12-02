@@ -23,7 +23,7 @@ vCard is a fully responsive personal portfolio website, responsive for all devic
 
 ### Admin Access
 
-- **URL:** Open `/admin` on the main site. `/admin` redirects to `/admin/`, a route shell copied from [`index.html`](index.html) (see Hosting below).
+- **URL:** Open `/admin` on the main site. `/admin` redirects to `/admin/`, a copy of [`index.html`](index.html) that the build makes (see Hosting below).
 - **Sign-in:** Username **`admin`** / password **`admin123`** (configured in `ADMIN_CREDENTIALS` in [`assets/js/config.js`](assets/js/config.js)). Session is stored in the browser (`sessionStorage`).
 - **Firebase data:** Contact messages (Firestore), DM inbox (RTDB `dm/*`), pipeline, and portfolio admin writes use **open rules** while auth is local-only. The admin UI is still gated by `ADMIN_CREDENTIALS`. Deploy rules after changes: `firebase deploy --only firestore:rules,database`.
 - **Security:** Anyone with your Firebase web API key could read/write admin collections until you re-enable Firebase Auth and tighten `firestore.rules` / `database.rules.json`.
@@ -42,9 +42,9 @@ Admin-only emails (`admin_reply`, `testimonial_request`) require a valid Firebas
 
 `rubenjimenez.dev` is served by a Cloudflare Worker (`rubenjimenez-dev`) with static assets only, configured in [`wrangler.jsonc`](wrangler.jsonc). It serves **only** `_site/`, never the repo root.
 
-- `npm run build` ([`scripts/build-site.mjs`](scripts/build-site.mjs)) copies the public files into `_site/`, generates the route shells and `404.html` there, and copies [`cloudflare/_headers`](cloudflare/_headers) and [`cloudflare/_redirects`](cloudflare/_redirects) to its root. It fails if anything private leaks in.
+- `npm run build` ([`scripts/build-site.mjs`](scripts/build-site.mjs)) copies the public files into `_site/`, generates the route pages (copies of `index.html` with per-route SEO), the project pages and `404.html` there (they are not in the repo: edit `index.html` only), and copies [`cloudflare/_headers`](cloudflare/_headers) and [`cloudflare/_redirects`](cloudflare/_redirects) to its root. It fails if anything private leaks in.
 - **Auto deploys:** Cloudflare Workers Builds is connected to GitHub `Ruben-Jim/Portfolio`. A push to `master` deploys production; other branches upload a version with a preview URL.
-- **Local:** `npm run dev` (build + `wrangler dev`). By hand: `npm run deploy:preview` (version upload) or `npm run deploy` (production).
+- **Local:** `npm run dev` (build + `wrangler dev`, `localhost:8787`). Serving the repo root directly has no route pages. By hand: `npm run deploy:preview` (version upload) or `npm run deploy` (production).
 - **Routes:** `/about` → 307 `/about/` (folder shell, 200). `/linktree` serves `linktree.html`; `/linktree.html` → 307 `/linktree` (query strings kept). Unknown paths → branded `404.html` with status 404. `/review/<code>` → 302 `/testimonial?token=<code>`, and `/portal/<token>` renders the portal (`cloudflare/_redirects`).
 - **Headers:** noindex on admin/portal/messages/get/testimonial/preview, security headers, year-long cache on `?v=` JS/CSS, one day on images (`cloudflare/_headers`).
 - Preflight fails if `wrangler.jsonc` points anywhere but `./_site` or the `_headers`/`_redirects` copy is gone.

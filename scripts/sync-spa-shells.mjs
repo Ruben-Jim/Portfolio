@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Copy index.html to the route shells (served from _site/ on Cloudflare), stamping per-route SEO
- * into the RAW HTML.
+ * Generate the route shells (about/index.html, contact/index.html, … and the portfolio project
+ * pages) from index.html INTO _site/ ONLY, stamping per-route SEO into the RAW HTML. The copies
+ * are not in the repo: index.html is the one file to edit, and every build (npm run build,
+ * Cloudflare Workers Builds) makes them fresh. Preflight fails if one gets committed.
  *
  * Why this exists: GitHub Pages serves a static copy of index.html at every
  * route. A plain `cp` meant all 14 copies carried the homepage's
@@ -15,7 +17,7 @@
  * context and reads window.CWR_SEO.PAGES, so page titles/descriptions are
  * edited in exactly one place.
  *
- * Run after editing index.html:  npm run sync   (or ./scripts/sync-spa-shells.sh)
+ * Runs inside npm run build (build-site.mjs). `npm run sync` is the same build.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,9 +28,9 @@ import { loadPricing, fillTokens } from './lib/prices.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'index.html');
 const SEO_JS = join(ROOT, 'assets/js/seo.js');
-// Where the route shells + 404.html are written. Default: repo root (GitHub Pages, until cutover).
-// scripts/build-site.mjs sets SITE_OUT=_site so only the publish folder gets them.
-const OUT = process.env.SITE_OUT ? join(ROOT, process.env.SITE_OUT) : ROOT;
+// Where the route shells + 404.html are written: the build folder, never the repo root.
+const OUT = join(ROOT, process.env.SITE_OUT || '_site');
+if (OUT === ROOT) throw new Error('SITE_OUT must be a build folder (_site), not the repo root');
 
 /** Routes that get a physical <route>/index.html shell. */
 const ROUTES = [
