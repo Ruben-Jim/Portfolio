@@ -989,3 +989,46 @@
     }, 200);
   }
 })();
+
+/*
+ * Start a project: the required phone box. The form's submit code (script.js) only sends
+ * name, email and message, so just before it runs we put "Phone: …" at the top of the
+ * message. That lands the number in the admin inbox and the email notification with no
+ * server change. Runs in the capture phase so it is first, on both the button click and the
+ * submit event; doing it twice is harmless (an old Phone line is replaced, not repeated).
+ */
+(function () {
+  'use strict';
+  var PHONE_LINE = /^Phone: [^\n]*\n\n/;
+  /** Returns false (and shows the browser's hint) when the number is missing or too short. */
+  function addPhone(form) {
+    if (!form || !form.closest('[data-hireme-form-section]')) return true;
+    var phone = form.querySelector('[data-hire-phone]');
+    var message = form.querySelector('textarea[name="message"]');
+    if (!phone || !message) return true;
+    var value = String(phone.value || '').trim();
+    // Counted here, not with a pattern attribute: browsers drop a pattern they can't parse.
+    var digits = value.replace(/\D/g, '').length;
+    var es = (document.documentElement.lang || '').indexOf('es') === 0;
+    phone.setCustomValidity(digits >= 10 && digits <= 15 ? '' :
+      (es ? 'Escribe tu n\u00famero de tel\u00e9fono (10 d\u00edgitos o m\u00e1s).' : 'Please enter your phone number (10 digits or more).'));
+    if (!phone.checkValidity()) { phone.reportValidity(); return false; }
+    var body = String(message.value || '').replace(PHONE_LINE, '');
+    message.value = 'Phone: ' + value + '\n\n' + body;
+    return true;
+  }
+  // The form's own handler only checks that boxes aren't empty, so a bad number is stopped here.
+  function guard(e, form) {
+    if (addPhone(form)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.matches && e.target.matches('[data-hire-phone]')) e.target.setCustomValidity('');
+  }, true);
+  document.addEventListener('submit', function (e) { guard(e, e.target); }, true);
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest && e.target.closest('[data-form-btn]');
+    if (btn) guard(e, btn.form || btn.closest('form'));
+  }, true);
+})();

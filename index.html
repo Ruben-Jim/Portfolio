@@ -140,7 +140,7 @@
     - custom css link
   -->
   <link rel="preload" as="image" href="/assets/images/hero/brand-r.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=sales1-20261202">
+  <link rel="stylesheet" href="/assets/css/style.css?v=phone1-20261203">
   <link rel="stylesheet" href="/assets/css/customer-chat.css?v=cc-20261123">
   <link rel="stylesheet" href="/assets/css/portfolio-markdown.css?v=guide-lang-20261109">
   <style id="admin-auth-critical">
@@ -3080,6 +3080,9 @@
               <div class="input-wrapper">
                 <input aria-label="Full name" type="text" name="fullname" class="form-input" placeholder="Full name" data-i18n-ph="contact.ph_name" autocomplete="name" required data-form-input>
                 <input aria-label="Email address" type="email" name="email" class="form-input" placeholder="Email address" data-i18n-ph="contact.ph_email" autocomplete="email" required data-form-input>
+                <!-- Phone: hire-me-booking.js copies it to the top of the message on send (the form's own
+                     submit code only sends name/email/message, so the number reaches the inbox that way). -->
+                <input aria-label="Phone number" type="tel" name="phone" class="form-input hire-phone-input" placeholder="Phone (so I can text you your mockup)" data-i18n-ph="hire.ph_phone" autocomplete="tel" inputmode="tel" maxlength="25" required data-form-input data-hire-phone>
               </div>
               <div class="hire-package-select-wrap">
                 <label class="hire-package-select-label" id="hire-package-select-label" data-i18n="hire.package_label">Package or service</label>
@@ -9210,7 +9213,7 @@
   <script src="/assets/js/blog-covers.js?v=category-covers-20261015"></script>
   <script src="/assets/js/lead-match.js?v=leads-flow-20261010"></script>
   <script src="/assets/js/business-doc-shared.js?v=compare-terms-20261109"></script>
-  <script src="/assets/js/hire-me-booking.js?v=slots-20261107"></script>
+  <script src="/assets/js/hire-me-booking.js?v=phone3-20261203"></script>
   <script src="/assets/js/customer-dm-shared.js?v=replies-20261123"></script>
   <script src="/assets/js/portfolio-skins.js?v=cover-video-20261115"></script>
   <script src="/assets/js/portfolio-features.js?v=pkg-demos-20261103"></script>
@@ -9218,7 +9221,7 @@
   <script src="/assets/js/media-url.js?v=storage-on-20261123"></script>
   <script src="/assets/js/portfolio-detail-shared.js?v=pages1-20261125"></script>
   <script src="/assets/js/email-templates-client.js?v=inquiry-lead-20261013"></script>
-  <script src="/assets/js/i18n.js?v=sales1-20261202"></script>
+  <script src="/assets/js/i18n.js?v=phone1-20261203"></script>
   <!--
     - Admin-only scripts: loaded on /admin or after admin sign-in, never for
       public visitors (they were ~220 KB gz of the homepage). Order matches the

@@ -66,3 +66,9 @@
 [ 2267188ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://rubenjimenez.dev/assets/video/showcase/cocinaviva-mobile-poster.webp?v=5:1
 [ 2315577ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://rubenjimenez.dev/assets/video/showcase/rizoajijic-mobile-poster.webp?v=5:1
 [ 2315585ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://rubenjimenez.dev/assets/video/showcase/rizoajijic-desktop-poster.webp?v=5:1
+[ 2363804ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://rubenjimenez.dev/assets/video/showcase/micheladas-desktop-poster.webp?v=5:1
+[ 2363805ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://rubenjimenez.dev/assets/video/showcase/micheladas-mobile-poster.webp?v=5:1
+[ 2407772ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://content-firebaseappcheck.googleapis.com/v1/projects/portfolio-2578e/apps/1:980239353589:web:f61de65bd802c9db5267bc:exchangeRecaptchaV3Token?key=AIzaSyAIbEHgpNMpjvk4Gv6GC3PyoAOVCZp_9iw:1
+[ 2407772ms] [WARNING] [2026-12-02T12:19:17.599Z]  @firebase/app-check: AppCheck: Requests throttled due to 400 error. Attempts allowed again after 00m:01s (appCheck/throttled). @ https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js:1
+[ 2407773ms] [WARNING] [2026-12-02T12:19:17.599Z]  @firebase/app-check: AppCheck: Requests throttled due to 400 error. Attempts allowed again after 00m:01s (appCheck/throttled). @ https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js:1
+[ 2407773ms] [WARNING] [2026-12-02T12:19:17.600Z]  @firebase/app-check: AppCheck: Requests throttled due to 400 error. Attempts allowed again after 00m:01s (appCheck/throttled). @ https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js:1
