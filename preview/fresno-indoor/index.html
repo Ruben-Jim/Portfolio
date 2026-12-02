@@ -29,6 +29,7 @@ button{font-family:inherit;cursor:pointer}
 <style>
 .fis-menu-btn{display:none}
 .wk-nav,.wk-dots{display:none}
+.m-quick,.m-bar{display:none}
 .sp-tile{transition:transform .15s ease, box-shadow .15s ease}
 a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 .wk-dots{justify-content:center;gap:6px}
@@ -79,8 +80,30 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
   .staff-grid strong{font-size:15px!important}
   .staff-grid>div>span:last-child{font-size:10px!important}
   .rent-card{padding:28px 18px!important}
-  .champs-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -32px;padding:0 32px;scroll-padding:0 32px}
-  .champs-grid>div{flex:0 0 78%;scroll-snap-align:start}
+  /* App-style phone layout: swipe rows, quick actions, sticky bottom bar */
+  .m-swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -32px!important;padding:0 32px 4px!important;scroll-padding:0 32px;gap:12px!important;-webkit-overflow-scrolling:touch}
+  .m-swipe>*{flex:0 0 80%;scroll-snap-align:start;min-width:0;box-sizing:border-box}
+  .m-swipe.narrow>*{flex-basis:44%}
+  .m-swipe.in-card{margin:0 -18px!important;padding:0 18px 4px!important;scroll-padding:0 18px}
+  .m-swipe.in-card>*{flex-basis:70%}
+  .m-swipe.ev img{height:240px!important}
+  .hero-ctas{display:none!important}
+  #top{padding-top:32px!important;padding-bottom:28px!important;gap:28px!important}
+  section[style*="padding: 72px 32px"],section>div[style*="padding: 72px 32px"]{padding-top:48px!important;padding-bottom:48px!important}
+  section[style*="padding: 0 32px 72px"]{padding-bottom:48px!important}
+  section[style*="padding: 72px 32px 0"]{padding-top:48px!important}
+  #top img{height:230px!important}
+  .m-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #top h1{font-size:50px!important}
+  #top p{font-size:16px!important}
+  #top>div{gap:16px!important}
+  .m-quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;background:#131316;border:1px solid #26262C;border-radius:16px;font-size:12px;font-weight:700;text-align:center;line-height:1.2}
+  .m-quick a svg{color:#3ED6B8}
+  .m-quick a:nth-child(2) svg,.m-quick a:nth-child(4) svg{color:#F0418C}
+  .m-bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(11,11,13,0.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #26262C;padding:6px 8px calc(6px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif}
+  .m-bar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:11px;font-weight:600;color:#C9C9D1;border-radius:12px}
+  .m-bar a.join{color:#0B0B0D;background:#3ED6B8}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .sp-tile{height:96px!important;padding:12px!important}
 }</style>
 </head>
@@ -112,14 +135,21 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <span style="font-family: 'Permanent Marker', cursive; color: #F0418C; font-size: 24px">Fresno's #1 indoor soccer facility</span>
 <h1 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 112px; line-height: 0.9">FRESNO'S HOME FOR <span style="color: #3ED6B8">INDOOR SOCCER</span> SINCE 2001.</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9C9D1; max-width: 540px">Leagues for men, women and kids, Friday night pickup, youth classes and community nights. Find your game, sign up in a minute and see every schedule in one place.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div class="hero-ctas" style="display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#programs" style="background: #F0418C; color: #0B0B0D; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 17px">Find your game</a>
 <a href="#week" style="border: 1px solid #44444C; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px">See this week's schedule</a>
 <a href="#rent" style="border: 1px solid #44444C; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px">Field rentals</a>
 </div>
+<nav class="m-quick" aria-label="Quick actions">
+<a href="/pickup/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg><span>Friday pickup</span></a>
+<a href="#programs"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Leagues</span></a>
+<a href="#rent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 10h3v4H3M21 10h-3v4h3"/></svg><span>Rent a field</span></a>
+<a href="tel:+15592245425"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call us</span></a>
+</nav>
 </div>
 <img src="/img/group.jpg" alt="A big group of players posing together on the Fresno Indoor turf" style="flex: 1 1 420px; min-width: 0; height: 520px; object-fit: cover; object-position: center 55%; border-radius: 24px">
 </section>
+
 
 <section id="week" style="background: #131316; border-top: 1px solid #26262C; border-bottom: 1px solid #26262C">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 28px">
@@ -289,7 +319,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">OUR LEAGUES &amp; PROGRAMS</h2>
 <span style="color: #C9C9D1; font-size: 17px">Our main leagues. Bring a team, or see <a href="#noteam" style="color: #F0418C; font-weight: 700">No team? No problem</a> to play solo.</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
+<div class="m-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
 <div style="border: 1px solid #26262C; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
 <span style="color: #3ED6B8; font-size: 13px; font-weight: 700; letter-spacing: 2px">MEN'S WEEKNIGHT LEAGUE</span>
 <h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px">Men's Weeknights</h3>
@@ -352,7 +382,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <a href="https://tally.so/r/GxaDqZ" target="_blank" rel="noopener" style="border: 1px solid #44444C; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 17px">Ask about house teams</a>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="m-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid #3ED6B8">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><strong style="font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 30px">Men's League</strong><span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #3ED6B8; white-space: nowrap">TBD</span></div>
 <span style="font-weight: 600">Mon / Tue / Fri nights</span><span style="color: #A3A3AD; font-size: 14px">Divisions 1–5</span>
@@ -409,7 +439,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <section id="events" style="background: #131316; border-top: 1px solid #26262C; border-bottom: 1px solid #26262C">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px">
 <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">MORE THAN SOCCER</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
+<div class="m-swipe ev" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
 <div style="background: #0B0B0D; border: 1px solid #26262C; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
 <img src="/img/tacos.jpg" alt="Tacos and Brews flyer" style="width: 100%; height: 340px; object-fit: cover; object-position: top">
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="color: #F0418C; font-weight: 700; font-size: 13px; letter-spacing: 1px">EVERY TUESDAY · 6–10:30PM · 21+</span><strong style="font-size: 20px">Tacos &amp; Brews</strong><span style="color: #C9C9D1">$6 beers, happy hour 6–7:30PM and guest bartenders.</span></div>
@@ -442,7 +472,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <h2 style="margin: 0; font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 54px; line-height: 1">League Champs.</h2>
 <a href="#" style="color: #3ED6B8; font-weight: 700">All standings &amp; past champions →</a>
 </div>
-<div class="champs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
+<div class="champs-grid m-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 10px"><img src="/img/champs-manutd.jpg" alt="Manchester United league champions" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><strong>Manchester United</strong><span style="color: #A3A3AD; font-size: 14px">Coed Sunday · Europa Division</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><img src="/img/champs-lamasia.jpg" alt="La Masia FC league champions" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><strong>La Masia FC</strong><span style="color: #A3A3AD; font-size: 14px">Coed Sunday · Conference Division</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><img src="/img/champs-gdl.jpg" alt="GDL league champions" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><strong>GDL</strong><span style="color: #A3A3AD; font-size: 14px">Coed Sunday · Vibras Division</span></div>
@@ -455,7 +485,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">MEET OUR STAFF</h2>
 <span style="color: #C9C9D1">The familia that keeps the Indoor running.</span>
 </div>
-<div class="staff-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<div class="staff-grid m-swipe narrow" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
 <div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
 <span style="width: 96px; height: 96px; border-radius: 50%; background: #0B0B0D; border: 3px solid #3ED6B8; display: flex; align-items: center; justify-content: center; color: #3ED6B8; font-family: 'Bebas Neue', sans-serif; font-size: 40px">MB</span>
 <strong style="font-size: 18px">Milton Blanco</strong><span style="color: #3ED6B8; font-size: 13px; font-weight: 700; letter-spacing: 1px">OWNER</span>
@@ -511,7 +541,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 </div>
 <a href="tel:+15592245425" style="background: #0B0B0D; color: #F4F4F2; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 17px">Call (559) 224-5425</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div class="m-swipe in-card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <div style="background: #0B0B0D; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; color: #F4F4F2">
 <span style="color: #3ED6B8; font-size: 13px; font-weight: 700; letter-spacing: 2px">SMALL FIELD</span>
 <strong style="font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1">$130</strong>
@@ -598,6 +628,12 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 </div>
 </footer>
 </div>
+<nav class="m-bar" aria-label="Shortcuts">
+<a href="#week"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></a>
+<a href="/pickup/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg><span>Pickup</span></a>
+<a href="https://apps.daysmartrecreation.com/dash/x/#/online/fresnoarena/register" target="_blank" rel="noopener" class="join"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Join</span></a>
+<a href="tel:+15592245425"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a>
+</nav>
 <script src="/shared/preview-bar.js"></script>
 <script>
 (function () {
