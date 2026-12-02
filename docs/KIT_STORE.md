@@ -60,7 +60,7 @@ visitor that resets itself, server-only (no rule), $0. Blocked calls never reach
 ## Lite repo and Buy Me a Coffee links
 
 Courses Lite is public (`liteUrl` set Nov 25). The coffee page isn't up yet.
-- `kits.<id>.liteUrl` empty → "Get Lite" shows "Lite: coming soon", the Lite hint hides, and /kits shows only "See Pro".
+- `kits.<id>.liteUrl` empty → "Get Lite" shows "Lite: coming soon", the Lite hint hides, and the /kits card drops its "Free Lite version" line.
 - `coffeeUrl` empty → the coffee button stays hidden.
 
 ## How visitors reach the store (Lite first)
@@ -68,7 +68,7 @@ Courses Lite is public (`liteUrl` set Nov 25). The coffee page isn't up yet.
 The flow is aimed at developers and leads with the free Lite version:
 - **Top menu** ("Kits", after Pricing, in every page's menu) and **footer** ("Template kits") → `/kits/`.
 - **Matching project page:** a kit's `project` (a portfolio slug, e.g. `courses-platform`) puts "Developer? Get this design as a template kit" in that project page's call-to-action box, linking to the kit page.
-- **/kits/** cards: "Try Lite free" (GitHub) first, then "See Pro".
+- **/kits/** cards: no buttons. The whole card opens the kit page, with a "Free Lite version on GitHub" line and a "View kit →" cue. Kits being built show as a dimmed "Coming soon" card from the `upcoming` list in `kits/index.html` (no link, no price); remove the entry once the kit is in the catalog.
 - **Kit page** hero: "Try Lite free on GitHub" first, then "Get Pro · $price". The closing section leads with Pro and offers Lite second.
 
 Every entry point on the main site carries `data-kits-entry` and stays hidden until the store is open

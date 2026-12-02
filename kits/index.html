@@ -62,13 +62,20 @@
     .price { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-weight: 700; font-size: 20px; }
     .price s { color: var(--muted); font-weight: 500; font-size: 14px; }
     .price small { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
-    .kit-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .kbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
-      border: 1px solid transparent; font-weight: 600; font-size: 14.5px; text-decoration: none; }
-    .kbtn-gold { background: var(--gold); color: #12100a; }
-    .kbtn-gold:hover { background: hsl(45, 60%, 64%); }
-    .kbtn-ghost { border-color: var(--line); background: rgba(255,255,255,.03); }
-    .kbtn-ghost:hover { background: rgba(255,255,255,.07); }
+    /* The whole card is the link (h2 a::after); these are text cues, not buttons. */
+    .kit { transition: transform .2s ease, border-color .2s ease; }
+    .kit:not(.is-soon):hover { transform: translateY(-3px); }
+    .lite-note { font-size: 13.5px; }
+    .view { margin-top: 12px; color: var(--gold); font-weight: 600; font-size: 15px; }
+    .view span { display: inline-block; transition: transform .2s ease; }
+    .kit:hover .view span { transform: translateX(4px); }
+    /* Coming-soon card: not a link, dimmed, no price. */
+    .kit.is-soon { border-style: dashed; }
+    .kit.is-soon:hover { border-color: var(--line); }
+    .kit.is-soon img { opacity: .45; filter: grayscale(.4); }
+    .soon-tag { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 10px; }
+    @media (prefers-reduced-motion: reduce) { .kit, .view span { transition: none; } .kit:not(.is-soon):hover { transform: none; } }
     .more { color: var(--muted); font-size: 14px; margin-top: 36px; }
     .more a { color: var(--gold); }
     footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
@@ -138,22 +145,44 @@
         price.children[0].textContent = '$' + k.price;
         if (onSale) { price.children[1].textContent = '$' + k.regularPrice; price.children[2].textContent = k.priceNote || ''; }
         body.appendChild(h2); body.appendChild(p); body.appendChild(price);
-        // Lite first: try the free version, then upgrade to Pro.
-        var actions = document.createElement('div');
-        actions.className = 'kit-actions';
+        // No buttons: the whole card opens the kit page, where Lite and Pro are offered.
         if (k.liteUrl) {
-          var lite = document.createElement('a');
-          lite.className = 'kbtn kbtn-gold';
-          lite.href = k.liteUrl; lite.target = '_blank'; lite.rel = 'noopener';
-          lite.textContent = 'Try Lite free';
-          actions.appendChild(lite);
+          var lite = document.createElement('p');
+          lite.className = 'lite-note';
+          lite.textContent = 'Free Lite version on GitHub';
+          body.appendChild(lite);
         }
-        var pro = document.createElement('a');
-        pro.className = 'kbtn ' + (k.liteUrl ? 'kbtn-ghost' : 'kbtn-gold');
-        pro.href = k.page;
-        pro.textContent = 'See Pro';
-        actions.appendChild(pro);
-        body.appendChild(actions);
+        var view = document.createElement('div');
+        view.className = 'view';
+        view.setAttribute('aria-hidden', 'true');
+        view.innerHTML = 'View kit <span>→</span>';
+        body.appendChild(view);
+        li.appendChild(body);
+        list.appendChild(li);
+      });
+
+      // Kits being made: a dimmed card with no link or price. Remove an entry once that kit
+      // is in kits-catalog.js (then it gets a real card above).
+      var upcoming = [
+        { name: 'Photographer Kit', tagline: 'Portfolio, galleries and booking for photographers',
+          image: '/assets/images/projects/photographer-template/photographer-home.webp' }
+      ];
+      upcoming.forEach(function (u) {
+        var li = document.createElement('li');
+        li.className = 'kit is-soon';
+        var img = document.createElement('img');
+        img.src = u.image; img.alt = ''; img.width = 1920; img.height = 1200; img.loading = 'lazy';
+        li.appendChild(img);
+        var body = document.createElement('div');
+        body.className = 'kit-body';
+        var tag = document.createElement('span');
+        tag.className = 'soon-tag';
+        tag.textContent = 'Coming soon';
+        var h2 = document.createElement('h2');
+        h2.textContent = u.name;
+        var p = document.createElement('p');
+        p.textContent = u.tagline;
+        body.appendChild(tag); body.appendChild(h2); body.appendChild(p);
         li.appendChild(body);
         list.appendChild(li);
       });
