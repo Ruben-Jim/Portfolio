@@ -69,8 +69,30 @@
     try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
   });
 
-  bar.appendChild(text);
-  bar.appendChild(cta);
+  var top = document.createElement('div');
+  top.className = 'cwr-pbar-top';
+  top.appendChild(text);
+  top.appendChild(cta);
+  bar.appendChild(top);
   bar.appendChild(close);
+
+  // Page tabs: <body data-preview-tabs="Home|/;Friday pickup|/pickup/;Link page|/links/">
+  var tabsSpec = document.body.getAttribute('data-preview-tabs') || '';
+  if (tabsSpec) {
+    var here = location.pathname.replace(/\/?$/, '/');
+    var nav = document.createElement('nav');
+    nav.className = 'cwr-pbar-tabs';
+    nav.setAttribute('aria-label', 'Preview pages');
+    tabsSpec.split(';').forEach(function (pair) {
+      var bits = pair.split('|');
+      if (bits.length !== 2) return;
+      var a = document.createElement('a');
+      a.href = bits[1];
+      a.textContent = bits[0];
+      if (here === bits[1].replace(/\/?$/, '/')) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
+      nav.appendChild(a);
+    });
+    bar.appendChild(nav);
+  }
   document.body.insertBefore(bar, document.body.firstChild);
 })();
