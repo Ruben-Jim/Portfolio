@@ -42,6 +42,7 @@ Kit source folders on Ruben's Mac (not in this repo):
 | `kits/courses.html` | Courses Kit sales page (standalone, own inline CSS, gold/smoky-black brand). Prices and Buy links come from the catalog. |
 | `kits/checkout.html` | **Shared** checkout for every kit (`?kit=<id>`). Unknown id → "couldn't find that kit". |
 | `kits/thanks.html` | Shared return page; reads kit names + key from the catalog. |
+| `assets/css/kits-header.css` + `assets/js/kits-header.js` | **Shared header** on all four kit pages: the home navbar (CodeWith Ruben + "Web & Mobile Dev Studio", pinned, gold edge once scrolled) without the tabs. Right side per page: /kits "← Home", courses its section links + Buy now, checkout and thanks "← All kits". Bump the `?v=` in all four pages when you change either file. |
 | `kits/index.html` | `/kits/`: one card per kit in the catalog. Nothing to edit when a kit is added. |
 | Admin → Studio Costs → **Kit sales** | `agency-tools.js` `renderKitSales`. Reads `kitOrders` (admin-read rule in the Realtime Database rules). Totals count only live orders (`livemode: true`); test orders show a "Test" chip. **Retry invite** on failed orders calls `retryKitInvite`. "After costs" = this month's sales minus the Studio Costs monthly estimate. |
 | `functions/kit-store.js` | Server logic, dependency-injected for tests. `KITS` table = **the charged price (cents) and the private repo per kit**. `createCheckout`, `handleStripeEvent`, `buyerEmail`, `saleNotice`. |

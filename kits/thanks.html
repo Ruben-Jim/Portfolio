@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/kits-header.css?v=kh1-20261201" />
   <style>
     :root { --bg: #07090e; --panel: #0e1118; --line: rgba(255,255,255,.09); --text: #f4f7fb; --muted: #9aa3b2; --gold: hsl(45, 54%, 58%); }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font-family: Poppins, system-ui, sans-serif; color: var(--text); background: var(--bg); background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 22px 22px; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: Poppins, system-ui, sans-serif; color: var(--text); background: var(--bg); background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 22px 22px; }
     .card { width: 100%; max-width: 560px; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 36px 28px; text-align: center; }
     .icon { font-size: 44px; line-height: 1; }
     h1 { font-size: 30px; line-height: 1.15; margin: 16px 0 10px; letter-spacing: -0.02em; }
@@ -29,7 +30,7 @@
     code { display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: #07090e; border: 1px solid var(--line); color: var(--text); font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
     .help { margin: 14px 0 0; font-size: 14px; }
     [data-actions] .steps, [data-actions] .help { flex-basis: 100%; min-width: 0; }
-    body { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .thanks-wrap { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; }
     .card { min-width: 0; }
     .help a { color: var(--gold); }
     a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -40,12 +41,23 @@
   <script src="/assets/js/kits-gate.js?v=gate1-20261125"></script>
 </head>
 <body>
+  <header class="kh" data-kh>
+    <a class="kh-brand" href="/" aria-label="CodeWithRuben home">
+      <span class="kh-mark">CodeWith<span>Ruben</span></span>
+      <span class="kh-sub">Web &amp; Mobile Dev Studio</span>
+    </a>
+    <nav class="kh-right" aria-label="Page">
+      <a href="/kits/">← All kits</a>
+    </nav>
+  </header>
+  <div class="thanks-wrap">
   <main class="card" aria-live="polite">
     <div class="icon" data-icon>⏳</div>
     <h1 data-title>Checking your payment…</h1>
     <p data-body>One moment.</p>
     <div data-actions></div>
   </main>
+  </div>
 
   <script src="https://js.stripe.com/v3/"></script>
   <script>
@@ -105,5 +117,6 @@
       });
     })();
   </script>
+  <script src="/assets/js/kits-header.js?v=kh1-20261201"></script>
 </body>
 </html>

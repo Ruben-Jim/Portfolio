@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/kits-header.css?v=kh1-20261201" />
   <style>
     :root {
       --bg: #07090e; --panel: #0e1118; --line: rgba(255,255,255,.09); --text: #f4f7fb; --muted: #9aa3b2;
@@ -18,13 +19,7 @@
       background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 22px 22px; }
     a { color: inherit; }
     img { max-width: 100%; height: auto; display: block; }
-    .nav { border-bottom: 1px solid var(--line); }
     .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-    .nav .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { font-weight: 700; text-decoration: none; }
-    .brand span { color: var(--gold); }
-    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
-    .back:hover { color: var(--text); }
     main.wrap { padding-top: 48px; padding-bottom: 72px; }
     [hidden] { display: none !important; }
     .unknown { display: grid; justify-items: start; gap: 14px; }
@@ -63,11 +58,14 @@
   <script src="/assets/js/kits-gate.js?v=gate1-20261125"></script>
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href="/">CodeWith<span>Ruben</span></a>
-      <a class="back" href="/kits/" data-back>← All kits</a>
-    </div>
+  <header class="kh" data-kh>
+    <a class="kh-brand" href="/" aria-label="CodeWithRuben home">
+      <span class="kh-mark">CodeWith<span>Ruben</span></span>
+      <span class="kh-sub">Web &amp; Mobile Dev Studio</span>
+    </a>
+    <nav class="kh-right" aria-label="Page">
+      <a href="/kits/" data-back>← All kits</a>
+    </nav>
   </header>
 
   <main class="wrap">
@@ -204,5 +202,6 @@
       });
     })();
   </script>
+  <script src="/assets/js/kits-header.js?v=kh1-20261201"></script>
 </body>
 </html>

@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/kits-header.css?v=kh1-20261201" />
   <style>
     :root {
       --bg: #07090e;
@@ -45,15 +46,10 @@
     .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 
     /* Nav */
-    .nav { position: sticky; top: 0; z-index: 10; background: rgba(7, 9, 14, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
-    .brand { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
-    .brand span { color: var(--gold); }
-    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; }
-    .nav-links a { text-decoration: none; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a.btn-gold, .nav-links a.btn-gold:hover { color: #12100a; }
-    @media (max-width: 720px) { .nav-links .hide-sm { display: none; } }
+    .kh-right a.btn-gold, .kh-right a.btn-gold:hover { color: #12100a; }
+    @media (max-width: 720px) { .kh-right .hide-sm { display: none; } }
+    /* Anchor jumps land below the pinned header. */
+    html { scroll-padding-top: 84px; }
 
     /* Buttons */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 15px Poppins, sans-serif; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; }
@@ -172,16 +168,17 @@
   <script src="/assets/js/kits-gate.js?v=gate1-20261125"></script>
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href="/">CodeWith<span>Ruben</span></a>
-      <nav class="nav-links" aria-label="Page">
-        <a class="hide-sm" href="#inside">What's inside</a>
-        <a class="hide-sm" href="#compare">Lite vs Pro</a>
-        <a class="hide-sm" href="#faq">FAQ</a>
-        <a class="btn btn-gold btn-sm" href="/kits/checkout?kit=courses" data-kit-buy>Buy now</a>
-      </nav>
-    </div>
+  <header class="kh" data-kh>
+    <a class="kh-brand" href="/" aria-label="CodeWithRuben home">
+      <span class="kh-mark">CodeWith<span>Ruben</span></span>
+      <span class="kh-sub">Web &amp; Mobile Dev Studio</span>
+    </a>
+    <nav class="kh-right" aria-label="Page">
+      <a class="hide-sm" href="#inside">What's inside</a>
+      <a class="hide-sm" href="#compare">Lite vs Pro</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn btn-gold btn-sm" href="/kits/checkout?kit=courses" data-kit-buy>Buy now</a>
+    </nav>
   </header>
 
   <main>
@@ -397,5 +394,6 @@
     window.CWR_KITS.fillPrices('courses');
     document.querySelector('[data-year]').textContent = new Date().getFullYear();
   </script>
+  <script src="/assets/js/kits-header.js?v=kh1-20261201"></script>
 </body>
 </html>
