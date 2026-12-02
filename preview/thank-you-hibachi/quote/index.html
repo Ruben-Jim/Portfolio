@@ -180,6 +180,7 @@ input{font-family:inherit}
   // Sample pricing for the preview. Swap in the chef's real numbers when building it for real.
   var P={pricePerAdult:60,pricePerKid:30,minimum:600,depositPct:25};
   var s={step:1,area:'Inland Empire',adults:15,kids:5,up:{},add:{}};
+  try{var qa=new URLSearchParams(location.search).get('area');if(['Los Angeles','Orange County','Inland Empire','San Diego','SFV'].indexOf(qa)>-1)s.area=qa;}catch(e){}
   function set(p){for(var k in p)s[k]=p[k];render();}
   function vals(){
     var pa=P.pricePerAdult,pk=P.pricePerKid,min=P.minimum,dp=P.depositPct;

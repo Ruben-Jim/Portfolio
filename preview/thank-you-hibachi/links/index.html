@@ -25,6 +25,24 @@ button{font-family:inherit;cursor:pointer}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 </style>
 <link rel="stylesheet" href="/shared/preview-bar.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+.tyh-map-wrap{width:100%;position:relative;border-radius:16px;overflow:hidden;border:2px solid #E8261F;box-shadow:0 0 0 4px rgba(232,38,31,0.18)}
+#tyh-map{height:260px;width:100%;background:#0B0A09}
+#tyh-map .leaflet-tile-pane{filter:sepia(0.35) saturate(0.8) brightness(0.95)}
+#tyh-map .leaflet-control-attribution{background:rgba(11,10,9,0.75);color:#8A8178;font-size:10px}
+#tyh-map .leaflet-control-attribution a{color:#CFC6BB}
+#tyh-map .leaflet-bar a{background:#131110;color:#F6F1EA;border-color:#2A2724}
+#tyh-map .leaflet-bar a:hover{background:#E8261F;color:#fff}
+.tyh-pin{background:none;border:0}
+.tyh-pin a{font-size:11px!important;padding:5px 9px!important;display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,-50%);white-space:nowrap;background:#0B0A09;color:#F6F1EA;border:2px solid #E8261F;border-radius:999px;padding:7px 12px;font:700 13px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.55)}
+.tyh-pin a:hover{background:#E8261F;color:#fff}
+.tyh-pin a.up{transform:translate(-50%,-160%)}.tyh-pin a.down{transform:translate(-50%,60%)}.tyh-pin a.left{transform:translate(calc(-100% - 6px),-50%)}.tyh-pin a.right{transform:translate(6px,-50%)}
+.tyh-pin a span{color:#E8261F;font-size:15px}
+.tyh-pin a:hover span{color:#fff}
+@media (max-width:760px){#tyh-map{height:260px}.tyh-pin a{font-size:11px;padding:6px 10px}}
+</style>
+
 
 </head>
 <body data-preview-tabs="Home|/;Instant quote|/quote/;Link page|/links/" data-preview-client="Thank You Hibachi">
@@ -64,13 +82,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <section style="padding: 28px 16px 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 12px; letter-spacing: 2px; color: #A39A90">WE COME TO YOU</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="border: 1px solid #4A4540; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600">Los Angeles</span>
-<span style="border: 1px solid #4A4540; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600">Orange County</span>
-<span style="border: 1px solid #4A4540; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600">Inland Empire</span>
-<span style="border: 1px solid #4A4540; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600">San Diego</span>
-<span style="border: 1px solid #4A4540; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600">San Fernando Valley</span>
+<div class="tyh-map-wrap">
+<div id="tyh-map" role="img" aria-label="Map of the Thank You Hibachi service area: Los Angeles, San Fernando Valley, Orange County, Inland Empire and San Diego"></div>
 </div>
+<p style="margin: 0; font-size: 13px; color: #A39A90">Tap your area to see your price. Outside these areas? Ask.</p>
 </section>
 
 <section style="padding: 28px 16px 0; display: flex; flex-direction: column; gap: 10px">
@@ -143,6 +158,39 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <button type="button" style="position: absolute; right: 16px; bottom: 24px; background: #FFC23D; color: #0B0A09; border: none; border-radius: 999px; padding: 14px 20px; font-weight: 700; font-size: 14px">Text the chef</button>
 </div>
 <script src="/shared/preview-bar.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function () {
+  var el = document.getElementById('tyh-map');
+  if (!el || !window.L) return;
+  // Approximate service zones (center, radius in meters). Swap for the chef's real coverage when building for real.
+  var AREAS = [
+    { name: 'San Fernando Valley', q: 'SFV', side: 'up', c: [34.205, -118.50], r: 17000 },
+    { name: 'Los Angeles', q: 'Los Angeles', side: 'left', c: [34.03, -118.27], r: 21000 },
+    { name: 'Orange County', q: 'Orange County', side: 'down', c: [33.70, -117.84], r: 24000 },
+    { name: 'Inland Empire', q: 'Inland Empire', side: 'right', c: [34.02, -117.42], r: 33000 },
+    { name: 'San Diego', q: 'San Diego', c: [32.83, -117.13], r: 27000 }
+  ];
+  var touch = window.matchMedia('(pointer: coarse)').matches;
+  var map = L.map(el, { zoomSnap: 0.25, scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: false, attributionControl: true });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 13, minZoom: 7,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  map.setView([33.75, -117.75], 8); // starting view; circles need it before fitBounds can measure them
+  var group = [];
+  AREAS.forEach(function (a) {
+    var href = '/quote/?area=' + encodeURIComponent(a.q);
+    var circle = L.circle(a.c, { radius: a.r, color: '#E8261F', weight: 2, opacity: 0.9, fillColor: '#E8261F', fillOpacity: 0.16 }).addTo(map);
+    circle.on('click', function () { location.href = href; });
+    group.push(circle);
+    L.marker(a.c, { icon: L.divIcon({ className: 'tyh-pin', html: '<a class="' + (a.side || '') + '" href="' + href + '"><span>&#9679;</span>' + a.name + '</a>', iconSize: [0, 0] }), keyboard: false }).addTo(map);
+  });
+  // Room at the edges so the side labels (LA left, IE right, Valley above) never get cut off.
+  map.fitBounds(L.featureGroup(group).getBounds(), { paddingTopLeft: [95, 40], paddingBottomRight: [95, 24] });
+})();
+</script>
+
 <script>(function(){var cd=document.getElementById('cd'),pad=function(n){return String(n).padStart(2,'0');};
 function tick(){var now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1),d=Math.floor((end-now)/1000);
 cd.textContent=Math.floor(d/86400)+'d '+pad(Math.floor(d%86400/3600))+':'+pad(Math.floor(d%3600/60))+':'+pad(d%60);}
