@@ -43,7 +43,7 @@
   long.textContent = 'Website preview' + (client ? ' for ' + client : '') + ' · built by ';
   var short = document.createElement('span');
   short.className = 'cwr-pbar-short';
-  short.textContent = 'Preview by ';
+  short.textContent = 'Website preview · ';
   text.appendChild(long);
   text.appendChild(short);
   var brand = document.createElement('b');
@@ -73,13 +73,18 @@
   top.className = 'cwr-pbar-top';
   top.appendChild(text);
   top.appendChild(cta);
+  top.appendChild(close);
   bar.appendChild(top);
-  bar.appendChild(close);
 
   // Page tabs: <body data-preview-tabs="Home|/;Friday pickup|/pickup/;Link page|/links/">
   var tabsSpec = document.body.getAttribute('data-preview-tabs') || '';
   if (tabsSpec) {
     var here = location.pathname.replace(/\/?$/, '/');
+    var ICONS = {
+      home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+      flow: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+      links: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+    };
     var nav = document.createElement('nav');
     nav.className = 'cwr-pbar-tabs';
     nav.setAttribute('aria-label', 'Preview pages');
@@ -88,7 +93,10 @@
       if (bits.length !== 2) return;
       var a = document.createElement('a');
       a.href = bits[1];
-      a.textContent = bits[0];
+      var path = bits[1].replace(/\/?$/, '/');
+      var icon = path === '/' ? ICONS.home : (path === '/links/' ? ICONS.links : ICONS.flow);
+      a.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg>';
+      a.appendChild(document.createTextNode(bits[0]));
       if (here === bits[1].replace(/\/?$/, '/')) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
       nav.appendChild(a);
     });

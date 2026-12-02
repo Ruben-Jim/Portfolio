@@ -7,11 +7,22 @@
 .cwr-pbar button.cwr-pbar-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#a8a49b;font-size:18px;line-height:1;cursor:pointer}
 .cwr-pbar button.cwr-pbar-x:hover{background:#22211e;color:#fff}
 .cwr-pbar-short{display:none}
-@media (max-width:560px){.cwr-pbar{text-align:left;padding:8px 44px 8px 14px;font-size:12px}.cwr-pbar-long{display:none}.cwr-pbar-short{display:inline}}
 .cwr-pbar-top{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .cwr-pbar-tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none}
 .cwr-pbar-tabs::-webkit-scrollbar{display:none}
-.cwr-pbar-tabs a{flex:none;color:#cfcbc2;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid #2b2a27;font-weight:600;font-size:12px;white-space:nowrap}
+.cwr-pbar-tabs a{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;color:#cfcbc2;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid #2b2a27;font-weight:600;font-size:12px;white-space:nowrap}
 .cwr-pbar-tabs a:hover{color:#fff;border-color:#4a4843}
 .cwr-pbar-tabs a.on{background:#2b2a27;color:hsl(45,54%,58%);border-color:hsl(45,54%,58%)}
-@media (max-width:560px){.cwr-pbar-top{flex-wrap:nowrap;justify-content:space-between;width:100%}.cwr-pbar-tabs{width:100%;justify-content:flex-start}}
+/* Phones: one tidy row (label · Book a call · ×), then the page tabs as a segmented control. */
+@media (max-width:560px){
+.cwr-pbar{align-items:stretch;gap:8px;padding:8px 10px 10px;font-size:12px;text-align:left}
+.cwr-pbar-long{display:none}.cwr-pbar-short{display:inline}
+.cwr-pbar-top{flex-wrap:nowrap;justify-content:flex-start;gap:8px;width:100%}
+.cwr-pbar-top>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+.cwr-pbar a.cwr-pbar-cta{padding:7px 12px;font-size:12px}
+.cwr-pbar button.cwr-pbar-x{position:static;transform:none;flex:none;width:30px;height:30px;font-size:17px}
+.cwr-pbar-tabs{width:100%;gap:2px;padding:3px;background:#1b1a18;border:1px solid #2b2a27;border-radius:999px;box-sizing:border-box}
+.cwr-pbar-tabs a{flex:1 0 auto;text-align:center;border:0;padding:7px 10px}
+.cwr-pbar-tabs a.on{background:#2b2a27;border:0;box-shadow:inset 0 0 0 1px hsl(45,54%,58%)}
+}
+.cwr-pbar-tabs a svg{flex:none;opacity:.85}

@@ -26,24 +26,50 @@ button{font-family:inherit;cursor:pointer}
 .ph{background:#18181C;border:1px dashed #44444C;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#A3A3AD;font-size:14px;text-align:center;padding:16px;box-sizing:border-box}
 </style>
 <link rel="stylesheet" href="/shared/preview-bar.css">
-<style>@media (max-width: 760px){
-  nav[aria-label="Main"] a:not(:nth-last-child(-n+2)){display:none}
+<style>
+.fis-menu-btn{display:none}
+.wk-nav,.wk-dots{display:none}
+.wk-dots{justify-content:center;gap:6px;margin-top:-10px}
+.wk-dots span{width:7px;height:7px;border-radius:50%;background:#44444C;transition:all .2s}
+.wk-dots span.on{width:22px;border-radius:4px;background:#3ED6B8}
+@media (max-width: 760px){
+  #site-header{position:sticky;top:0;z-index:50;background:rgba(11,11,13,0.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #site-header>div{flex-wrap:nowrap!important;padding:10px 16px!important}
+  #site-header .fis-brand img{width:44px!important;height:44px!important}
+  #site-header .fis-brand span{font-size:22px!important}
+  .fis-menu-btn{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border-radius:12px;border:1px solid #26262C;background:#131316;color:#F4F4F2;cursor:pointer;padding:0}
+  .fis-menu-btn .x{display:none}
+  .fis-menu-btn[aria-expanded="true"]{border-color:#3ED6B8;color:#3ED6B8}
+  .fis-menu-btn[aria-expanded="true"] .bars{display:none}
+  .fis-menu-btn[aria-expanded="true"] .x{display:block}
+  #fis-nav{display:none!important;position:absolute;left:0;right:0;top:100%;background:#0B0B0D;border-bottom:1px solid #26262C;box-shadow:0 18px 40px rgba(0,0,0,0.6);padding:8px 16px 18px;flex-direction:column!important;align-items:stretch!important;gap:0!important;max-height:calc(100vh - 70px);overflow-y:auto}
+  #fis-nav.open{display:flex!important}
+  #fis-nav a{padding:15px 4px;border-bottom:1px solid #1C1C21;font-size:17px;font-weight:600}
+  #fis-nav a:nth-last-child(-n+2){border-bottom:0;text-align:center;margin-top:12px;padding:15px 20px!important;font-size:16px}
   #top h1{font-size:64px!important}
   h2{font-size:46px!important}
   #top img{height:340px!important}
   .wk-day{min-height:0!important}
+  .wk-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:-12px}
+  .wk-nav button{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid #26262C;background:#0B0B0D;color:#F4F4F2;font-size:26px;line-height:1;padding:0 0 3px}
+  .wk-nav button:disabled{opacity:0.3}
+  .wk-label{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:#3ED6B8}
+  .wk-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .wk-grid>.wk-day{flex:0 0 calc((100% - 10px) / 2);scroll-snap-align:start;min-width:0}
+  .wk-dots{display:flex!important}
 }</style>
 </head>
 <body data-preview-tabs="Home|/;Friday pickup|/pickup/;Link page|/links/" data-preview-client="Fresno Indoor Soccer">
 <div style="min-height: 100vh; background: #0B0B0D; color: #F4F4F2; font-family: Inter, system-ui, sans-serif">
 
-<header style="border-bottom: 1px solid #26262C">
+<header id="site-header" style="border-bottom: 1px solid #26262C">
 <div style="max-width: 1240px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 12px">
+<a href="#top" class="fis-brand" style="display: flex; align-items: center; gap: 12px; min-width: 0">
 <img src="/img/logo.png" alt="Fresno Indoor logo" style="width: 56px; height: 56px; object-fit: contain">
 <span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px">FRESNO INDOOR SOCCER</span>
 </a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px; font-weight: 500">
+<button type="button" class="fis-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="fis-nav"><svg class="bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav id="fis-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px; font-weight: 500">
 <a href="#week">This week</a>
 <a href="#programs">Leagues &amp; programs</a>
 <a href="#noteam">No team?</a>
@@ -83,7 +109,12 @@ button{font-family:inherit;cursor:pointer}
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #8FB8FF"></span>Youth</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFB547"></span>Event</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<div class="wk-nav" aria-hidden="false">
+<button type="button" class="wk-prev" aria-label="Previous days">‹</button>
+<span class="wk-label" aria-live="polite">Mon 23 – Tue 24</span>
+<button type="button" class="wk-next" aria-label="Next days">›</button>
+</div>
+<div class="wk-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
 <div class="wk-day" style="background: #0B0B0D; border: 1px solid #26262C; border-radius: 14px; display: flex; flex-direction: column; min-height: 320px; overflow: hidden">
 <div style="padding: 14px 14px 12px; border-bottom: 1px solid #26262C; display: flex; align-items: baseline; justify-content: space-between">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #A3A3AD">MON</span>
@@ -209,6 +240,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </div>
 </div>
+<div class="wk-dots" aria-hidden="true"></div>
 </div>
 </section>
 
@@ -544,6 +576,46 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <script src="/shared/preview-bar.js"></script>
 <script>
+(function () {
+  var grid = document.querySelector('.wk-grid'); if (!grid) return;
+  var days = [].slice.call(grid.querySelectorAll('.wk-day'));
+  var label = document.querySelector('.wk-label'), prev = document.querySelector('.wk-prev'), next = document.querySelector('.wk-next');
+  var dotsBox = document.querySelector('.wk-dots');
+  function name(d) { var sp = d.querySelectorAll('span'); return sp[0].textContent.charAt(0) + sp[0].textContent.slice(1).toLowerCase() + ' ' + sp[1].textContent; }
+  var pages = Math.ceil(days.length / 2), dots = [];
+  for (var i = 0; i < pages; i++) { var d = document.createElement('span'); dotsBox.appendChild(d); dots.push(d); }
+  function step() { return days.length > 1 ? days[1].offsetLeft - days[0].offsetLeft : grid.clientWidth; }
+  function update() {
+    var i = Math.round(grid.scrollLeft / step());
+    i = Math.max(0, Math.min(days.length - 1, i));
+    var a = days[i], b = days[i + 1];
+    label.textContent = name(a) + (b ? ' – ' + name(b) : '');
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2;
+    var pg = next.disabled ? pages - 1 : Math.floor(i / 2);
+    dots.forEach(function (d, k) { d.className = k === pg ? 'on' : ''; });
+  }
+  prev.addEventListener('click', function () { grid.scrollBy({ left: -step() * 2, behavior: 'smooth' }); });
+  next.addEventListener('click', function () { grid.scrollBy({ left: step() * 2, behavior: 'smooth' }); });
+  grid.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector('.fis-menu-btn'), nav = document.getElementById('fis-nav');
+  if (!btn || !nav) return;
+  function set(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#site-header')) set(false); });
+})();
 (function () {
   var f = document.getElementById('contact-form');
   if (!f) return;
