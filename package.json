@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "private": true,
-  "description": "rubenjimenez.dev — static site on Cloudflare Workers static assets (wrangler.jsonc, scripts/build-site.mjs)",
+  "description": "rubenjimenez.dev \u2014 static site on Cloudflare Workers static assets (wrangler.jsonc, scripts/build-site.mjs)",
   "scripts": {
     "build": "node scripts/build-site.mjs",
     "dev": "node scripts/build-site.mjs && wrangler dev",
@@ -12,7 +12,10 @@
     "claude-usage:all": "node scripts/claude-usage.mjs --all",
     "upload-media": "node scripts/upload-media.mjs",
     "sync": "node scripts/sync-spa-shells.mjs",
-    "sync-projects": "node scripts/sync-projects.mjs"
+    "sync-projects": "node scripts/sync-projects.mjs",
+    "build:previews": "node scripts/build-previews.mjs",
+    "dev:previews": "node scripts/build-previews.mjs && wrangler dev --config cloudflare/previews/wrangler.jsonc",
+    "deploy:previews": "node scripts/build-previews.mjs && wrangler deploy --config cloudflare/previews/wrangler.jsonc"
   },
   "devDependencies": {
     "wrangler": "4.169.1"

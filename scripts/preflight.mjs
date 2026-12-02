@@ -160,34 +160,42 @@ for (const g of staleGuides(ROOT)) {
   }
 }
 
-// 9. Previews: /preview/<slug>/ pages stay out of search and carry the link card + CWR bar.
+// 9. Previews: https://<slug>.rubenjimenez.dev (cwr-previews Worker) stay out of search,
+//    carry the link card + CWR bar, and the Worker config lists exactly the preview folders.
 {
-  const previewRoot = join(ROOT, 'preview');
-  const pages = [];
-  (function walk(dir) {
-    let names = [];
-    try { names = readdirSync(dir); } catch { return; }
-    for (const name of names) {
-      const full = join(dir, name);
-      if (statSync(full).isDirectory()) walk(full);
-      else if (name === 'index.html') pages.push(full);
+  const { listPreviews, slugProblem, previewUrl } = await import('./lib/previews.mjs');
+  const { previewsConfig } = await import('./build-previews.mjs');
+  const slugs = listPreviews(ROOT);
+  for (const slug of slugs) {
+    const problem = slugProblem(slug);
+    if (problem) fail(`preview/${slug}: bad subdomain name (${problem})`);
+    const pages = [];
+    (function walk(dir) {
+      for (const name of readdirSync(dir)) {
+        const full = join(dir, name);
+        if (statSync(full).isDirectory()) walk(full);
+        else if (name === 'index.html') pages.push(full);
+      }
+    })(join(ROOT, 'preview', slug));
+    for (const file of pages) {
+      const rel = file.slice(ROOT.length + 1);
+      const html = readFileSync(file, 'utf8');
+      if (!/<meta name="robots" content="noindex/.test(html)) fail(`${rel}: missing <meta name="robots" content="noindex, nofollow">`);
+      if (!html.includes(`property="og:image" content="${previewUrl(slug)}og.jpg"`)) fail(`${rel}: og:image must be ${previewUrl(slug)}og.jpg`);
+      if (!html.includes('src="/shared/preview-bar.js"') || !html.includes('data-preview-client=')) fail(`${rel}: missing the CodeWithRuben preview bar (data-preview-client + /shared/preview-bar.js)`);
+      if (html.includes('/preview/')) fail(`${rel}: still links to /preview/… (pages live at the subdomain root now)`);
     }
-  })(previewRoot);
-  for (const file of pages) {
-    const rel = file.slice(ROOT.length + 1);
-    const html = readFileSync(file, 'utf8');
-    if (!/<meta name="robots" content="noindex/.test(html)) fail(`${rel}: missing <meta name="robots" content="noindex, nofollow">`);
-    if (rel === 'preview/index.html') continue; // the /preview/ redirect page
-    const slug = rel.split('/')[1];
-    if (slug === 'shared') continue;
-    if (!html.includes(`property="og:image" content="https://rubenjimenez.dev/preview/${slug}/og.jpg"`)) fail(`${rel}: og:image must be https://rubenjimenez.dev/preview/${slug}/og.jpg`);
-    if (!html.includes('/preview/shared/preview-bar.js') || !html.includes('data-preview-client=')) fail(`${rel}: missing the CodeWithRuben preview bar (data-preview-client + /preview/shared/preview-bar.js)`);
-    try { statSync(join(previewRoot, slug, 'og.jpg')); } catch { fail(`preview/${slug}/og.jpg missing (1200×630 link card)`); }
+    try { statSync(join(ROOT, 'preview', slug, 'og.jpg')); } catch { fail(`preview/${slug}/og.jpg missing (1200×630 link card)`); }
   }
+  let cfg = '';
+  try { cfg = readFileSync(join(ROOT, 'cloudflare/previews/wrangler.jsonc'), 'utf8'); } catch {}
+  if (cfg !== previewsConfig(slugs)) fail('cloudflare/previews/wrangler.jsonc is out of date with preview/ folders: run npm run build:previews and commit it');
+  try { statSync(join(ROOT, 'cloudflare/previews/worker.js')); } catch { fail('cloudflare/previews/worker.js missing'); }
   try {
-    if (readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').includes('/preview')) fail('sitemap.xml lists a /preview page: previews must stay out of search');
+    const map = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+    if (map.includes('/preview') || slugs.some((s) => map.includes(s + '.rubenjimenez.dev'))) fail('sitemap.xml lists a preview: previews must stay out of search');
   } catch {}
-  if (!readFileSync(join(ROOT, 'scripts/build-site.mjs'), 'utf8').includes("'preview'")) fail("scripts/build-site.mjs PUBLIC no longer includes 'preview'");
+  if (/^\s*'preview',/m.test(readFileSync(join(ROOT, 'scripts/build-site.mjs'), 'utf8'))) fail("scripts/build-site.mjs PUBLIC includes 'preview': previews are served by the cwr-previews Worker, not the portfolio");
 }
 
 if (failures.length) {

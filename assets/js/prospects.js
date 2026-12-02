@@ -17,11 +17,16 @@
   'use strict';
 
   // This file only loads for a signed-in admin, so mark this browser: preview pages
-  // (preview/shared/preview-bar.js) don't count Ruben's own opens.
-  try { global.localStorage.setItem('cwr-preview-self', '1'); } catch (e) { /* private mode */ }
+  // (https://<slug>.rubenjimenez.dev, preview/shared/preview-bar.js) don't count
+  // Ruben's own opens. A cookie on .rubenjimenez.dev reaches every preview subdomain.
+  try {
+    if (/(^|\.)rubenjimenez\.dev$/.test(global.location.hostname)) {
+      global.document.cookie = 'cwr_preview_self=1; domain=.rubenjimenez.dev; path=/; max-age=31536000; secure; samesite=lax';
+    }
+  } catch (e) { /* cookies blocked */ }
 
   var PATH = 'agencyProspects';
-  // Prospect previews at rubenjimenez.dev/preview/<slug>/ (preview/README.md).
+  // Prospect previews at https://<slug>.rubenjimenez.dev (preview/README.md).
   // agencyPreviews/<slug> = { client, prospectId, updatedAt, stats } — stats come from
   // the previewOpen function (functions/preview-opens.js).
   var PREVIEWS_PATH = 'agencyPreviews';
@@ -758,7 +763,7 @@
     return /^https?:\/\//i.test(w) ? w : 'https://' + w;
   }
 
-  function previewUrl(slug) { return 'https://rubenjimenez.dev/preview/' + slug + '/'; }
+  function previewUrl(slug) { return 'https://' + slug + '.rubenjimenez.dev/'; }
 
   function agoText(ms) {
     var mins = Math.round((Date.now() - ms) / 60000);
@@ -836,7 +841,7 @@
         '<label class="prospect-field">Email<input type="email" class="form-input" data-field="email" value="' + esc(p.email) + '"></label>' +
         '<label class="prospect-field">Next follow-up<input type="date" class="form-input" data-field="nextAt" value="' + esc(p.nextAt || '') + '"></label>' +
         '<label class="prospect-field">Script id<input type="text" class="form-input" data-field="scriptId" value="' + esc(p.scriptId) + '"></label>' +
-        '<label class="prospect-field">Preview slug <em>(/preview/&lt;slug&gt;/)</em><input type="text" class="form-input" data-field="previewSlug" value="' + esc(p.previewSlug || '') + '" placeholder="fresno-indoor" autocapitalize="off" spellcheck="false"></label>' +
+        '<label class="prospect-field">Preview slug <em>(&lt;slug&gt;.rubenjimenez.dev)</em><input type="text" class="form-input" data-field="previewSlug" value="' + esc(p.previewSlug || '') + '" placeholder="fresno-indoor" autocapitalize="off" spellcheck="false"></label>' +
       '</div>' +
       '<div class="prospect-actions">' +
         '<button type="button" class="outreach-btn" data-act="save">Save details</button>' +

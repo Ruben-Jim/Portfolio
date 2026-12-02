@@ -14,3 +14,4 @@ assets/video/**/*.mp4
 assets/video/**/*.webm
 assets/video/**/*.mov
 .wrangler/
+_site_previews/

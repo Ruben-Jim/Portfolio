@@ -4,23 +4,26 @@
    Dismissing it hides it for this browser tab only (sessionStorage). */
 (function () {
   // ── Open tracking: tells Ruben (admin push + Prospects card) when a prospect
-  // opens their preview. functions/preview-opens.js counts registered slugs only.
-  // Skipped in any browser where Ruben signed in to admin (prospects.js sets
-  // cwr-preview-self) or that opened a preview with ?me=1 once.
+  // opens their preview at https://<slug>.rubenjimenez.dev. functions/preview-opens.js
+  // counts registered slugs only. Skipped in Ruben's own browsers: admin sign-in
+  // (prospects.js) or opening any preview with ?me=1 sets the cwr_preview_self
+  // cookie for every *.rubenjimenez.dev subdomain.
   (function track() {
-    var SELF = 'cwr-preview-self';
+    var SELF = 'cwr_preview_self';
     try {
-      if (/[?&]me=1(&|$)/.test(location.search)) localStorage.setItem(SELF, '1');
-      if (localStorage.getItem(SELF) === '1') return;
-    } catch (e) { /* storage blocked: still count it */ }
-    if (!/(^|\.)rubenjimenez\.dev$/.test(location.hostname)) return; // not on localhost or preview URLs
-    var m = location.pathname.match(/^\/preview\/([a-z0-9-]+)\/(?:([a-z]+)\/)?/);
-    if (!m) return;
+      if (/[?&]me=1(&|$)/.test(location.search)) {
+        document.cookie = SELF + '=1; domain=.rubenjimenez.dev; path=/; max-age=31536000; secure; samesite=lax';
+      }
+      if (new RegExp('(^|; )' + SELF + '=1').test(document.cookie)) return;
+    } catch (e) { /* cookies blocked: still count it */ }
+    var host = location.hostname.match(/^([a-z0-9-]+)\.rubenjimenez\.dev$/);
+    if (!host || host[1] === 'www') return; // not on a preview subdomain (localhost, workers.dev)
+    var page = (location.pathname.match(/^\/([a-z]+)\//) || [])[1] || 'home';
     try {
       fetch('https://us-central1-portfolio-2578e.cloudfunctions.net/previewOpen', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: m[1], page: m[2] || 'home' }),
+        body: JSON.stringify({ slug: host[1], page: page }),
         keepalive: true
       }).catch(function () { /* tracking never breaks the page */ });
     } catch (e) { /* old browsers */ }
