@@ -31,9 +31,23 @@ button{font-family:inherit;cursor:pointer}
 .wk-nav,.wk-dots{display:none}
 .sp-tile{transition:transform .15s ease, box-shadow .15s ease}
 a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
-.wk-dots{justify-content:center;gap:6px;margin-top:-10px}
+.wk-dots{justify-content:center;gap:6px}
+.wk-mid{display:flex;flex-direction:column;align-items:center;gap:8px}
 .wk-dots span{width:7px;height:7px;border-radius:50%;background:#44444C;transition:all .2s}
 .wk-dots span.on{width:22px;border-radius:4px;background:#3ED6B8}
+@media (max-width: 1200px){
+  #site-header{position:sticky;top:0;z-index:50;background:rgba(11,11,13,0.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #site-header>div{flex-wrap:nowrap!important}
+  .fis-menu-btn{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border-radius:12px;border:1px solid #26262C;background:#131316;color:#F4F4F2;cursor:pointer;padding:0}
+  .fis-menu-btn .x{display:none}
+  .fis-menu-btn[aria-expanded="true"]{border-color:#3ED6B8;color:#3ED6B8}
+  .fis-menu-btn[aria-expanded="true"] .bars{display:none}
+  .fis-menu-btn[aria-expanded="true"] .x{display:block}
+  #fis-nav{display:none!important;position:absolute;left:0;right:0;top:100%;background:#0B0B0D;border-bottom:1px solid #26262C;box-shadow:0 18px 40px rgba(0,0,0,0.6);padding:8px 16px 18px;flex-direction:column!important;align-items:stretch!important;gap:0!important;max-height:calc(100vh - 70px);overflow-y:auto}
+  #fis-nav.open{display:flex!important}
+  #fis-nav a{padding:15px 4px;border-bottom:1px solid #1C1C21;font-size:17px;font-weight:600}
+  #fis-nav a:nth-last-child(-n+2){border-bottom:0;text-align:center;margin-top:12px;padding:15px 20px!important;font-size:16px}
+}
 @media (max-width: 760px){
   #site-header{position:sticky;top:0;z-index:50;background:rgba(11,11,13,0.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   #site-header>div{flex-wrap:nowrap!important;padding:10px 16px!important}
@@ -52,13 +66,21 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
   h2{font-size:46px!important}
   #top img{height:340px!important}
   .wk-day{min-height:0!important}
-  .wk-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:-12px}
+  .wk-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-10px}
   .wk-nav button{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid #26262C;background:#0B0B0D;color:#F4F4F2;font-size:26px;line-height:1;padding:0 0 3px}
-  .wk-label{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:#3ED6B8}
+  .wk-label{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:#3ED6B8;line-height:1}
   .wk-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .wk-grid>.wk-day{flex:0 0 calc((100% - 10px) / 2);scroll-snap-align:start;min-width:0}
   .wk-dots{display:flex!important}
   .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .staff-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .staff-grid>div{padding:18px 10px!important}
+  .staff-grid>div>span:first-child{width:64px!important;height:64px!important;font-size:28px!important}
+  .staff-grid strong{font-size:15px!important}
+  .staff-grid>div>span:last-child{font-size:10px!important}
+  .rent-card{padding:28px 18px!important}
+  .champs-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -32px;padding:0 32px;scroll-padding:0 32px}
+  .champs-grid>div{flex:0 0 78%;scroll-snap-align:start}
   .sp-tile{height:96px!important;padding:12px!important}
 }</style>
 </head>
@@ -72,9 +94,9 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px">FRESNO INDOOR SOCCER</span>
 </a>
 <button type="button" class="fis-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="fis-nav"><svg class="bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<nav id="fis-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px; font-weight: 500">
+<nav id="fis-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px; font-weight: 500">
 <a href="#week">This week</a>
-<a href="#programs">Leagues &amp; programs</a>
+<a href="#programs">Leagues</a>
 <a href="#noteam">No team?</a>
 <a href="#live">Watch live</a>
 <a href="#staff">Our staff</a>
@@ -111,11 +133,6 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #F0418C"></span>Women&#x27;s</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #8FB8FF"></span>Youth</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFB547"></span>Event</span>
-</div>
-<div class="wk-nav" aria-hidden="false">
-<button type="button" class="wk-prev" aria-label="Previous days">‹</button>
-<span class="wk-label" aria-live="polite">Mon 23 – Tue 24</span>
-<button type="button" class="wk-next" aria-label="Next days">›</button>
 </div>
 <div class="wk-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
 <div class="wk-day" style="background: #0B0B0D; border: 1px solid #26262C; border-radius: 14px; display: flex; flex-direction: column; min-height: 320px; overflow: hidden">
@@ -243,7 +260,11 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 </div>
 </div>
 </div>
-<div class="wk-dots" aria-hidden="true"></div>
+<div class="wk-nav">
+<button type="button" class="wk-prev" aria-label="Previous days">‹</button>
+<div class="wk-mid"><span class="wk-label" aria-live="polite">Mon 23 – Tue 24</span><div class="wk-dots" aria-hidden="true"></div></div>
+<button type="button" class="wk-next" aria-label="Next days">›</button>
+</div>
 </div>
 </section>
 
@@ -258,7 +279,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
 <div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1; color: #3ED6B8">2001</strong><span style="color: #C9C9D1; font-size: 14px">Serving Fresno since</span></div>
 <div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1; color: #F0418C">2023</strong><span style="color: #C9C9D1; font-size: 14px">Refurbished &amp; rebranded</span></div>
-<div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1; color: #F0418C">YOUTH + ADULT</strong><span style="color: #C9C9D1; font-size: 14px">Leagues at every level</span></div>
+<div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1; color: #F0418C">ALL AGES</strong><span style="color: #C9C9D1; font-size: 14px">Leagues at every level</span></div>
 <div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 1; color: #3ED6B8">7 DAYS</strong><span style="color: #C9C9D1; font-size: 14px">Leagues, pickup &amp; rentals</span></div>
 </div>
 </section>
@@ -421,7 +442,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <h2 style="margin: 0; font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 54px; line-height: 1">League Champs.</h2>
 <a href="#" style="color: #3ED6B8; font-weight: 700">All standings &amp; past champions →</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
+<div class="champs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 10px"><img src="/img/champs-manutd.jpg" alt="Manchester United league champions" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><strong>Manchester United</strong><span style="color: #A3A3AD; font-size: 14px">Coed Sunday · Europa Division</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><img src="/img/champs-lamasia.jpg" alt="La Masia FC league champions" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><strong>La Masia FC</strong><span style="color: #A3A3AD; font-size: 14px">Coed Sunday · Conference Division</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><img src="/img/champs-gdl.jpg" alt="GDL league champions" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><strong>GDL</strong><span style="color: #A3A3AD; font-size: 14px">Coed Sunday · Vibras Division</span></div>
@@ -434,7 +455,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">MEET OUR STAFF</h2>
 <span style="color: #C9C9D1">The familia that keeps the Indoor running.</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<div class="staff-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
 <div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
 <span style="width: 96px; height: 96px; border-radius: 50%; background: #0B0B0D; border: 3px solid #3ED6B8; display: flex; align-items: center; justify-content: center; color: #3ED6B8; font-family: 'Bebas Neue', sans-serif; font-size: 40px">MB</span>
 <strong style="font-size: 18px">Milton Blanco</strong><span style="color: #3ED6B8; font-size: 13px; font-weight: 700; letter-spacing: 1px">OWNER</span>
@@ -482,7 +503,7 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 </section>
 
 <section id="rent" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px">
-<div style="background: #F0418C; color: #0B0B0D; border-radius: 24px; padding: 44px 40px; display: flex; flex-direction: column; gap: 28px">
+<div class="rent-card" style="background: #F0418C; color: #0B0B0D; border-radius: 24px; padding: 44px 40px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 420px">
 <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 56px; line-height: 1">RENT OUR FIELDS</h2>
@@ -554,10 +575,10 @@ a.sp-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #3ED6B8}
 <iframe title="Map to Fresno Indoor Soccer, 5075 N Cedar Ave" src="https://www.google.com/maps?q=5075+N+Cedar+Ave,+Fresno,+CA+93710&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width: 100%; height: 100%; border: 0; filter: invert(0.92) hue-rotate(180deg) saturate(0.7) contrast(0.95)"></iframe>
 <span style="position: absolute; left: 12px; top: 12px; background: #0B0B0D; color: #3ED6B8; border: 1px solid #3ED6B8; padding: 6px 12px; border-radius: 999px; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; pointer-events: none">FRESNO INDOOR</span>
 </div>
-<div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; font-size: 15px; line-height: 1.6">
+<div style="background: #131316; border: 1px solid #26262C; border-radius: 18px; padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; font-size: 15px; line-height: 1.6">
 <div><strong style="display: block; color: #3ED6B8; font-size: 12px; letter-spacing: 2px">ADDRESS</strong>5075 N Cedar Ave<br>Fresno, CA 93710</div>
 <div><strong style="display: block; color: #3ED6B8; font-size: 12px; letter-spacing: 2px">HOURS</strong>Mon–Fri 5:30–10PM<br>Sat–Sun 8AM–8PM</div>
-<div><strong style="display: block; color: #3ED6B8; font-size: 12px; letter-spacing: 2px">CALL OR EMAIL</strong><a href="tel:+15592245425">(559) 224-5425</a><br><a href="mailto:fresnoindoor.ca@gmail.com" style="color: #C9C9D1; word-break: break-all">fresnoindoor.ca@gmail.com</a></div>
+<div><strong style="display: block; color: #3ED6B8; font-size: 12px; letter-spacing: 2px">CALL OR EMAIL</strong><a href="tel:+15592245425">(559) 224-5425</a><br><a href="mailto:fresnoindoor.ca@gmail.com" style="color: #C9C9D1; overflow-wrap: anywhere">fresnoindoor.ca@gmail.com</a></div>
 <div><strong style="display: block; color: #3ED6B8; font-size: 12px; letter-spacing: 2px">FOLLOW</strong><a href="https://instagram.com/fresnoindoorsoccer_" target="_blank" rel="noopener" style="color: #F0418C">Instagram</a> · <a href="https://www.tiktok.com/@fresnoindoorsoccer_" target="_blank" rel="noopener" style="color: #F0418C">TikTok</a><br>@fresnoindoorsoccer_</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
