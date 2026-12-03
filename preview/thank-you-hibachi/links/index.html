@@ -29,7 +29,9 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <style>
 .tyh-map-wrap{width:100%;position:relative;border-radius:16px;overflow:hidden;border:2px solid #E8261F;box-shadow:0 0 0 4px rgba(232,38,31,0.18)}
 #tyh-map{height:260px;width:100%;background:#0B0A09}
-#tyh-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.95) saturate(0.35) sepia(0.25)}
+#tyh-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(1) brightness(0.62) contrast(1.15) sepia(0.2)}
+#tyh-map .tyh-region{filter:drop-shadow(0 0 10px rgba(232,38,31,0.75))}
+.tyh-pin a.on{background:#E8261F;color:#fff}.tyh-pin a.on span{color:#fff}
 #tyh-map .leaflet-control-attribution{background:rgba(11,10,9,0.75);color:#8A8178;font-size:10px}
 #tyh-map .leaflet-control-attribution a{color:#CFC6BB}
 #tyh-map .leaflet-bar a{background:#131110;color:#F6F1EA;border-color:#2A2724}
@@ -83,7 +85,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <section style="padding: 28px 16px 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 12px; letter-spacing: 2px; color: #A39A90">WE COME TO YOU</h2>
 <div class="tyh-map-wrap">
-<div id="tyh-map" role="img" aria-label="Map of the Thank You Hibachi service area: Los Angeles, San Fernando Valley, Orange County, Inland Empire and San Diego"></div>
+<div id="tyh-map" data-compact role="img" aria-label="Map of the Thank You Hibachi service area: Los Angeles, San Fernando Valley, Orange County, Inland Empire and San Diego"></div>
 </div>
 <p style="margin: 0; font-size: 13px; color: #A39A90">Tap your area to see your price. Outside these areas? Ask.</p>
 </section>
@@ -159,38 +161,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 <script src="/shared/preview-bar.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script>
-(function () {
-  var el = document.getElementById('tyh-map');
-  if (!el || !window.L) return;
-  // Approximate service zones (center, radius in meters). Swap for the chef's real coverage when building for real.
-  var AREAS = [
-    { name: 'San Fernando Valley', q: 'SFV', side: 'up', c: [34.205, -118.50], r: 17000 },
-    { name: 'Los Angeles', q: 'Los Angeles', side: 'left', c: [34.03, -118.27], r: 21000 },
-    { name: 'Orange County', q: 'Orange County', side: 'down', c: [33.70, -117.84], r: 24000 },
-    { name: 'Inland Empire', q: 'Inland Empire', side: 'right', c: [34.02, -117.42], r: 33000 },
-    { name: 'San Diego', q: 'San Diego', c: [32.83, -117.13], r: 27000 }
-  ];
-  var touch = window.matchMedia('(pointer: coarse)').matches;
-  var map = L.map(el, { zoomSnap: 0.25, scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: false, attributionControl: true });
-  // OpenStreetMap's own tiles: free, no API key, credit shown in the corner. Darkened with CSS to match the brand.
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 13, minZoom: 7,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
-  map.setView([33.75, -117.75], 8); // starting view; circles need it before fitBounds can measure them
-  var group = [];
-  AREAS.forEach(function (a) {
-    var href = '/quote/?area=' + encodeURIComponent(a.q);
-    var circle = L.circle(a.c, { radius: a.r, color: '#E8261F', weight: 2, opacity: 0.9, fillColor: '#E8261F', fillOpacity: 0.16 }).addTo(map);
-    circle.on('click', function () { location.href = href; });
-    group.push(circle);
-    L.marker(a.c, { icon: L.divIcon({ className: 'tyh-pin', html: '<a class="' + (a.side || '') + '" href="' + href + '"><span>&#9679;</span>' + a.name + '</a>', iconSize: [0, 0] }), keyboard: false }).addTo(map);
-  });
-  // Room at the edges so the side labels (LA left, IE right, Valley above) never get cut off.
-  map.fitBounds(L.featureGroup(group).getBounds(), { paddingTopLeft: [95, 40], paddingBottomRight: [95, 24] });
-})();
-</script>
+<script src="/area-map.js"></script>
 
 <script>(function(){var cd=document.getElementById('cd'),pad=function(n){return String(n).padStart(2,'0');};
 function tick(){var now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1),d=Math.floor((end-now)/1000);
