@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Request a mechanic — Mobile Automotive Experts (preview)</title>
+<meta name="description" content="Tell Joe what's wrong, add your vehicle and location, and get a mobile mechanic request in a minute. A website preview for Mobile Automotive Experts by CodeWithRuben.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joes-mobile-mechanic.rubenjimenez.dev/request/">
+<meta property="og:title" content="Request a mechanic — Mobile Automotive Experts (preview)">
+<meta property="og:description" content="Tell Joe what's wrong, add your vehicle and location, and get a mobile mechanic request in a minute. A website preview for Mobile Automotive Experts by CodeWithRuben.">
+<meta property="og:image" content="https://joes-mobile-mechanic.rubenjimenez.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joes-mobile-mechanic.rubenjimenez.dev/og.jpg">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/preview-bar.css">
+<style>
+:root{--bg:#0E0F11;--card:#16181B;--line:#2A2D31;--red:#E2312B;--yellow:#FFC629;--text:#F5F5F2;--muted:#B9BCC2}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+h1,h2,.os{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:0}
+.hdr{border-bottom:1px solid var(--line)}
+.hdr div{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hdr a.back{font-weight:700;font-size:15px;color:var(--muted)}.hdr a.back:hover{color:var(--text)}
+.hdr a.call{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.kicker{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:46px;line-height:1;margin:8px 0 10px}
+.lead{margin:0 0 26px;color:var(--muted);line-height:1.6}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:26px}
+.prog span{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.prog span::before{content:"";height:5px;border-radius:3px;background:var(--line)}
+.prog span.on{color:var(--text)}.prog span.on::before{background:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.card h2{font-size:26px}
+.issues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.issue{display:flex;align-items:center;gap:10px;text-align:left;padding:15px;border-radius:12px;border:2px solid var(--line);background:#0E0F11;color:var(--text);font-size:15px;font-weight:600;cursor:pointer}
+.issue i{font-style:normal;width:20px;height:20px;border-radius:50%;border:2px solid #4A4E55;flex:none}
+.issue.on{border-color:var(--red);background:#2A1210}.issue.on i{border-color:var(--red);background:radial-gradient(circle,var(--red) 45%,transparent 50%)}
+label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{background:#0E0F11;border:1px solid #3A3E45;border-radius:12px;padding:14px;color:var(--text);font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.row{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px}
+.when{display:flex;flex-wrap:wrap;gap:8px}
+.when button{padding:11px 16px;border-radius:999px;border:2px solid var(--line);background:#0E0F11;color:var(--text);font-weight:600;font-size:14px;cursor:pointer}
+.when button.on{border-color:var(--yellow);color:var(--yellow)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 24px;border-radius:12px;font-weight:700;font-size:16px;border:2px solid transparent;cursor:pointer}
+.btn-red{background:var(--red);color:#fff;flex:1}.btn-red:disabled{opacity:.4;cursor:not-allowed}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.err{color:#FF8A80;font-size:14px;margin:0;display:none}
+.done{text-align:center;align-items:center}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.sum{width:100%;text-align:left;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}.sum span{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);background:#0E0F11;border:1px dashed #3A3E45;border-radius:12px;padding:12px;margin:0}
+[hidden]{display:none!important}
+@media (max-width:560px){h1{font-size:38px}.issues{gap:8px}.issue{padding:12px 10px;font-size:13px;gap:8px}.issue i{width:16px;height:16px}.row{grid-template-columns:90px 1fr}.row label:last-child{grid-column:1/-1}.card{padding:18px}}
+</style>
+</head>
+<body data-preview-tabs="Home|/;Request a mechanic|/request/;Link page|/links/" data-preview-client="Mobile Automotive Experts">
+<header class="hdr"><div><a href="/" class="back">← Mobile Automotive Experts</a><a href="tel:+19156335918" class="call">Call Joe</a></div></header>
+<main>
+<span class="kicker">ASE certified · We come to you</span>
+<h1>Request a mechanic</h1>
+<p class="lead">Takes about a minute. Joe texts you back with a price and a time before any work starts.</p>
+<div class="prog" aria-hidden="true"><span class="on" data-p="1">1 · Problem</span><span data-p="2">2 · Vehicle &amp; place</span><span data-p="3">3 · Your info</span></div>
+
+<form id="req" novalidate>
+<section class="card" data-step="1">
+<h2>What's going on?</h2>
+<div class="issues" role="radiogroup" aria-label="Problem"></div>
+<label>Anything else Joe should know? (optional)<textarea id="notes" rows="3" placeholder="Example: clicks but won't crank, started this morning"></textarea></label>
+<p class="err" id="e1">Pick the problem that fits best.</p>
+<div class="nav"><button type="button" class="btn btn-red" data-next="2">Next</button></div>
+</section>
+
+<section class="card" data-step="2" hidden>
+<h2>Vehicle &amp; location</h2>
+<div class="row">
+<label>Year<input id="year" inputmode="numeric" maxlength="4" placeholder="2015"></label>
+<label>Make<input id="make" placeholder="Chevy"></label>
+<label>Model<input id="model" placeholder="Silverado"></label>
+</div>
+<label>Where's the vehicle?<input id="where" placeholder="Address, cross streets or business name"></label>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600;color:var(--muted)">When do you need help?</span><div class="when" role="radiogroup" aria-label="When"></div></div>
+<p class="err" id="e2">Add the make and where the vehicle is.</p>
+<div class="nav"><button type="button" class="btn btn-ghost" data-next="1">Back</button><button type="button" class="btn btn-red" data-next="3">Next</button></div>
+</section>
+
+<section class="card" data-step="3" hidden>
+<h2>Where should Joe text you?</h2>
+<label>Your name<input id="name" autocomplete="name" placeholder="First name"></label>
+<label>Mobile number<input id="phone" type="tel" autocomplete="tel" placeholder="(915) 555-0123"></label>
+<p class="err" id="e3">Add your name and a 10-digit phone number.</p>
+<div class="nav"><button type="button" class="btn btn-ghost" data-next="2">Back</button><button type="submit" class="btn btn-red">Send request</button></div>
+</section>
+
+<section class="card done" data-step="4" hidden>
+<span class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+<h2>Request sent</h2>
+<p style="margin:0;color:var(--muted);line-height:1.6">Thanks, <b id="s-name" style="color:var(--text)"></b>! Joe will text you at <b id="s-phone" style="color:var(--text)"></b> with a price and a time.</p>
+<div class="sum">
+<div><span>Problem</span><b id="s-issue"></b></div>
+<div><span>Vehicle</span><b id="s-car"></b></div>
+<div><span>Where</span><b id="s-where"></b></div>
+<div><span>When</span><b id="s-when"></b></div>
+</div>
+<p class="note">Preview: on the real site this request would go straight to Joe's phone as a text, so he never misses a job while he's under a car.</p>
+<a href="/" class="btn btn-ghost" style="align-self:stretch">Back to home</a>
+</section>
+</form>
+</main>
+<script src="/shared/preview-bar.js"></script>
+<script>
+(function () {
+  var ISSUES = [
+    ['nostart', "Won't start"], ['battery', 'Battery / alternator'], ['brakes', 'Brakes'], ['ac', "A/C not cold"],
+    ['overheat', 'Overheating'], ['engine', 'Check engine / misfire'], ['electrical', 'Electrical problem'],
+    ['maint', 'Tune-up / timing belt'], ['pumps', 'Water or fuel pump'], ['roadside', 'Roadside help / tow'], ['other', 'Something else']
+  ];
+  var WHEN = ['ASAP', 'Today', 'Tomorrow', 'This week'];
+  var s = { issue: '', when: 'ASAP' };
+  try { var q = new URLSearchParams(location.search).get('issue'); if (ISSUES.some(function (x) { return x[0] === q; })) s.issue = q; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var issuesBox = document.querySelector('.issues'), whenBox = document.querySelector('.when');
+  function drawIssues() {
+    issuesBox.innerHTML = '';
+    ISSUES.forEach(function (x) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'issue' + (s.issue === x[0] ? ' on' : '');
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', s.issue === x[0] ? 'true' : 'false');
+      b.innerHTML = '<i></i>' + x[1];
+      b.onclick = function () { s.issue = x[0]; $('e1').style.display = 'none'; drawIssues(); };
+      issuesBox.appendChild(b);
+    });
+  }
+  function drawWhen() {
+    whenBox.innerHTML = '';
+    WHEN.forEach(function (w) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = w; b.className = s.when === w ? 'on' : '';
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', s.when === w ? 'true' : 'false');
+      b.onclick = function () { s.when = w; drawWhen(); };
+      whenBox.appendChild(b);
+    });
+  }
+  function go(n) {
+    document.querySelectorAll('[data-step]').forEach(function (c) { c.hidden = +c.getAttribute('data-step') !== n; });
+    document.querySelectorAll('.prog span').forEach(function (p) { p.classList.toggle('on', +p.getAttribute('data-p') <= Math.min(n, 3)); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function ok(n) {
+    if (n === 1 && !s.issue) { $('e1').style.display = 'block'; return false; }
+    if (n === 2 && (!$('make').value.trim() || !$('where').value.trim())) { $('e2').style.display = 'block'; return false; }
+    return true;
+  }
+  document.querySelectorAll('[data-next]').forEach(function (b) {
+    b.onclick = function () {
+      var to = +b.getAttribute('data-next'), from = +b.closest('[data-step]').getAttribute('data-step');
+      if (to > from && !ok(from)) return;
+      $('e2').style.display = 'none';
+      go(to);
+    };
+  });
+  $('req').onsubmit = function (e) {
+    e.preventDefault();
+    var digits = $('phone').value.replace(/\D/g, '').replace(/^1/, '');
+    if (!$('name').value.trim() || digits.length !== 10) { $('e3').style.display = 'block'; return; }
+    var label = ISSUES.filter(function (x) { return x[0] === s.issue; })[0][1];
+    $('s-name').textContent = $('name').value.trim();
+    $('s-phone').textContent = '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);
+    $('s-issue').textContent = label;
+    $('s-car').textContent = [$('year').value.trim(), $('make').value.trim(), $('model').value.trim()].filter(Boolean).join(' ');
+    $('s-where').textContent = $('where').value.trim();
+    $('s-when').textContent = s.when;
+    go(4);
+  };
+  drawIssues(); drawWhen();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mobile Automotive Experts — Website preview</title>
+<meta name="description" content="A website preview for Mobile Automotive Experts: Joe's ASE certified mobile mechanic service in El Paso, with online repair requests. Built by CodeWithRuben.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joes-mobile-mechanic.rubenjimenez.dev/">
+<meta property="og:title" content="Mobile Automotive Experts — Website preview">
+<meta property="og:description" content="A website preview for Mobile Automotive Experts: Joe's ASE certified mobile mechanic service in El Paso, with online repair requests. Built by CodeWithRuben.">
+<meta property="og:image" content="https://joes-mobile-mechanic.rubenjimenez.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joes-mobile-mechanic.rubenjimenez.dev/og.jpg">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/preview-bar.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--bg:#0E0F11;--card:#16181B;--line:#2A2D31;--red:#E2312B;--yellow:#FFC629;--text:#F5F5F2;--muted:#B9BCC2}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.os{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 26px;border-radius:12px;font-weight:700;font-size:16px;border:2px solid transparent}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{filter:brightness(1.1)}
+.btn-ghost{border-color:rgba(245,245,242,.45);color:var(--text);background:rgba(14,15,17,.45)}.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.kicker{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+section{scroll-margin-top:80px}
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(14,15,17,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:44px;height:44px;border-radius:12px;background:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.brand b{font-family:Oswald,Impact,sans-serif;font-size:21px;line-height:1;text-transform:uppercase;letter-spacing:.5px;display:block}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.nav{display:flex;align-items:center;gap:24px;font-weight:600;font-size:15px}
+.nav a:not(.btn):hover{color:var(--yellow)}
+.nav .btn{padding:11px 18px;font-size:15px;white-space:nowrap}
+/* hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,17,.96) 0%,rgba(14,15,17,.82) 45%,rgba(14,15,17,.35) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:72px;padding-bottom:72px}
+.hero-in{max-width:640px;display:flex;flex-direction:column;gap:22px}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:1.5px;padding:8px 14px;border-radius:999px}
+.hero h1{font-size:78px;line-height:.95}
+.hero h1 span{color:var(--yellow)}
+.hero p{margin:0;font-size:19px;line-height:1.6;color:#DADCE0;max-width:540px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;padding-top:6px;color:var(--muted);font-size:14px;font-weight:600}
+.trust span{display:flex;align-items:center;gap:8px}.trust span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+/* stuck band */
+.stuck{background:var(--red)}
+.stuck .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:26px;padding-bottom:26px}
+.stuck h2{font-size:34px}
+.stuck p{margin:4px 0 0;font-size:16px}
+.stuck .btn{background:#0E0F11;color:#fff}
+.stuck .btn.alt{background:transparent;border-color:#fff}
+/* sections */
+.sec{padding:84px 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:30px}
+.sec-head h2{font-size:52px;line-height:1}
+.sec-head p{margin:0;color:var(--muted);max-width:420px;line-height:1.6}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;transition:border-color .15s,transform .15s}
+.svc em{font-style:normal;color:var(--red);font-size:18px}
+.svc:hover{border-color:var(--red);transform:translateY(-2px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.step b{font-family:Oswald,Impact,sans-serif;font-size:44px;line-height:1;color:var(--yellow)}
+.step h3{font-size:24px}
+.step p{margin:0;color:var(--muted);line-height:1.6}
+.alt-bg{background:#121316;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.photos figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.photos figcaption{color:var(--muted);font-size:14px}
+/* map */
+.map-wrap{border-radius:20px;overflow:hidden;border:2px solid var(--red);box-shadow:0 0 0 6px rgba(226,49,43,.16)}
+#mae-map{height:460px;background:#0E0F11}
+#mae-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(1) brightness(.62) contrast(1.15)}
+#mae-map .mae-region{filter:drop-shadow(0 0 10px rgba(226,49,43,.75))}
+#mae-map .leaflet-control-attribution{background:rgba(14,15,17,.75);color:#8A8E95;font-size:10px}
+#mae-map .leaflet-control-attribution a{color:#C8CBD0}
+#mae-map .leaflet-bar a{background:#16181B;color:#F5F5F2;border-color:#2A2D31}
+.mae-pin{background:none;border:0}
+.mae-pin span{display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,-50%);white-space:nowrap;background:#0E0F11;color:#F5F5F2;border:2px solid var(--red);border-radius:999px;padding:7px 12px;font:700 13px/1 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.mae-pin span i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.mae-pin.home span{background:var(--red);color:#fff}.mae-pin.home span i{background:#fff}
+.mae-pin.left span{transform:translate(calc(-100% + 8px),-50%)}
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.c-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.c-card h3{font-size:30px}
+.c-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.c-row small{display:block;color:var(--muted);font-size:12px;letter-spacing:1.5px;font-weight:700}
+.c-row strong{font-size:18px}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px}
+.mbar{display:none}
+@media (max-width:900px){
+  .nav a:not(.btn){display:none}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:0 28px;scroll-padding:0 28px}
+  .photos figure{flex:0 0 78%;scroll-snap-align:start}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .photos{margin:0 -18px;padding:0 18px;scroll-padding:0 18px}
+  .step{padding:18px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .step b{font-size:32px}.step h3{font-size:20px;flex:1}.step p{flex:1 1 100%}
+  .brand b{font-size:17px}.brand small{display:none}.brand .mark{width:38px;height:38px}
+  .nav .btn{padding:10px 14px;font-size:14px}
+  .hero{min-height:0}
+  .hero::after{background:linear-gradient(180deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,.92) 60%,rgba(14,15,17,.98) 100%)}
+  .hero .wrap{padding-top:48px;padding-bottom:40px}
+  .hero h1{font-size:50px}
+  .hero p{font-size:16px}
+  .hero .cta .btn{flex:1 1 100%}
+  .stuck h2{font-size:28px}
+  .stuck .btn{flex:1 1 40%}
+  .sec{padding:56px 0}
+  .sec-head h2{font-size:38px}
+  .svc{padding:14px;font-size:14px}
+  #mae-map{height:360px}
+  .mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(14,15,17,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border-radius:12px;font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--line)}
+  .mbar a.req{background:var(--red);border-color:var(--red)}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body data-preview-tabs="Home|/;Request a mechanic|/request/;Link page|/links/" data-preview-client="Mobile Automotive Experts">
+
+<header class="hdr">
+<div class="wrap">
+<a href="#top" class="brand">
+<span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+<span><b>Mobile Automotive Experts</b><small>ASE certified · El Paso, TX</small></span>
+</a>
+<nav class="nav" aria-label="Main">
+<a href="#services">Services</a>
+<a href="#how">How it works</a>
+<a href="#area">Service area</a>
+<a href="#contact">Contact</a>
+<a href="tel:+19156335918" class="btn btn-red">Call Joe</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="top">
+<img src="/img/hero.jpg" alt="Joe's mobile repair setup working on a white Chevy pickup on location">
+<div class="wrap">
+<div class="hero-in">
+<span class="badge">ASE CERTIFIED · 25+ YEARS</span>
+<h1>Your mechanic <span>comes to you.</span></h1>
+<p>Affordable repairs, diagnostics, roadside help and towing at your home, your work or wherever you broke down. Serving El Paso, Las Cruces and Van Horn.</p>
+<div class="cta">
+<a href="/request/" class="btn btn-red">Request a mechanic</a>
+<a href="tel:+19156335918" class="btn btn-ghost">Call (915) 633-5918</a>
+</div>
+<div class="trust"><span>No tow to a shop</span><span>Computer diagnostics</span><span>100-mile radius</span></div>
+</div>
+</div>
+</section>
+
+<section class="stuck">
+<div class="wrap">
+<div><h2>Stuck right now?</h2><p>Dead battery, no-start or a breakdown: call or text Joe for roadside help.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;flex:1 1 280px;justify-content:flex-end">
+<a href="tel:+19156335918" class="btn">Call Joe</a>
+<a href="sms:+19156335918" class="btn alt">Text Joe</a>
+</div>
+</div>
+</section>
+
+<section class="sec" id="services">
+<div class="wrap">
+<div class="sec-head"><div><span class="kicker">What we fix</span><h2>Services</h2></div><p>Tap a service to request it. Joe confirms the price and time before any work starts.</p></div>
+<div class="services">
+<a class="svc" href="/request/?issue=engine">Computer diagnostics<em>→</em></a>
+<a class="svc" href="/request/?issue=nostart">No-starts<em>→</em></a>
+<a class="svc" href="/request/?issue=electrical">Electrical shorts<em>→</em></a>
+<a class="svc" href="/request/?issue=engine">Engine misfires<em>→</em></a>
+<a class="svc" href="/request/?issue=pumps">Water &amp; fuel pumps<em>→</em></a>
+<a class="svc" href="/request/?issue=maint">Tune-ups<em>→</em></a>
+<a class="svc" href="/request/?issue=maint">Timing belts<em>→</em></a>
+<a class="svc" href="/request/?issue=ac">A/C service &amp; recharge<em>→</em></a>
+<a class="svc" href="/request/?issue=overheat">Overheating<em>→</em></a>
+<a class="svc" href="/request/?issue=brakes">Brakes<em>→</em></a>
+<a class="svc" href="/request/?issue=battery">Battery &amp; alternator<em>→</em></a>
+<a class="svc" href="/request/?issue=roadside">Roadside &amp; towing<em>→</em></a>
+</div>
+</div>
+</section>
+
+<section class="sec alt-bg" id="how">
+<div class="wrap">
+<div class="sec-head"><div><span class="kicker">Simple</span><h2>How it works</h2></div></div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Tell Joe what's wrong</h3><p>Send a request in a minute: the problem, your vehicle and where it is.</p></div>
+<div class="step"><b>02</b><h3>Get a price and time</h3><p>Joe texts you back to confirm the price and when he can be there.</p></div>
+<div class="step"><b>03</b><h3>Fixed where you are</h3><p>He brings the tools and parts to you. No tow, no waiting room.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="sec-head"><div><span class="kicker">On location</span><h2>Real jobs, real driveways</h2></div></div>
+<div class="photos">
+<figure><img src="/img/ac-service.jpg" alt="A/C recharge machine hooked up to a pickup under a carport" loading="lazy"><figcaption>A/C recharge on site</figcaption></figure>
+<figure><img src="/img/on-location.jpg" alt="Two cars with tools laid out in a parking lot" loading="lazy"><figcaption>Two cars, one parking lot</figcaption></figure>
+<figure><img src="/img/brakes.jpg" alt="Front brake and hub job on a black car in a driveway" loading="lazy"><figcaption>Brakes and hub, in the driveway</figcaption></figure>
+<figure><img src="/img/truck-brakes.jpg" alt="Brake job on a red GMC pickup with a floor jack" loading="lazy"><figcaption>Truck brakes, no tow needed</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="sec alt-bg" id="area">
+<div class="wrap">
+<div class="sec-head"><div><span class="kicker">Service area</span><h2>100 miles from El Paso</h2></div><p>El Paso, Las Cruces, Van Horn and everywhere in between. Farther out? Call and ask.</p></div>
+<div class="map-wrap"><div id="mae-map" role="img" aria-label="Map of the service area: a 100-mile radius around El Paso, including Las Cruces and Van Horn"></div></div>
+</div>
+</section>
+
+<section class="sec" id="contact">
+<div class="wrap">
+<div class="contact">
+<div class="c-card">
+<span class="kicker">Talk to Joe</span>
+<h3>Call, text or request</h3>
+<div class="c-row"><div><small>MAIN LINE</small><strong>(915) 633-5918</strong></div><a href="tel:+19156335918" class="btn btn-red" style="padding:12px 18px">Call</a></div>
+<div class="c-row"><div><small>SECOND LINE</small><strong>(915) 238-9710</strong></div><a href="tel:+19152389710" class="btn btn-ghost" style="padding:12px 18px">Call</a></div>
+<div class="c-row"><div><small>EMAIL</small><strong style="font-size:16px">josecpaiz@gmail.com</strong></div><a href="mailto:josecpaiz@gmail.com" class="btn btn-ghost" style="padding:12px 18px">Email</a></div>
+</div>
+<div class="c-card" style="justify-content:space-between;background:linear-gradient(160deg,#2A1210 0%,#16181B 60%)">
+<div style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Skip the phone tag</span><h3>Request a mechanic online</h3><p style="margin:0;color:var(--muted);line-height:1.6">Pick the problem, add your vehicle and location, and Joe gets it right away, even when he's under a car.</p></div>
+<a href="/request/" class="btn btn-red">Request a mechanic →</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="foot"><div class="wrap"><span><b style="color:var(--text)">Mobile Automotive Experts</b> · ASE certified mobile mechanic · El Paso, TX</span><span>El Paso · Las Cruces · Van Horn</span></div></footer>
+
+<nav class="mbar" aria-label="Shortcuts">
+<a href="tel:+19156335918">Call</a>
+<a href="sms:+19156335918">Text</a>
+<a href="/request/" class="req">Request</a>
+</nav>
+
+<script src="/shared/preview-bar.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+// Service-area map: 100-mile radius around El Paso, spotlight style (Leaflet + OpenStreetMap tiles, no API key).
+(function () {
+  var el = document.getElementById('mae-map');
+  if (!el || !window.L) return;
+  var EP = [31.7619, -106.4850], R = 160934; // 100 miles in meters
+  var touch = window.matchMedia('(pointer: coarse)').matches;
+  var map = L.map(el, { zoomSnap: 0.25, scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: !touch });
+  map.setView(EP, 7);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 12, minZoom: 6,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  var ring = [];
+  for (var k = 0; k < 96; k++) {
+    var t = (k / 96) * 2 * Math.PI;
+    ring.push([EP[0] + (R / 111320) * Math.sin(t), EP[1] + (R / (111320 * Math.cos(EP[0] * Math.PI / 180))) * Math.cos(t)]);
+  }
+  var WORLD = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
+  L.polygon([WORLD, ring], { stroke: false, fillColor: '#0E0F11', fillOpacity: 0.82, interactive: false }).addTo(map);
+  var region = L.polygon(ring, { color: '#E2312B', weight: 2.5, fillColor: '#E2312B', fillOpacity: 0.06, className: 'mae-region', interactive: false }).addTo(map);
+  [
+    { n: 'El Paso', c: EP, home: true },
+    { n: 'Las Cruces', c: [32.3199, -106.7637] },
+    { n: 'Van Horn', c: [31.0399, -104.8307], cls: ' left' }
+  ].forEach(function (p) {
+    L.marker(p.c, { keyboard: false, interactive: false, icon: L.divIcon({ className: 'mae-pin' + (p.home ? ' home' : '') + (p.cls || ''), iconSize: [0, 0], html: '<span><i></i>' + p.n + '</span>' }) }).addTo(map);
+  });
+  map.fitBounds(region.getBounds(), { padding: [24, 24] });
+})();
+</script>
+</body>
+</html>
