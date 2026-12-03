@@ -130,7 +130,7 @@ const money = T.scoreboard([
 ok(money.quotedToday === 2, 'quoted + deposit-sent count as prices quoted today, old quotes do not (got ' + money.quotedToday + ')');
 ok(money.depositsSentToday === 1 && money.paidToday === 1, 'deposit links + paid counted today');
 const href = T.depositSmsHref({ owner: 'Maria Lopez', phone: '(559) 555-0123' });
-ok(href.startsWith('sms:+15595550123?&body=') && decodeURIComponent(href).includes('Hi Maria,') && decodeURIComponent(href).includes('$250'), 'deposit sms link: +1 number, first name, amount');
+ok(href.startsWith('sms:+15595550123?&body=') && decodeURIComponent(href).includes('Hi Maria,') && decodeURIComponent(href).includes('50% of the price up front') && decodeURIComponent(href).includes('50% when your site goes live') && !decodeURIComponent(href).includes('$250'), 'deposit sms link: +1 number, first name, 50/50 terms');
 ok(T.depositSmsHref({ phone: '' }) === '', 'no phone → no deposit link');
 
 const out = T.toCsv([{ business: 'A, "B"', status: 'new', touches: {} }]);

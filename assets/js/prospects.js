@@ -35,8 +35,8 @@
   var DAILY_GOAL = 30;
   // Council plan (2026-10-10): quote at least 3 explicit prices a day.
   var QUOTE_GOAL = 3;
-  // One-tap deposit text (card → "Text deposit").
-  var DEPOSIT_AMOUNT = 250;
+  // One-tap deposit text (card → "Text deposit"). Terms: 50% to start, 50% at launch
+  // (project_pricing). No fixed amount: the price depends on the package they picked.
   var ZELLE_ID = 'ruben.jim.co@gmail.com';
 
   var STATUS = {
@@ -318,7 +318,7 @@
   function depositMessage(p) {
     var first = String((p && p.owner) || '').trim().split(/\s+/)[0];
     return (first ? 'Hi ' + first + ', ' : 'Hi, ') +
-      'the deposit to start is $' + DEPOSIT_AMOUNT + ' (half up front, the rest at milestone and launch). ' +
+      'to get started it\'s 50% of the price up front, and the other 50% when your site goes live. ' +
       'Easiest is Apple Cash right here in Messages, or Zelle ' + ZELLE_ID + '. ' +
       'Once it lands I lock in your start date. — Ruben, CodeWithRuben';
   }
@@ -782,12 +782,13 @@
       ? '<strong>Opened ' + visits + (visits === 1 ? ' visit' : ' visits') + '</strong> · last ' + esc(agoText(Number(st.lastOpenedAt))) +
         (st.pages ? ' · ' + esc(Object.keys(st.pages).join(', ')) : '')
       : 'Not opened yet';
-    // Inline styles: style.css is cached long by its ?v= in the 20 shells.
-    return '<p class="prospect-preview" style="margin:6px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center">' +
-      '<a href="' + esc(previewUrl(p.previewSlug)) + '?me=1" target="_blank" rel="noopener">Preview</a> · ' + seen + ' ' +
-      '<button type="button" class="outreach-btn" data-act="copy-preview">Copy link</button>' +
-      '<button type="button" class="outreach-btn" data-act="add-preview">Change</button>' +
-    '</p>';
+    return '<div class="prospect-preview">' +
+      '<p class="prospect-preview-text"><a href="' + esc(previewUrl(p.previewSlug)) + '?me=1" target="_blank" rel="noopener">Preview</a> · ' + seen + '</p>' +
+      '<div class="prospect-preview-btns">' +
+        '<button type="button" class="prospect-mini-btn" data-act="copy-preview">Copy link</button>' +
+        '<button type="button" class="prospect-mini-btn" data-act="add-preview">Change</button>' +
+      '</div>' +
+    '</div>';
   }
 
   function card(p, today) {
@@ -805,7 +806,7 @@
     var open = expanded[p.id];
     return '<div class="prospect-card prospect-card--' + st + (due ? ' is-due' : '') + '" data-id="' + esc(p.id) + '">' +
       '<div class="prospect-card-head">' +
-        '<div><h4 class="prospect-name">' + esc(p.business) + (p.owner ? ' <span>· ' + esc(p.owner) + '</span>' : '') + '</h4>' +
+        '<div><h4 class="prospect-name"><button type="button" class="prospect-name-btn" data-act="edit" aria-label="Edit ' + esc(p.business) + '">' + esc(p.business) + '</button>' + (p.owner ? ' <span>· ' + esc(p.owner) + '</span>' : '') + '</h4>' +
         '<p class="prospect-meta">' + meta + '</p></div>' +
         '<span class="prospect-pill">' + esc(STATUS[st] || st) + '</span>' +
       '</div>' +
@@ -819,7 +820,7 @@
       '<p class="prospect-next">' + nextLine + (last ? ' · last: ' + esc((OUTCOME_BY_ID[last.kind] || {}).label || last.kind) + ' ' + esc(dateKey(new Date(last.at))) : '') + '</p>' +
       '<div class="prospect-actions">' +
         (p.scriptId ? '<button type="button" class="outreach-btn outreach-btn--primary" data-act="script">Open script</button>' : '') +
-        (tel && st !== 'dead' ? '<a class="outreach-btn" data-act="deposit-text" href="' + esc(depositSmsHref(p)) + '">Text deposit ($' + DEPOSIT_AMOUNT + ')</a>' : '') +
+        (tel && st !== 'dead' ? '<a class="outreach-btn" data-act="deposit-text" href="' + esc(depositSmsHref(p)) + '">Text deposit</a>' : '') +
         ((st === 'replied' || st === 'mockup') && !p.leadId ? '<button type="button" class="outreach-btn outreach-btn--pipeline" data-act="promote">Add to pipeline</button>' : '') +
         (!p.previewSlug && st !== 'dead' ? '<button type="button" class="outreach-btn" data-act="add-preview">Add preview</button>' : '') +
         '<button type="button" class="outreach-btn" data-act="toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'Close' : 'Log outcome') + '</button>' +
@@ -836,17 +837,6 @@
         }).join('') +
       '</div>' +
       '<label class="prospect-field">Note for this outcome <em>(optional)</em><input type="text" class="form-input" data-field="touch-note" maxlength="300" placeholder="Owner is Maria, call back after 3"></label>' +
-      '<div class="prospect-edit">' +
-        '<label class="prospect-field">Owner<input type="text" class="form-input" data-field="owner" value="' + esc(p.owner) + '"></label>' +
-        '<label class="prospect-field">Email<input type="email" class="form-input" data-field="email" value="' + esc(p.email) + '"></label>' +
-        '<label class="prospect-field">Next follow-up<input type="date" class="form-input" data-field="nextAt" value="' + esc(p.nextAt || '') + '"></label>' +
-        '<label class="prospect-field">Script id<input type="text" class="form-input" data-field="scriptId" value="' + esc(p.scriptId) + '"></label>' +
-        '<label class="prospect-field">Preview slug <em>(&lt;slug&gt;.rubenjimenez.dev)</em><input type="text" class="form-input" data-field="previewSlug" value="' + esc(p.previewSlug || '') + '" placeholder="fresno-indoor" autocapitalize="off" spellcheck="false"></label>' +
-      '</div>' +
-      '<div class="prospect-actions">' +
-        '<button type="button" class="outreach-btn" data-act="save">Save details</button>' +
-        '<button type="button" class="outreach-btn prospect-delete" data-act="delete">Delete</button>' +
-      '</div>' +
       (touches.length
         ? '<ol class="prospect-log">' + touches.slice().reverse().map(function (t) {
             return '<li><span>' + esc(new Date(t.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</span> ' +
@@ -902,6 +892,173 @@
     renderList();
   }
 
+  // ——— edit drawer (tap a card) ———
+  // Built on first use and reused. Uses the lead drawer's look (style.css .lead-drawer*)
+  // and body.lead-drawer-open, which hides the admin bottom bars and locks the page.
+
+  var EDIT_FIELDS = [
+    { k: 'business', label: 'Business', max: 160, required: true },
+    { k: 'owner', label: 'Owner', max: 120 },
+    { k: 'phone', label: 'Phone', max: 40, type: 'tel' },
+    { k: 'email', label: 'Email', max: 160, type: 'email' },
+    { k: 'website', label: 'Website', max: 300, placeholder: 'Blank = no website' },
+    { k: 'city', label: 'City', max: 80 },
+    { k: 'niche', label: 'Niche', max: 60 },
+    { k: 'reviews', label: 'Google reviews', max: 40, placeholder: 'e.g. 264 (4.8)' },
+    { k: 'finding', label: 'What you found', max: 600, area: true, wide: true },
+    { k: 'contactHow', label: 'How to contact', max: 120, placeholder: 'e.g. Call 7:30–9am', wide: true },
+    { k: 'scriptId', label: 'Script id', max: 80, code: true },
+    { k: 'nextAt', label: 'Next follow-up', type: 'date' },
+    { k: 'previewSlug', label: 'Preview slug', max: 59, hint: '<slug>.rubenjimenez.dev', placeholder: 'fresno-indoor', code: true, wide: true },
+    { k: 'status', label: 'Status', select: STATUS, wide: true }
+  ];
+
+  var editor = null;
+  var editingId = '';
+  var editorReturnFocus = null;
+
+  function buildEditor() {
+    var overlay = document.createElement('div');
+    overlay.className = 'lead-drawer-overlay';
+    overlay.setAttribute('data-layer-backdrop', 'drawer');
+    overlay.hidden = true;
+    var box = document.createElement('aside');
+    box.className = 'lead-drawer prospect-drawer';
+    box.id = 'prospect-edit-drawer';
+    box.setAttribute('data-layer', 'drawer');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'prospect-drawer-title');
+    box.tabIndex = -1;
+    box.hidden = true;
+    box.innerHTML =
+      '<div class="lead-drawer-header">' +
+        '<h3 class="h3" id="prospect-drawer-title">Edit prospect</h3>' +
+        '<button type="button" class="lead-drawer-close" data-ed="close" aria-label="Close"><ion-icon name="close-outline" aria-hidden="true"></ion-icon></button>' +
+      '</div>' +
+      '<form class="lead-drawer-body has-scrollbar prospect-drawer-form" novalidate data-lenis-prevent></form>' +
+      '<div class="lead-drawer-footer">' +
+        '<button type="button" class="outreach-btn outreach-btn--primary" data-ed="save">Save</button>' +
+        '<button type="button" class="outreach-btn prospect-delete" data-ed="delete">Delete</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    document.body.appendChild(box);
+    overlay.addEventListener('click', closeEditor);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ed]');
+      if (!b) return;
+      var a = b.getAttribute('data-ed');
+      if (a === 'close') closeEditor();
+      else if (a === 'save') run(saveEditor());
+      else if (a === 'delete') deleteFromEditor();
+    });
+    box.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); run(saveEditor()); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && editor && !editor.box.hidden && !document.querySelector('[data-layer="confirm"]:not([hidden])')) {
+        e.stopPropagation();
+        closeEditor();
+      }
+    }, true);
+    editor = { overlay: overlay, box: box, form: box.querySelector('form') };
+  }
+
+  function editorFieldHtml(f, p) {
+    var v = p[f.k] == null ? '' : String(p[f.k]);
+    var id = 'pe-' + f.k;
+    var label = '<label class="prospect-field' + (f.wide ? ' prospect-field--wide' : '') + '" for="' + id + '">' + esc(f.label) +
+      (f.hint ? ' <em>(' + esc(f.hint) + ')</em>' : '');
+    var common = ' id="' + id + '" name="' + f.k + '" class="form-input"';
+    if (f.select) {
+      return label + '<select' + common + '>' + Object.keys(f.select).map(function (k) {
+        return '<option value="' + k + '"' + ((v || 'new') === k ? ' selected' : '') + '>' + esc(f.select[k]) + '</option>';
+      }).join('') + '</select></label>';
+    }
+    if (f.area) return label + '<textarea' + common + ' rows="3" maxlength="' + f.max + '">' + esc(v) + '</textarea></label>';
+    return label + '<input' + common + ' type="' + (f.type || 'text') + '" value="' + esc(v) + '"' +
+      (f.max ? ' maxlength="' + f.max + '"' : '') +
+      (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') +
+      (f.type === 'tel' ? ' inputmode="tel"' : '') +
+      (f.required ? ' required' : '') +
+      (f.code ? ' autocapitalize="off" spellcheck="false"' : '') +
+      ' autocomplete="off"></label>';
+  }
+
+  function openEditor(id, focusField) {
+    var p = byId[id];
+    if (!p) return;
+    if (!editor) buildEditor();
+    editingId = id;
+    editorReturnFocus = document.activeElement;
+    editor.box.querySelector('#prospect-drawer-title').textContent = p.business || 'Edit prospect';
+    editor.form.innerHTML = '<div class="prospect-edit">' + EDIT_FIELDS.map(function (f) { return editorFieldHtml(f, p); }).join('') + '</div>' +
+      '<p class="prospect-drawer-note">Log calls and texts with <strong>Log outcome</strong> on the card. That keeps follow-ups on schedule.</p>';
+    editor.overlay.hidden = false;
+    editor.box.hidden = false;
+    editor.box.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lead-drawer-open');
+    editor.form.scrollTop = 0;
+    // Focus the drawer itself (no phone keyboard), or the field a button asked for.
+    var el = focusField ? editor.form.querySelector('[name="' + focusField + '"]') : editor.box;
+    if (el) { try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); } if (focusField) el.scrollIntoView({ block: 'center' }); }
+  }
+
+  function closeEditor() {
+    if (!editor || editor.box.hidden) return;
+    editor.overlay.hidden = true;
+    editor.box.hidden = true;
+    editor.box.setAttribute('aria-hidden', 'true');
+    editingId = '';
+    if (!document.querySelector('#lead-detail-drawer:not([hidden])')) document.body.classList.remove('lead-drawer-open');
+    if (editorReturnFocus && document.contains(editorReturnFocus)) { try { editorReturnFocus.focus({ preventScroll: true }); } catch (err) { /* old browsers */ } }
+  }
+
+  async function saveEditor() {
+    var id = editingId;
+    var p = byId[id];
+    if (!p) { closeEditor(); return; }
+    var form = editor.form;
+    var val = function (k) { var el = form.elements[k]; return el ? String(el.value || '').trim() : ''; };
+    var fields = {};
+    EDIT_FIELDS.forEach(function (f) {
+      var v = val(f.k);
+      fields[f.k] = f.max ? v.slice(0, f.max) : v;
+    });
+    if (!fields.business) { toastOrStatus('Add the business name.', true); form.elements.business.focus(); return; }
+    fields.previewSlug = fields.previewSlug.toLowerCase();
+    if (fields.previewSlug && !PREVIEW_SLUG_RE.test(fields.previewSlug)) {
+      toastOrStatus('Preview slug: lowercase letters, numbers and dashes, like fresno-indoor.', true);
+      form.elements.previewSlug.focus();
+      return;
+    }
+    if (fields.website && /^none$/i.test(fields.website)) fields.website = '';
+    if (!fields.niche) fields.niche = 'Other';
+    if (!STATUS[fields.status]) fields.status = p.status || 'new';
+    fields.nextAt = fields.nextAt || null;
+    fields.previewSlug = fields.previewSlug || null;
+    await saveFields(id, fields);
+    if (fields.previewSlug) await registerPreview(fields.previewSlug, id);
+    closeEditor();
+    toastOrStatus('Saved “' + fields.business + '”.');
+  }
+
+  function deleteFromEditor() {
+    var id = editingId;
+    var p = byId[id];
+    if (!p) return;
+    global.CwrUI.confirm({ title: 'Delete prospect?', message: 'Delete “' + p.business + '” from Prospects? Its outreach log goes with it.', confirmLabel: 'Delete', tone: 'danger' })
+      .then(function (ok) {
+        if (!ok) return;
+        delete expanded[id];
+        closeEditor();
+        run(removeProspect(id));
+      });
+  }
+
+  function toastOrStatus(msg, isError) {
+    if (global.CwrUI && typeof global.CwrUI.toast === 'function') global.CwrUI.toast(msg, { tone: isError ? 'error' : 'success' });
+    else status(msg, isError);
+  }
+
   // ——— events ———
 
   function setAddOpen(open) {
@@ -943,16 +1100,20 @@
       }
 
       var btn = e.target.closest('[data-act]');
-      if (!btn) return;
+      if (!btn) {
+        // Tap anywhere on a card that isn't a link, field or the open outcome panel → edit.
+        var tapped = e.target.closest('.prospect-card');
+        if (tapped && !e.target.closest('a, button, input, select, textarea, label, .prospect-detail') &&
+            !(global.getSelection && String(global.getSelection())).length) {
+          openEditor(tapped.getAttribute('data-id'));
+        }
+        return;
+      }
       var act = btn.getAttribute('data-act');
       var id = cardId(btn);
       if (act === 'toggle') { expanded[id] = !expanded[id]; renderList(); }
-      else if (act === 'add-preview') {
-        expanded[id] = true;
-        renderList();
-        var field = els.root.querySelector('.prospect-card[data-id="' + id + '"] [data-field="previewSlug"]');
-        if (field) { field.scrollIntoView({ block: 'center' }); field.focus(); }
-      }
+      else if (act === 'edit') openEditor(id);
+      else if (act === 'add-preview') openEditor(id, 'previewSlug');
       else if (act === 'toggle-add') setAddOpen(els.addPanel.hidden);
       else if (act === 'toggle-niches') {
         showNiches = !showNiches;
@@ -961,33 +1122,15 @@
       }
       else if (act === 'script') openScript(id);
       // The link opens Messages; log the touch so it counts toward today's quotes.
-      else if (act === 'deposit-text') run(logTouch(id, 'deposit-sent', 'One-tap deposit text ($' + DEPOSIT_AMOUNT + ')'));
+      else if (act === 'deposit-text') run(logTouch(id, 'deposit-sent', 'One-tap deposit text (50% to start)'));
       else if (act === 'promote') run(promote(id));
-      else if (act === 'save') {
-        var c = btn.closest('.prospect-card');
-        var val = function (f) { var el = c.querySelector('[data-field="' + f + '"]'); return el ? el.value.trim() : ''; };
-        var slug = val('previewSlug').toLowerCase();
-        if (slug && !PREVIEW_SLUG_RE.test(slug)) { status('Preview slug: lowercase letters, numbers and dashes, like fresno-indoor.', true); return; }
-        run(saveFields(id, { owner: val('owner'), email: val('email'), nextAt: val('nextAt') || null, scriptId: val('scriptId'), previewSlug: slug || null })
-          .then(function () { return slug ? registerPreview(slug, id) : null; })
-          .then(function () { status('Saved.'); }));
-      } else if (act === 'copy-preview') {
+      else if (act === 'copy-preview') {
         var pp = byId[id];
         if (pp && pp.previewSlug) {
           var url = previewUrl(pp.previewSlug);
           var done = function () { if (global.CwrUI) global.CwrUI.toast('Preview link copied'); };
           if (global.navigator.clipboard) global.navigator.clipboard.writeText(url).then(done, function () { status(url); });
           else status(url);
-        }
-      } else if (act === 'delete') {
-        var p = byId[id];
-        if (p) {
-          global.CwrUI.confirm({ title: 'Delete prospect?', message: 'Delete “' + p.business + '” from Prospects? Its outreach log goes with it.', confirmLabel: 'Delete', tone: 'danger' })
-            .then(function (ok) {
-              if (!ok) return;
-              delete expanded[id];
-              run(removeProspect(id));
-            });
         }
       } else if (act === 'commit-import') run(commitImport());
       else if (act === 'cancel-import') { pendingImport = null; renderImportPreview(); }

@@ -7217,6 +7217,60 @@ body.cp-client-page-open #admin-panel-client-projects > :not(#cp-client-page-hos
 .prospect-actions .outreach-btn { flex: 1 1 auto; min-height: 42px; padding: 8px 12px; font-size: 14px; }
 .prospect-delete { color: hsl(6, 88%, 67%); }
 
+/* Tap a card → edit drawer. The name is the keyboard/screen-reader way in. */
+.prospect-card { cursor: pointer; transition: border-color 0.18s ease; }
+.prospect-card:hover { border-color: var(--vegas-gold); }
+.prospect-name-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.prospect-name-btn:hover { color: var(--orange-yellow-crayola); }
+.prospect-name-btn:focus-visible { outline: 2px solid var(--orange-yellow-crayola); outline-offset: 2px; border-radius: 4px; }
+
+/* Preview row: text on one side, two small buttons that never squeeze. */
+.prospect-preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.prospect-preview-text { margin: 0; flex: 1 1 180px; font-size: 13px; color: var(--light-gray); }
+.prospect-preview-text a { display: inline; color: var(--orange-yellow-crayola); text-decoration: underline; text-underline-offset: 2px; }
+.prospect-preview-text strong { color: var(--white-2); }
+.prospect-preview-btns { display: flex; gap: 6px; flex: none; }
+.prospect-mini-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--jet);
+  border-radius: 10px;
+  background: var(--eerie-black-2, var(--eerie-black-1));
+  color: var(--white-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.prospect-mini-btn:hover { border-color: var(--vegas-gold); }
+
+/* Edit drawer (prospects.js buildEditor, on top of style.css .lead-drawer). */
+.prospect-drawer-form .prospect-edit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prospect-drawer-form .prospect-field--wide { grid-column: 1 / -1; }
+.prospect-drawer-form textarea.form-input { min-height: 84px; resize: vertical; }
+.prospect-drawer-form select.form-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--eerie-black-2, var(--eerie-black-1)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d6d6d6' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--white-2);
+  padding-right: 36px;
+}
+.prospect-drawer:focus { outline: none; }
+.prospect-drawer-note { margin: 14px 0 0; font-size: 12px; color: var(--light-gray); }
+.prospect-drawer .lead-drawer-footer .outreach-btn { flex: 1 1 0; min-height: 46px; }
+@media (max-width: 420px) {
+  .prospect-drawer-form .prospect-edit { grid-template-columns: 1fr; }
+}
+
 .prospect-detail { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid var(--jet); }
 .prospect-outcomes { display: flex; flex-wrap: wrap; gap: 6px; }
 .prospect-log { margin: 0; padding-left: 18px; font-size: 12px; color: var(--light-gray); display: grid; gap: 2px; }

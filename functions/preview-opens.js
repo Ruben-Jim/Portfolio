@@ -16,7 +16,7 @@
  * gets one push per visit, never one per page view.
  */
 const VISIT_GAP_MS = 30 * 60 * 1000;
-const PAGES = ["home", "quote", "pickup", "links"];
+const PAGES = ["home", "quote", "pickup", "request", "links"];
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,58}$/;
 
 function badRequest(msg) {
