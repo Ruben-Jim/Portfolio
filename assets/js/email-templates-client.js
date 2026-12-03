@@ -73,6 +73,9 @@
       ".email-admin-reply-body{color:" +
       T.infoValue +
       "!important;}" +
+      ".email-strong-text{color:" +
+      T.infoValue +
+      "!important;}" +
       ".email-subtitle-text{color:" +
       T.subtitle +
       "!important;}" +
@@ -99,6 +102,9 @@
       d.cardBorder +
       "!important;}" +
       ".email-admin-reply-body{color:" +
+      d.infoValue +
+      "!important;}" +
+      ".email-strong-text{color:" +
       d.infoValue +
       "!important;}" +
       ".email-subtitle-text{color:" +
@@ -139,7 +145,7 @@
       '" alt="CodeWithRuben" width="48" height="48" style="display:block;border-radius:50%;object-fit:cover;" />' +
       "</td>" +
       '<td style="vertical-align:top;padding-left:14px;text-align:left;">' +
-      '<p style="margin:0;font-size:20px;font-weight:600;color:' +
+      '<p class="email-strong-text" style="margin:0;font-size:20px;font-weight:600;color:' +
       T.infoValue +
       ';line-height:1.3;">' +
       escapeHtml(fromName) +
@@ -217,25 +223,39 @@
     return /\/schedule(\/|\?|$)/i.test(String(url || ""));
   }
 
-  function resolveCtaLabel(url, defaultLabel) {
-    if (isScheduleInviteUrl(url)) return "Pick a time &#8594;";
-    return defaultLabel || "Open your portal &#8594;";
+  function isPortalUrl(url) {
+    return /\/portal(\.html)?(\/|\?|#|$)/i.test(String(url || ""));
   }
 
+  /** Button label for a URL, or "" when it should stay a plain link in the text. */
+  function resolveCtaLabel(url, defaultLabel) {
+    if (isScheduleInviteUrl(url)) return "Pick a time &#8594;";
+    if (defaultLabel) return defaultLabel;
+    if (isPortalUrl(url)) return "Open your portal &#8594;";
+    return "";
+  }
+
+  /**
+   * Plain text → email HTML.
+   * - "Link: <url>" lines become a button only (portal invites, templates).
+   * - A line that is just a URL stays in the text as a link, where it was written.
+   *   It also gets a button when the template chose a label (cta_label) or the URL
+   *   is a portal / schedule link. A freeform email with a preview link never gets
+   *   a stray "Open your portal" button.
+   */
   function buildMessageBodyHtml(messageText, options) {
     options = options || {};
-    var defaultCtaLabel = options.defaultCtaLabel || "Open your portal &#8594;";
     var forceCtaLabel = options.forceCtaLabel ? String(options.forceCtaLabel) : "";
     var lines = String(messageText || "").split(/\r?\n/);
     var htmlParts = [];
-    var ctaUrls = [];
+    var ctas = [];
     var seen = new Set();
 
-    function addCta(url) {
+    function addCta(url, label, inText) {
       var u = String(url || "").trim();
-      if (!u || seen.has(u) || !/^https?:\/\//i.test(u)) return;
+      if (!label || !u || seen.has(u) || !/^https?:\/\//i.test(u)) return;
       seen.add(u);
-      ctaUrls.push(u);
+      ctas.push({ url: u, label: label, inText: !!inText });
     }
 
     for (var i = 0; i < lines.length; i++) {
@@ -243,23 +263,22 @@
       var linkLine = line.match(/^Link:\s*(.+)$/i);
       if (linkLine) {
         var val = linkLine[1].trim();
-        if (!/^\(add your portal/i.test(val)) addCta(val);
+        if (!/^\(add your portal/i.test(val)) {
+          addCta(val, forceCtaLabel || resolveCtaLabel(val, "Open your portal &#8594;"));
+        }
         continue;
       }
       var trimmed = line.trim();
-      if (/^https?:\/\/\S+$/i.test(trimmed)) {
-        addCta(trimmed);
-        continue;
-      }
+      if (/^https?:\/\/\S+$/i.test(trimmed)) addCta(trimmed, forceCtaLabel || resolveCtaLabel(trimmed, ""), true);
       htmlParts.push(linkifyLine(line));
     }
 
     var bodyHtml = htmlParts.join("<br />");
-    var buttons = ctaUrls
-      .map(function (url) {
-        var label = forceCtaLabel || resolveCtaLabel(url, defaultCtaLabel);
-        var html = clientCtaButton(url, label);
-        if (isScheduleInviteUrl(url)) html += clientLinkFallback(url);
+    var buttons = ctas
+      .map(function (c) {
+        var html = clientCtaButton(c.url, c.label);
+        // The copy-paste fallback only when the URL isn't already in the text.
+        if (isScheduleInviteUrl(c.url) && !c.inText) html += clientLinkFallback(c.url);
         return html;
       })
       .join("");
@@ -364,7 +383,7 @@
       '" alt="CodeWithRuben" width="48" height="48" style="display:block;border-radius:50%;object-fit:cover;" />' +
       "</td>" +
       '<td style="vertical-align:top;padding-left:14px;text-align:left;">' +
-      '<p style="margin:0;font-size:20px;font-weight:600;color:' +
+      '<p class="email-strong-text" style="margin:0;font-size:20px;font-weight:600;color:' +
       T.infoValue +
       ';line-height:1.3;">' +
       escapeHtml(title) +
@@ -448,7 +467,7 @@
       ';">' +
       escapeHtml(label) +
       "</span></td>" +
-      '<td style="vertical-align:top;padding-left:12px;font-size:15px;line-height:1.5;color:' +
+      '<td class="email-strong-text" style="vertical-align:top;padding-left:12px;font-size:15px;line-height:1.5;color:' +
       T.infoValue +
       ';word-break:break-word;font-weight:400;">' +
       valueHtml +
@@ -613,11 +632,8 @@
     var subject = String(p.subject || "Message from CodeWithRuben").trim();
     var message = String(p.message || "");
     var ctaLabel = String(p.cta_label || "").trim();
-    var headerSubtitle = String(p.header_subtitle || "").trim() || "CodeWithRuben";
-    var bodyOpts = {
-      defaultCtaLabel: ctaLabel || "Open your portal &#8594;",
-    };
-    if (ctaLabel) bodyOpts.forceCtaLabel = ctaLabel;
+    var headerSubtitle = String(p.header_subtitle || "").trim() || undefined;
+    var bodyOpts = ctaLabel ? { forceCtaLabel: ctaLabel } : {};
     var inner =
       clientEmailHeader(fromName, headerSubtitle) +
       clientMessageBlock(buildMessageBodyHtml(message, bodyOpts));
@@ -645,6 +661,86 @@
       inner,
       clientFooterHtml(),
       "Share a quick testimonial about " + String(p.product || "my software"),
+      subject
+    );
+  }
+
+  function buildBookingConfirmationHtml(p) {
+    var name = String(p.to_name || "there").trim();
+    var callTypeLabel = String(p.call_type_label || "your call").trim();
+    var startDisplay = String(p.start_display || "").trim();
+    var timezoneLabel = String(p.timezone_label || "").trim();
+    var meetUrl = String(p.meet_url || "").trim();
+    var subject = String(p.subject || "Your call with CWR is booked").trim();
+    var message =
+      "Hi " +
+      name +
+      ",\n\nYou're booked for a " +
+      callTypeLabel +
+      " with Ruben.\n\nWhen: " +
+      startDisplay +
+      (timezoneLabel ? " (" + timezoneLabel + ")" : "") +
+      "\n\n";
+    if (meetUrl) {
+      message += "Join with Google Meet:\nLink: " + meetUrl + "\n\n";
+    } else {
+      message += "I’ll send a Google Meet link before we talk.\n\n";
+    }
+    message += "Reply here if you need to reschedule.\n\nThanks,\nRuben";
+    return buildAdminReplyHtml({
+      from_name: "CodeWithRuben",
+      header_subtitle: "Discovery call confirmed",
+      subject: subject,
+      message: message,
+      cta_label: meetUrl ? "Join Google Meet →" : "",
+    });
+  }
+
+  function buildBookingMeetLinkHtml(p) {
+    var name = String(p.to_name || "there").trim();
+    var callTypeLabel = String(p.call_type_label || "your call").trim();
+    var startDisplay = String(p.start_display || "").trim();
+    var meetUrl = String(p.meet_url || "").trim();
+    var subject = String(p.subject || "Your Google Meet link for our call").trim();
+    var message =
+      "Hi " +
+      name +
+      ",\n\nHere’s the Google Meet link for our " +
+      callTypeLabel +
+      (startDisplay ? " on " + startDisplay : "") +
+      ".\n\nLink: " +
+      meetUrl +
+      "\n\nSee you then,\nRuben";
+    return buildAdminReplyHtml({
+      from_name: "CodeWithRuben",
+      header_subtitle: "Google Meet link",
+      subject: subject,
+      message: message,
+      cta_label: "Join Google Meet →",
+    });
+  }
+
+  function buildBookingAdminNotificationHtml(p) {
+    var name = String(p.name || "Someone").trim();
+    var email = String(p.email || "").trim();
+    var callTypeLabel = String(p.call_type_label || "").trim();
+    var startDisplay = String(p.start_display || "").trim();
+    var subject = String(p.subject || "New call booked: " + name).trim();
+    var fieldRows =
+      adminNotificationFieldRow("Name", formatNotificationValue(name), true) +
+      adminNotificationFieldRow("Email", formatNotificationValue(email), false) +
+      adminNotificationFieldRow("Call type", formatNotificationValue(callTypeLabel), false) +
+      adminNotificationFieldRow("When", formatNotificationValue(startDisplay), false);
+    var inner =
+      adminNotificationHeader("New call booked", "Portfolio · Discovery call") +
+      adminNotificationPill("Booking confirmed") +
+      adminNotificationFieldsPanel(fieldRows) +
+      clientCtaButton(buildReplyMailto(email, subject), "Email " + name);
+    var preheader = name + " booked a " + callTypeLabel;
+    return wrapClientEmail(
+      inner,
+      adminNotificationFooter("Portfolio booking notification"),
+      preheader,
       subject
     );
   }
@@ -677,5 +773,8 @@
     buildAdminReplyHtml: buildAdminReplyHtml,
     buildTestimonialRequestHtml: buildTestimonialRequestHtml,
     buildPortalInviteHtml: buildPortalInviteHtml,
+    buildBookingConfirmationHtml: buildBookingConfirmationHtml,
+    buildBookingMeetLinkHtml: buildBookingMeetLinkHtml,
+    buildBookingAdminNotificationHtml: buildBookingAdminNotificationHtml,
   };
 });

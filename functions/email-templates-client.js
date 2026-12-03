@@ -223,25 +223,39 @@
     return /\/schedule(\/|\?|$)/i.test(String(url || ""));
   }
 
-  function resolveCtaLabel(url, defaultLabel) {
-    if (isScheduleInviteUrl(url)) return "Pick a time &#8594;";
-    return defaultLabel || "Open your portal &#8594;";
+  function isPortalUrl(url) {
+    return /\/portal(\.html)?(\/|\?|#|$)/i.test(String(url || ""));
   }
 
+  /** Button label for a URL, or "" when it should stay a plain link in the text. */
+  function resolveCtaLabel(url, defaultLabel) {
+    if (isScheduleInviteUrl(url)) return "Pick a time &#8594;";
+    if (defaultLabel) return defaultLabel;
+    if (isPortalUrl(url)) return "Open your portal &#8594;";
+    return "";
+  }
+
+  /**
+   * Plain text → email HTML.
+   * - "Link: <url>" lines become a button only (portal invites, templates).
+   * - A line that is just a URL stays in the text as a link, where it was written.
+   *   It also gets a button when the template chose a label (cta_label) or the URL
+   *   is a portal / schedule link. A freeform email with a preview link never gets
+   *   a stray "Open your portal" button.
+   */
   function buildMessageBodyHtml(messageText, options) {
     options = options || {};
-    var defaultCtaLabel = options.defaultCtaLabel || "Open your portal &#8594;";
     var forceCtaLabel = options.forceCtaLabel ? String(options.forceCtaLabel) : "";
     var lines = String(messageText || "").split(/\r?\n/);
     var htmlParts = [];
-    var ctaUrls = [];
+    var ctas = [];
     var seen = new Set();
 
-    function addCta(url) {
+    function addCta(url, label, inText) {
       var u = String(url || "").trim();
-      if (!u || seen.has(u) || !/^https?:\/\//i.test(u)) return;
+      if (!label || !u || seen.has(u) || !/^https?:\/\//i.test(u)) return;
       seen.add(u);
-      ctaUrls.push(u);
+      ctas.push({ url: u, label: label, inText: !!inText });
     }
 
     for (var i = 0; i < lines.length; i++) {
@@ -249,23 +263,22 @@
       var linkLine = line.match(/^Link:\s*(.+)$/i);
       if (linkLine) {
         var val = linkLine[1].trim();
-        if (!/^\(add your portal/i.test(val)) addCta(val);
+        if (!/^\(add your portal/i.test(val)) {
+          addCta(val, forceCtaLabel || resolveCtaLabel(val, "Open your portal &#8594;"));
+        }
         continue;
       }
       var trimmed = line.trim();
-      if (/^https?:\/\/\S+$/i.test(trimmed)) {
-        addCta(trimmed);
-        continue;
-      }
+      if (/^https?:\/\/\S+$/i.test(trimmed)) addCta(trimmed, forceCtaLabel || resolveCtaLabel(trimmed, ""), true);
       htmlParts.push(linkifyLine(line));
     }
 
     var bodyHtml = htmlParts.join("<br />");
-    var buttons = ctaUrls
-      .map(function (url) {
-        var label = forceCtaLabel || resolveCtaLabel(url, defaultCtaLabel);
-        var html = clientCtaButton(url, label);
-        if (isScheduleInviteUrl(url)) html += clientLinkFallback(url);
+    var buttons = ctas
+      .map(function (c) {
+        var html = clientCtaButton(c.url, c.label);
+        // The copy-paste fallback only when the URL isn't already in the text.
+        if (isScheduleInviteUrl(c.url) && !c.inText) html += clientLinkFallback(c.url);
         return html;
       })
       .join("");
@@ -620,10 +633,7 @@
     var message = String(p.message || "");
     var ctaLabel = String(p.cta_label || "").trim();
     var headerSubtitle = String(p.header_subtitle || "").trim() || undefined;
-    var bodyOpts = {
-      defaultCtaLabel: ctaLabel || "Open your portal &#8594;",
-    };
-    if (ctaLabel) bodyOpts.forceCtaLabel = ctaLabel;
+    var bodyOpts = ctaLabel ? { forceCtaLabel: ctaLabel } : {};
     var inner =
       clientEmailHeader(fromName, headerSubtitle) +
       clientMessageBlock(buildMessageBodyHtml(message, bodyOpts));
