@@ -228,6 +228,17 @@ function stampLandingMarquee() {
 }
 stampLandingMarquee();
 
+// --- Live demos (Demo reel): picks from Admin → Portfolio → Live demos --------
+// scripts/data/demo-reel.json (npm run sync-projects) → plain <img> tags in index.html.
+{
+  const { readReel, stampDemoReel } = await import('./lib/demo-reel.mjs');
+  const before = readFileSync(SRC, 'utf8');
+  const slides = readReel();
+  const after = stampDemoReel(before, slides);
+  if (after !== before) writeFileSync(SRC, after);
+  console.log(`  ✓ index.html  →  Live demos: ${slides.length ? slides.length + ' picked' : 'built-in images'}`);
+}
+
 const seo = await fillSeoPrices(loadSeo());
 const source = readFileSync(SRC, 'utf8');
 let failed = false;

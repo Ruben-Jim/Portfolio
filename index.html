@@ -149,7 +149,7 @@
     .admin-auth-checking{display:none;align-items:center;justify-content:center;min-height:220px;padding:40px 20px;flex-direction:column;gap:12px}
     article.admin[data-page="admin"][data-admin-auth="checking"] .admin-auth-checking{display:flex!important}
   </style>
-  <link rel="stylesheet" href="/assets/css/agency-tools.css?v=prospect-edit-20261203">
+  <link rel="stylesheet" href="/assets/css/agency-tools.css?v=reel1-20261203">
   <link rel="stylesheet" href="/assets/css/business-systems.css?v=business-systems-density-20260601">
 
   <!--
@@ -611,36 +611,17 @@
         <section class="cwr-landing-band cwr-landing-band--light" aria-labelledby="cwr-demo-title">
           <div class="cwr-landing-band-inner cwr-landing-demo-grid">
             <div class="cwr-landing-demo-media">
-              <div class="cwr-landing-demo-reel" aria-hidden="true">
+              <!-- demo-reel --><style>@keyframes cwrDemoReelFade8{0%{opacity:0}2.5%{opacity:1}12.5%{opacity:1}15%{opacity:0}100%{opacity:0}}.cwr-landing-demo-reel[data-reel-n] img{animation:cwrDemoReelFade8 32s linear infinite}.cwr-landing-demo-reel[data-reel-n] img:nth-child(1){animation-delay:0s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(2){animation-delay:4s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(3){animation-delay:8s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(4){animation-delay:12s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(5){animation-delay:16s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(6){animation-delay:20s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(7){animation-delay:24s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(8){animation-delay:28s}</style>
+              <div class="cwr-landing-demo-reel" aria-hidden="true" data-reel-n="8">
                 <img src="/assets/images/projects/realtor-template/video-home-poster.webp" alt="" loading="lazy">
-
-                
                 <img src="/assets/images/projects/homeverse/homeverse-1.webp" alt="" loading="lazy">
-
-
                 <img src="/assets/images/projects/tradeservice/tradeservice-demo-poster.webp" alt="" loading="lazy">
-
-
                 <img src="/assets/images/projects/homecontractors/homecontractors-demo-poster.webp" alt="" loading="lazy">
-
-
                 <img src="/assets/images/projects/lawncare/lawncare-demo-poster.webp" alt="" loading="lazy">
-
                 <img src="/assets/images/projects/rosasalon/rosasalon-1.webp" alt="" loading="lazy">
-
-
                 <img src="/assets/images/projects/barbershop/barbershop-1.webp" alt="" loading="lazy">
-
-
                 <img src="/assets/images/projects/inktattoo/inktattoo-demo-poster.webp" alt="" loading="lazy">
-
-
-
-
-
-
-
-              </div>
+              </div><!-- /demo-reel -->
               <span class="cwr-landing-demo-badge" data-i18n="home.demo_badge"><ion-icon name="play-circle-outline"></ion-icon> Live demos</span>
             </div>
             <div class="cwr-landing-demo-copy">
@@ -648,7 +629,6 @@
               <h2 class="cwr-landing-band-title" id="cwr-demo-title" data-i18n="home.demo_title">See what we ship for local businesses</h2>
               <p class="cwr-landing-band-lead" data-i18n="home.demo_lead">Custom websites, booking flows, admin dashboards, and mobile apps — built for how service businesses actually run day to day.</p>
               <ul class="cwr-landing-demo-links">
-                <li><a href="https://roofcleaning.expo.app" target="_blank" rel="noopener noreferrer">Trade Service demo</a></li>
                 <li><button type="button" data-i18n="home.demo_link_full" onclick="if(typeof switchToPage === 'function') { switchToPage('portfolio'); } return false;">Full portfolio</button></li>
               </ul>
             </div>
@@ -4868,6 +4848,10 @@
                   <button type="button" class="btn btn-secondary" id="case-study-generate-btn">
                     <ion-icon name="document-text-outline"></ion-icon>
                     Case study
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="demo-reel-btn" aria-haspopup="dialog" aria-controls="demo-reel-drawer">
+                    <ion-icon name="play-circle-outline"></ion-icon>
+                    Live demos
                   </button>
                   <div class="business-doc-select business-doc-select--compact admin-inline-select" data-select-name="case-study-project">
                     <button type="button" class="business-doc-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Project for case study">
@@ -9237,6 +9221,7 @@
         { src: '/assets/js/ig-posts.js?v=uxpass-20261030' },
         { src: '/assets/js/outreach-composer.js?v=scripts-fix2-20261202' },
         { src: '/assets/js/prospects.js?v=prospect-edit-20261203' },
+        { src: '/assets/js/demo-reel-admin.js?v=reel1-20261203' },
         { src: '/assets/js/social-proof-admin.js?v=reviews-tab-20261020' },
         { src: '/assets/js/linktree-work.js?v=phone-20261124' },
         { src: '/assets/js/linktree-admin.js?v=phone-20261124' },
