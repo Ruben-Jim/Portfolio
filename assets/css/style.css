@@ -34607,6 +34607,14 @@ article.portfolio.is-project-page > .projects { display: none !important; }
   color: var(--light-gray-70); font-size: var(--fs-7); text-decoration: none;
 }
 .project-page-back:hover, .project-page-back:focus-visible { color: var(--orange-yellow-crayola); }
+/* The article's top padding only makes room for the ☰ button (top-right, 46px / 52px
+   from 580px). On a project page "← Portfolio" shares that row instead of sitting
+   under an empty band: no padding, back link as tall as the button. */
+body article.portfolio.is-project-page { padding-top: 0; }
+article.portfolio.is-project-page .project-page-back { min-height: 46px; }
+@media (min-width: 580px) {
+  article.portfolio.is-project-page .project-page-back { min-height: 52px; }
+}
 .project-page-head { display: grid; gap: 4px; }
 .project-page-eyebrow { font-size: 12px; font-weight: var(--fw-600); letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-yellow-crayola); }
 .project-page-title { margin: 0; text-wrap: balance; }
