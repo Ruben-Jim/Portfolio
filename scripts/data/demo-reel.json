@@ -1,0 +1,60 @@
+{
+  "note": "Written by npm run sync-projects from Admin → Portfolio → Live demos. Do not edit.",
+  "slides": [
+    {
+      "id": "-OtGqcjOtfQRLNwtneZG",
+      "title": "Realtor & Insurance Platform",
+      "image": "/assets/images/projects/realtor-template/video-home-poster.webp"
+    },
+    {
+      "id": "-OrulKx-hoZB8BZ1x3dF",
+      "title": "Homeverse",
+      "image": "/assets/images/projects/homeverse/homeverse-1.webp"
+    },
+    {
+      "id": "-OrulKwzlqcone7R3Srz",
+      "title": "Trade Services Platform",
+      "image": "/assets/images/projects/roofcleaning/roofcleaning-demo-poster.webp"
+    },
+    {
+      "id": "-OstNVjgmqTjcSto5TSH",
+      "title": "Lawnscaper Platform",
+      "image": "/assets/images/projects/lawncare/lawncare-demo-poster.webp"
+    },
+    {
+      "id": "-OrulKx-hoZB8BZ1x3dC",
+      "title": "Chair & Studio Platform",
+      "image": "/assets/images/projects/rosasalon/rosasalon-1.webp"
+    },
+    {
+      "id": "-OrulKx-hoZB8BZ1x3d8",
+      "title": "Barber Shop",
+      "image": "/assets/images/projects/barbershop/barbershop-1.webp"
+    },
+    {
+      "id": "-P-IaLi1K7uKInVld0L0",
+      "title": "Tattoo Shop",
+      "image": "/assets/images/projects/inktattoo/inktattoo-demo-poster.webp"
+    },
+    {
+      "id": "-P5sdB0V1iLBgYyNLAsq",
+      "title": "Rizo’s Pizzería Ajijic",
+      "image": "/assets/images/projects/rizoajijic/rizoajijic-demo-poster.webp"
+    },
+    {
+      "id": "-P6TkBLgIJikFHjmO1u5",
+      "title": "Courses Platform",
+      "image": "/assets/images/projects/cocinaviva/cocinaviva-demo-poster.webp"
+    },
+    {
+      "id": "-P3FLs76y9C9XSg8Q8uy",
+      "title": "Photographer Platform",
+      "image": "/assets/images/projects/photographer-template/photographer-demo-poster.webp"
+    },
+    {
+      "id": "-OrulKx-hoZB8BZ1x3dD",
+      "title": "Zoom Realty",
+      "image": "/assets/images/projects/zoomrealty/zoomrealty-1.webp"
+    }
+  ]
+}
