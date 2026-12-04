@@ -140,7 +140,7 @@
     - custom css link
   -->
   <link rel="preload" as="image" href="/assets/images/hero/brand-r.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=amnscroll1-20261204">
+  <link rel="stylesheet" href="/assets/css/style.css?v=herocard1-20261204">
   <link rel="stylesheet" href="/assets/css/customer-chat.css?v=cc-20261123">
   <link rel="stylesheet" href="/assets/css/portfolio-markdown.css?v=guide-lang-20261109">
   <style id="admin-auth-critical">
@@ -439,7 +439,9 @@
               <div class="cwr-landing-visual-stage" data-landing-marquee data-marquee-ready="1"><div class="cwr-landing-marquee"><div class="cwr-landing-marquee-col cwr-landing-marquee-col--up cwr-landing-marquee-col--fast"><div class="cwr-landing-marquee-track"><ul class="cwr-landing-tiles"><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/procleaning.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/roofcleaning.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/realtor.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/barbershop.webp?v=20261013" alt="" loading="eager"></li></ul><ul class="cwr-landing-tiles" aria-hidden="true"><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/procleaning.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/roofcleaning.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/realtor.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/barbershop.webp?v=20261013" alt="" loading="lazy"></li></ul></div></div><div class="cwr-landing-marquee-col cwr-landing-marquee-col--down"><div class="cwr-landing-marquee-track"><ul class="cwr-landing-tiles"><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/lawncare.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/beautysalon.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/generalcontractor.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/pawshine.webp?v=20261013" alt="" loading="eager"></li></ul><ul class="cwr-landing-tiles" aria-hidden="true"><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/lawncare.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/beautysalon.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/generalcontractor.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/pawshine.webp?v=20261013" alt="" loading="lazy"></li></ul></div></div><div class="cwr-landing-marquee-col cwr-landing-marquee-col--up cwr-landing-marquee-col--slow"><div class="cwr-landing-marquee-track"><ul class="cwr-landing-tiles"><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/inktattoo.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/sheltonsprings.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/aimnshoot.webp?v=20261013" alt="" loading="eager"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/rizopizzeria.webp?v=20261013" alt="" loading="eager"></li></ul><ul class="cwr-landing-tiles" aria-hidden="true"><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/inktattoo.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/sheltonsprings.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/aimnshoot.webp?v=20261013" alt="" loading="lazy"></li><li class="cwr-landing-tile"><img src="/assets/images/landing-marquee/rizopizzeria.webp?v=20261013" alt="" loading="lazy"></li></ul></div></div></div></div><!-- /landing-marquee -->
               <div class="cwr-hero-devices" aria-hidden="true" data-showcase>
                 <!-- Same frames as the project pages and /kits/courses: a browser window with the
-                     desktop recording, a plain phone frame on its bottom-right corner. -->
+                     desktop recording, a plain phone frame on its bottom-right corner.
+                     Under 580px: only the phone, as a Portfolio-tab phone card (blurred copy behind it). -->
+                <span class="cwr-hero-phone-bg"></span>
                 <div class="cwr-hero-browser">
                   <span class="cwr-hero-browser-bar"></span>
                   <div class="cwr-hero-shot" data-screen="desktop">
@@ -508,14 +510,18 @@
                   var CLIP_VERSION = 5; // bump after re-recording so cached clips refresh
                   var FADE_MS = 600;
                   var HOLD_MS = 700;   // pause on the final frame before switching
+                  // Under 580px only the phone shows (a Portfolio-tab phone card), so the laptop clip isn't loaded.
+                  var phoneOnly = matchMedia('(max-width: 579px)').matches;
                   var screens = [].map.call(root.querySelectorAll('[data-screen]'), function (wrap) {
                     var v = wrap.querySelectorAll('video');
                     return { kind: wrap.getAttribute('data-screen'), cur: v[0], next: v[1] };
-                  });
+                  }).filter(function (sc) { return !phoneOnly || sc.kind === 'mobile'; });
                   var i = 0;
                   var timer = null;
 
                   function url(id, kind, ext) { return BASE + id + '-' + kind + ext + '?v=' + CLIP_VERSION; }
+                  // The phone card's blurred backdrop: the phone clip's poster.
+                  function setBackdrop(id) { root.style.setProperty('--hero-phone-bg', "url('" + url(id, 'mobile', '-poster.webp') + "')"); }
 
                   // Resolve once the clip can play through; a broken clip resolves too, so the loop never stalls.
                   function prime(video, id, kind) {
@@ -574,6 +580,7 @@
                       i = n; // wraps to 0 after the last project, so the showcase loops forever
                       if (hostEl) hostEl.textContent = HOSTS[SLIDES[n]] || '';
                       setCaption(SLIDES[n]);
+                      setBackdrop(SLIDES[n]);
                       playCurrent();
                     });
                   }
@@ -585,6 +592,7 @@
                   });
 
                   setCaption(SLIDES[0]);
+                  setBackdrop(SLIDES[0]);
                   Promise.all(screens.map(function (sc) { return prime(sc.cur, SLIDES[0], sc.kind); })).then(playCurrent);
                 });
               </script>

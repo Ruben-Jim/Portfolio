@@ -34992,6 +34992,38 @@ body.amn-on article.admin.active {
   .cwr-landing-hero-grid:has(.cwr-landing-visual.has-frames) { padding-top: calc(var(--cwr-landing-nav-offset, 68px) + 44px) !important; }
 }
 
+/* Home hero on phones (12/04): the Portfolio tab's phone card (same cutoff, frame and blur as
+   .project-img.has-mobile-shot): only the phone, centered over a blurred copy of its screen,
+   in a rounded card whose footer is the caption. The laptop is hidden and its clip not loaded. */
+.cwr-hero-phone-bg { display: none; }
+@media (max-width: 579px) {
+  .cwr-landing-visual.has-frames { gap: 0; }
+  .cwr-landing-visual.has-frames .cwr-hero-devices {
+    display: flex; justify-content: center; overflow: hidden;
+    width: min(420px, 100%); padding: 16px 0;
+    background: rgb(30, 30, 31); border: 1px solid hsla(0, 0%, 100%, 0.07); border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+  }
+  .cwr-hero-phone-bg {
+    position: absolute; inset: -30px; display: block;
+    background-image: var(--hero-phone-bg); background-position: center top; background-size: cover;
+    filter: blur(20px) saturate(1.15) brightness(0.5);
+  }
+  .cwr-landing-visual.has-frames .cwr-hero-browser { display: none; }
+  .cwr-landing-visual.has-frames .cwr-hero-phone {
+    position: relative; right: auto; bottom: auto; width: 46%;
+    border: 4px solid #111; border-radius: 20px;
+    box-shadow: 0 0 0 1px hsla(0, 0%, 100%, 0.16), 0 16px 36px hsla(0, 0%, 0%, 0.6);
+  }
+  .cwr-landing-visual.has-frames .cwr-hero-caption {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    width: min(420px, 100%); box-sizing: border-box; padding: 16px 16px 18px; text-align: left;
+    background: rgb(30, 30, 31); border: 1px solid hsla(0, 0%, 100%, 0.07); border-top: 1px solid hsla(0, 0%, 100%, 0.05);
+    border-radius: 0 0 18px 18px; box-shadow: 0 18px 50px hsla(0, 0%, 0%, 0.28);
+  }
+  .cwr-landing-visual.has-frames .cwr-hero-caption-name { font-size: 16px; color: rgb(250, 250, 250); }
+}
+
 /* Kit store entry points (menu, footer, project pages): hidden until the store is open
    (live key) or the admin is signed in. window.syncKitsEntryPoints sets .kits-entry-on; the
    inline #kits-entry-early script in index.html sets .kits-entry-guess from the last visit so
