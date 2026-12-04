@@ -20,11 +20,15 @@ mkdirSync(TMP, { recursive: true });
 
 // Trades template verticals (Trade Services Platform). Roof cleaning is the platform itself.
 const VERTICALS = [
+  ['roofcleaning', 'https://roofcleaning.expo.app'],
   ['masterscarpet', 'https://carpet.expo.app'],
   ['squirreltree', 'https://squirreltreeservice.expo.app'],
   ['fiestarentals', 'https://rentals.expo.app'],
   ['valleyhaul', 'https://junk.expo.app'],
-  ['rapidoroadside', 'https://roadsidefix.expo.app']
+  ['rapidoroadside', 'https://roadsidefix.expo.app'],
+  // Same template, own portfolio entries (lawncare: run `video` only; its numbered stills are owner screens).
+  ['pawshine', 'https://pawshine.expo.app'],
+  ['lawncare', 'https://lawncare.expo.app']
 ].filter(([id]) => !ONLY || ONLY.includes(id));
 
 // 1280×800 CSS pixels at 1.5× = 1920×1200 files.
@@ -148,8 +152,14 @@ async function stills(id, base) {
     execFileSync('magick', [png, '-resize', '1920x1200!', '-quality', '82', join(dir, `${id}-${name}.webp`)]);
     rmSync(png, { force: true });
   };
-  await open(page, base);
+  // Home first, straight after load: the hero is a slideshow, and open()'s scroll pass moves it
+  // past the opening photo (the one the demo video and card cover show).
+  await page.goto(base, { waitUntil: 'networkidle2', timeout: 60000 }).catch(() => {});
+  for (let k = 0; k < 40 && (await page.evaluate(MARK_SCROLLER)) < 50; k++) await sleep(250);
+  await page.evaluate(HIDE_COOKIES);
+  await sleep(1200);
   await shot('home');
+  await open(page, base);
   // One screen down: the services strip under the hero.
   await page.evaluate(() => { const el = document.querySelector('[data-rec-scroller]'); el.scrollTop = el.clientHeight; });
   await sleep(1500);
