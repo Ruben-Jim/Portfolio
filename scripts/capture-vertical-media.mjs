@@ -2,10 +2,11 @@
 // the same set the existing verticals use (pawshine, sunergy, homecontractors).
 // Usage: npm i --no-save puppeteer-core && node scripts/capture-vertical-media.mjs <outDir> /tmp/vcap [stills|video|all] [id,id]
 // Writes <outDir>/<id>/<id>-{home,home-services,services,our-work,testimonials,contact}.webp
-// and <id>-demo.mp4 + <id>-demo-poster.webp (960×600: it is the card cover, so it must stay sharp). MP4 only: the site plays one file per video
-// and the admin picker prefers the .mp4, so a .webm twin would never be used.
-// Capture into a review folder, then copy the keepers into assets/images/projects/<id>/
-// and run ./scripts/build-portfolio-assets.sh so the admin picker lists them.
+// and <id>-demo.mp4 + <id>-demo-poster.webp (960×600: it is the card cover, so it must stay sharp). The .mp4 is the
+// full-quality source only: the site plays the WebM twin (media-url.js).
+// Capture into a review folder, copy the keepers into assets/images/projects/<id>/, run
+// ./scripts/build-portfolio-assets.sh so the admin picker lists them, then
+// node scripts/encode-webm.mjs and npm run upload-media.
 import puppeteer from 'puppeteer-core';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';

@@ -21,9 +21,16 @@
     return 'media/' + path.replace(/^\/assets\//, '');
   }
 
+  /** Videos are served as WebM only (smallest files): x.mp4 / x.mov → x.webm. */
+  function webmPath(path) {
+    return path.replace(/\.(mp4|mov)$/i, '.webm');
+  }
+
   /**
    * Same-origin path in, playable URL out. Anything that isn't a project video
    * (images, posters, full URLs) is returned unchanged. Keeps any ?v= cache-buster.
+   * Records and code may still say .mp4: the WebM twin is what plays
+   * (scripts/encode-webm.mjs makes it, npm run upload-media uploads it).
    */
   function mediaUrl(src) {
     var s = String(src || '');
@@ -33,10 +40,10 @@
     var rest = s.slice(m[0].length);
     var v = (rest.match(/[?&]v=([^&#]*)/) || [])[1];
     return 'https://firebasestorage.googleapis.com/v0/b/' + BUCKET + '/o/' +
-      encodeURIComponent(objectName(m[0])) + '?alt=media' + (v ? '&v=' + encodeURIComponent(v) : '');
+      encodeURIComponent(objectName(webmPath(m[0]))) + '?alt=media' + (v ? '&v=' + encodeURIComponent(v) : '');
   }
 
-  var api = { mediaUrl: mediaUrl, objectName: objectName, VIDEO_PATH: VIDEO_PATH, BUCKET: BUCKET };
+  var api = { mediaUrl: mediaUrl, objectName: objectName, webmPath: webmPath, VIDEO_PATH: VIDEO_PATH, BUCKET: BUCKET };
   if (typeof window !== 'undefined') window.cwrMediaUrl = mediaUrl;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

@@ -17,8 +17,10 @@ ok(off.mediaUrl('/assets/video/showcase/realtor-mobile.mp4?v=5') === '/assets/vi
 
 const on = load(true);
 const base = 'https://firebasestorage.googleapis.com/v0/b/portfolio-2578e.firebasestorage.app/o/';
-ok(on.mediaUrl('/assets/video/showcase/realtor-mobile.mp4?v=5') === base + 'media%2Fvideo%2Fshowcase%2Frealtor-mobile.mp4?alt=media&v=5', 'showcase clip → Storage, keeps ?v=');
-ok(on.mediaUrl('/assets/images/projects/pawshine/pawshine-demo.mp4') === base + 'media%2Fimages%2Fprojects%2Fpawshine%2Fpawshine-demo.mp4?alt=media', 'project video → Storage');
+ok(on.mediaUrl('/assets/video/showcase/realtor-mobile.mp4?v=5') === base + 'media%2Fvideo%2Fshowcase%2Frealtor-mobile.webm?alt=media&v=5', 'showcase clip → Storage WebM, keeps ?v=');
+ok(on.mediaUrl('/assets/images/projects/pawshine/pawshine-demo.mp4') === base + 'media%2Fimages%2Fprojects%2Fpawshine%2Fpawshine-demo.webm?alt=media', 'project .mp4 → its .webm in Storage');
+ok(on.mediaUrl('/assets/images/projects/x/clip.MOV').indexOf('clip.webm?alt=media') > 0, '.mov → .webm too');
+ok(on.webmPath('/a/b.mp4') === '/a/b.webm' && on.webmPath('/a/b.webm') === '/a/b.webm', 'webmPath');
 ok(on.mediaUrl('/assets/images/projects/abo/video-admin.webm?v=1&x=2').indexOf('media%2Fimages%2Fprojects%2Fabo%2Fvideo-admin.webm?alt=media&v=1') > 0, '.webm too');
 ok(on.mediaUrl('/assets/images/projects/pawshine/pawshine-demo.webp?v=1') === '/assets/images/projects/pawshine/pawshine-demo.webp?v=1', 'posters and images stay local');
 ok(on.mediaUrl('https://example.com/a.mp4') === 'https://example.com/a.mp4', 'full URLs unchanged');

@@ -4985,14 +4985,20 @@ function portfolioFocusedRow(rows) {
   return best;
 }
 
-function portfolioSetCardVideo(v, on) {
+/** Returns true when it starts a video that wasn't already playing. */
+function portfolioSetCardVideo(v, on, delayMs) {
   if (on) {
-    if (v.dataset.focusPlaying === '1') return;
+    if (v.dataset.focusPlaying === '1') return false;
     v.dataset.focusPlaying = '1';
-    try { v.currentTime = 0; } catch (e) {}
-    var promise = v.play();
-    // Autoplay can still be refused (Low Power Mode, data saver); the cover stays.
-    if (promise && promise.catch) promise.catch(function () {});
+    var start = function () {
+      if (v.dataset.focusPlaying !== '1') return; // left focus during the delay
+      try { v.currentTime = 0; } catch (e) {}
+      var promise = v.play();
+      // Autoplay can still be refused (Low Power Mode, data saver); the cover stays.
+      if (promise && promise.catch) promise.catch(function () {});
+    };
+    if (delayMs) window.setTimeout(start, delayMs); else start();
+    return true;
   } else if (v.dataset.focusPlaying === '1') {
     v.dataset.focusPlaying = '';
     v.pause();
@@ -5004,13 +5010,16 @@ function portfolioApplyCardFocus() {
   portfolioFocusRaf = 0;
   var row = document.hidden || portfolioReducedMotion() ? null : portfolioFocusedRow(portfolioCardRows());
   var focused = row ? row.cards : [];
+  // Videos are WebM (VP9) only. Mac Chrome fails to decode about half of VP9 videos
+  // started in the same instant, so a row's videos start 400ms apart.
+  var started = 0;
   document.querySelectorAll('.project-item[data-portfolio-id]').forEach(function (card) {
     var on = focused.indexOf(card) !== -1;
     var was = card.classList.contains('is-in-focus');
     card.classList.toggle('is-in-focus', on);
     card.querySelectorAll('video[data-portfolio-autoplay]').forEach(function (v) {
       // Only the copy this screen shows: the computer video or the phone one.
-      portfolioSetCardVideo(v, on && v.offsetWidth > 0);
+      if (portfolioSetCardVideo(v, on && v.offsetWidth > 0, started * 400)) started++;
     });
     if (was && !on) {
       var rot = card.querySelector('[data-portfolio-rotator]');
@@ -5307,18 +5316,14 @@ function portfolioRenderPhoneShotHtml(m, alt) {
 }
 
 /**
- * A card video's sources. A row starts two videos at once, and Mac Chrome
- * fails to decode about half of VP9 (.webm) pairs started together, while
- * H.264 (.mp4) pairs play every time. So a .webm cover tries its .mp4 twin
- * first; when there is none, the browser falls through to the .webm.
+ * A card video's source. Project videos are WebM only: portfolioDisplayMediaSrc
+ * (media-url.js) turns an .mp4/.mov path into its .webm twin in Storage.
+ * Start-up staggering (Mac Chrome VP9) lives in portfolioApplyCardFocus.
  */
 function portfolioCardVideoSourcesHtml(url) {
-  var norm = portfolioNormalizeAssetImageUrl(url);
-  var list = /\.webm$/i.test(norm) ? [norm.replace(/\.webm$/i, '.mp4'), norm] : [norm];
-  return list.map(function (u) {
-    var type = /\.mp4$/i.test(u) ? 'video/mp4' : /\.webm$/i.test(u) ? 'video/webm' : '';
-    return '<source src="' + portfolioEscapeHtml(portfolioDisplayMediaSrc(u)) + '"' + (type ? ' type="' + type + '"' : '') + '>';
-  }).join('');
+  var src = portfolioDisplayMediaSrc(portfolioNormalizeAssetImageUrl(url));
+  var type = /\.webm(?:\?|$)/i.test(src) ? ' type="video/webm"' : '';
+  return '<source src="' + portfolioEscapeHtml(src) + '"' + type + '>';
 }
 
 function portfolioCardVideoHtml(video, poster, alt) {

@@ -34523,7 +34523,11 @@ body.amn-on.amn-tabs-tucked:not(.amn-has-dock) .amn-fab { bottom: calc(16px + en
 body.amn-on.amn-typing .amn-bar, body.amn-on.amn-typing .amn-dock { transform: translateY(110%); opacity: 0; pointer-events: none; }
 body.amn-on.amn-typing .amn-fab { display: none !important; }
 /* No rubber-band bounce or browser pull-to-refresh; no horizontal drift; no double-tap zoom. */
-html.amn-root, html.amn-root body { overscroll-behavior: none; overflow-x: hidden; }
+/* body gets clip, not hidden: hidden makes body its own scroll box, and with overscroll-behavior:none
+   the mouse wheel / trackpad then can't reach the page (desktop window at phone width wouldn't scroll). */
+html.amn-root, html.amn-root body { overscroll-behavior: none; }
+html.amn-root { overflow-x: hidden; }
+html.amn-root body { overflow-x: clip; }
 html.amn-root body { touch-action: pan-x pan-y; }
 html.amn-sheet-lock, html.amn-sheet-lock body { overflow: hidden; }
 /* Fields at 16px so iPhone doesn't zoom in when one is tapped. */
