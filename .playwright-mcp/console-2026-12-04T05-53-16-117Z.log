@@ -32,3 +32,5 @@
 [57252824ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/squirreltree-desktop-poster.webp?v=5:1
 [57252824ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/squirreltree-mobile-poster.webp?v=5:1
 [57301107ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/realtor-desktop-poster.webp?v=5:1
+[57321453ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/procleaning-desktop-poster.webp?v=5:1
+[57321453ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/procleaning-mobile-poster.webp?v=5:1
