@@ -34991,13 +34991,11 @@ body.amn-on article.admin.active {
 @media (max-width: 959px) {
   .cwr-landing-hero-grid:has(.cwr-landing-visual.has-frames) { padding-top: calc(var(--cwr-landing-nav-offset, 68px) + 44px) !important; }
 }
-/* Phones: the hero phone wears the Portfolio tab's phone frame (.project-img.has-mobile-shot
-   .project-phone), keeping its size and place on the laptop's corner. */
-@media (max-width: 579px) {
-  .cwr-hero-phone {
-    border: 4px solid #111; border-radius: 20px;
-    box-shadow: 0 0 0 1px hsla(0, 0%, 100%, 0.16), 0 16px 36px hsla(0, 0%, 0%, 0.6);
-  }
+/* The hero phone wears the project pages' phone frame (#portfolio-project-page .project-page-phone)
+   at every width: 6px border, corners 20px → 32px with the screen. Size and place unchanged. */
+.cwr-landing-visual.has-frames .cwr-hero-phone {
+  border: 6px solid hsl(225, 10%, 13%); border-radius: clamp(20px, 3vw, 32px);
+  box-shadow: 0 24px 60px hsla(0, 0%, 0%, 0.6), 0 0 0 1px hsla(0, 0%, 100%, 0.08);
 }
 
 /* Kit store entry points (menu, footer, project pages): hidden until the store is open

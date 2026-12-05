@@ -5214,15 +5214,23 @@ var PORTFOLIO_MOBILE_SHOTS = {
   'barbershoptemplate.expo.app': 'barbershop',
   'photographer.expo.app': 'photographer',
   'realtor.expo.app': 'realtor',
+  'courses.expo.app': 'cocinaviva',
+  'rizo.expo.app': 'rizoajijic',
+  'micheladas.expo.app': 'micheladas',
+  'rentals.expo.app': 'fiestarentals',
+  'junk.expo.app': 'valleyhaul',
+  'roadsidefix.expo.app': 'rapidoroadside',
+  'squirreltreeservice.expo.app': 'squirreltree',
   'ruben-jim.github.io/DEMO': 'homeverse',
   'ruben-jim.github.io/ZoomRealty2025-main': 'zoomrealty'
 };
-var PORTFOLIO_MOBILE_SHOT_VERSION = 5; // keep in sync with CLIP_VERSION in index.html (the hero showcase)
+var PORTFOLIO_MOBILE_SHOT_VERSION = 6; // keep in sync with CLIP_VERSION in index.html (the hero showcase)
 
 // Phone-size demo videos recorded for the hero showcase (assets/video/showcase/<id>-mobile.mp4,
 // scripts/record-hero-showcase.mjs). A phone card plays one of these with its screenshot as the cover.
 var PORTFOLIO_MOBILE_VIDEOS = ['barbershop', 'beautysalon', 'carpet', 'lawncare', 'pawshine', 'photographer',
-  'procleaning', 'realtor', 'roofcleaning', 'sunergy', 'treeservice'];
+  'procleaning', 'realtor', 'roofcleaning', 'sunergy', 'treeservice',
+  'cocinaviva', 'rizoajijic', 'micheladas', 'fiestarentals', 'valleyhaul', 'rapidoroadside', 'squirreltree'];
 
 function portfolioShowcasePhoneMedia(p) {
   try {

@@ -7,7 +7,7 @@
  *   node scripts/encode-webm.mjs --force    # re-encode every clip that has an .mp4/.mov source
  *   node scripts/encode-webm.mjs --dry      # list what would be encoded
  *
- * VP9, at most 1280 px wide (cards never show wider; phone clips keep their size), CRF 36,
+ * VP9, at most 1280 px wide (cards never show wider; phone clips keep their size), CRF 36 (40/44 if needed so it is never bigger than the source),
  * audio kept as Opus only if the source has it. Then run `npm run upload-media`.
  */
 import { execFileSync } from 'node:child_process';
@@ -43,9 +43,14 @@ for (const src of DIRS.flatMap((d) => walk(join(ROOT, d)))) {
   const tmp = out + '.part.webm';
   try {
     const audio = hasAudio(src) ? ['-c:a', 'libopus', '-b:a', '64k'] : ['-an'];
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src,
-      '-vf', "scale='min(1280,iw)':-2", '-c:v', 'libvpx-vp9', '-crf', '36', '-b:v', '0',
-      '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-pix_fmt', 'yuv420p', ...audio, tmp]);
+    // CRF 36 first; small, already tight H.264 clips can come out bigger, so step up until
+    // the WebM is no bigger than its source (40 looks the same at card size).
+    for (const crf of ['36', '40', '44']) {
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src,
+        '-vf', "scale='min(1280,iw)':-2", '-c:v', 'libvpx-vp9', '-crf', crf, '-b:v', '0',
+        '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-pix_fmt', 'yuv420p', ...audio, tmp]);
+      if (statSync(tmp).size <= statSync(src).size) break;
+    }
     renameSync(tmp, out);
     console.log('✓ ' + rel + '  ' + (statSync(src).size / 1048576).toFixed(1) + 'MB → ' + (statSync(out).size / 1048576).toFixed(1) + 'MB');
     done++;

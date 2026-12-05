@@ -81,12 +81,20 @@
     'barbershoptemplate.expo.app': 'barbershop',
     'photographer.expo.app': 'photographer',
     'realtor.expo.app': 'realtor',
+    'courses.expo.app': 'cocinaviva',
+    'rizo.expo.app': 'rizoajijic',
+    'micheladas.expo.app': 'micheladas',
+    'rentals.expo.app': 'fiestarentals',
+    'junk.expo.app': 'valleyhaul',
+    'roadsidefix.expo.app': 'rapidoroadside',
+    'squirreltreeservice.expo.app': 'squirreltree',
     'ruben-jim.github.io/DEMO': 'homeverse',
     'ruben-jim.github.io/ZoomRealty2025-main': 'zoomrealty'
   };
   var PHONE_VIDEOS = ['barbershop', 'beautysalon', 'carpet', 'lawncare', 'pawshine', 'photographer',
-    'procleaning', 'realtor', 'roofcleaning', 'sunergy', 'treeservice'];
-  var PHONE_VERSION = 5;
+    'procleaning', 'realtor', 'roofcleaning', 'sunergy', 'treeservice',
+    'cocinaviva', 'rizoajijic', 'micheladas', 'fiestarentals', 'valleyhaul', 'rapidoroadside', 'squirreltree'];
+  var PHONE_VERSION = 6;
 
   function isBackOffice(url) {
     var base = String(String(url || '').split('?')[0].split('/').pop() || '');
