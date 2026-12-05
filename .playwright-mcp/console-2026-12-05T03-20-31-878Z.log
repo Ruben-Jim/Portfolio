@@ -1,0 +1,7 @@
+[ 1561633ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/roofcleaning-desktop-poster.webp?v=6:1
+[ 1593368ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/treeservice-desktop-poster.webp?v=6:1
+[ 1593368ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/treeservice-mobile-poster.webp?v=6:1
+[ 1627337ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/carpet-desktop-poster.webp?v=6:1
+[ 1627337ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/carpet-mobile-poster.webp?v=6:1
+[ 1661964ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/sunergy-desktop-poster.webp?v=6:1
+[ 1661965ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/sunergy-mobile-poster.webp?v=6:1

@@ -34991,6 +34991,19 @@ body.amn-on article.admin.active {
 @media (max-width: 959px) {
   .cwr-landing-hero-grid:has(.cwr-landing-visual.has-frames) { padding-top: calc(var(--cwr-landing-nav-offset, 68px) + 44px) !important; }
 }
+/* Home hero text column, desktop (12/05): back to the look before the 10/12 "Hero polish":
+   36rem column (4-line headline), ★★★★★ inline after the proof line instead of the quote,
+   and a third "View work" button, the second and third without a border. Phones unchanged. */
+@media (min-width: 960px) {
+  .cwr-landing-hero-grid .cwr-landing-copy { max-width: 36rem; }
+  .cwr-landing-hero-grid .cwr-landing-quote { display: none; }
+  .cwr-landing-actions .cwr-landing-btn-outline,
+  .cwr-landing-actions .cwr-landing-btn-outline:hover { border-color: transparent; }
+}
+@media (max-width: 959px) {
+  .cwr-landing-proof .cwr-landing-stars,
+  .cwr-landing-actions .cwr-landing-btn-work { display: none; }
+}
 /* The hero phone wears the project pages' phone frame (#portfolio-project-page .project-page-phone)
    at every width: 6px border, corners 20px → 32px with the screen. Size and place unchanged. */
 .cwr-landing-visual.has-frames .cwr-hero-phone {
