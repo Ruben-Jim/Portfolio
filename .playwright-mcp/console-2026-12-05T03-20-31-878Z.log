@@ -5,3 +5,6 @@
 [ 1627337ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/carpet-mobile-poster.webp?v=6:1
 [ 1661964ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/sunergy-desktop-poster.webp?v=6:1
 [ 1661965ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/sunergy-mobile-poster.webp?v=6:1
+[ 1693903ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/pawshine-desktop-poster.webp?v=6:1
+[ 1693903ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/pawshine-mobile-poster.webp?v=6:1
+[ 1728153ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/lawncare-desktop-poster.webp?v=6:1
