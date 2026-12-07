@@ -77,13 +77,13 @@
   }
 
   function artboardHtml(kind, niche, laptopSrc, phoneSrc) {
-    // "from" is the cheapest website package, live from the Pricing tab.
+    // "from" is the Monthly Website Plan price (care-pricing.js).
     var from = window.PackagePricing ? window.PackagePricing.fill('{pkg_from}') : '';
-    var lead = from ? '<strong>Packages from ' + from + '</strong><br>' : '';
+    var lead = from ? '<strong>Monthly plans from ' + from + ', $0 down</strong><br>' : '';
     var proof =
       kind === 'story'
-        ? lead + 'Maintenance from $44/mo · Web + iOS + Android<br>Fresno-based studio · Live admin dashboards'
-        : lead + 'Maintenance from $44/mo · Web + iOS + Android';
+        ? lead + 'Hosting + updates included · Web + iOS + Android<br>Fresno-based studio · Live admin dashboards'
+        : lead + 'Hosting + updates included · Web + iOS + Android';
     var lap = laptopSrc || '';
     var pho = phoneSrc || '';
     return (

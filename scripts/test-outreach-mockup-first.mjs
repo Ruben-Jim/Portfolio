@@ -66,7 +66,7 @@ ok(ALL.every((id) => !/^Subject: Re:/i.test(byId[id].subject)), 'no fake "Re:" s
 const ready = byId['mf-mockup-ready'];
 ok(/\[demo link\]/.test(ready.text) && /\[demo link\]/.test(ready.email), 'Mockup ready sends the mockup link');
 ok(/15 minutes/.test(ready.text) && /15 minutes/.test(ready.email), 'Mockup ready asks for a 15-minute walkthrough');
-ok(/\[package\]/.test(ready.call) && /50% to start/.test(ready.call) && !/\$250/.test(ready.call), 'the walkthrough call gives the price ([package]) and the 50% to start');
+ok(/\[package\]/.test(ready.call) && /nothing to pay today/i.test(ready.call) && /12-month minimum/.test(ready.call) && !/50%/.test(ready.call) && !/\$250/.test(ready.call), 'the walkthrough call gives the plan ([package]), $0 down and the 12-month minimum');
 ok(/still taking on new jobs/i.test(byId['mf-last-check'].text), 'the day-14 check-in asks if they are still taking on new jobs');
 
 // Picker group: everything mf- sits under "Mockup first".

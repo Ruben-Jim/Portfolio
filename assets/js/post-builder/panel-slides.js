@@ -1,9 +1,9 @@
 /**
  * Post builder — "Slides" pane: live mini previews, switch, add, duplicate, reorder, delete.
  */
-import { FORMATS, MAX_SLIDES, clone } from './model.js?v=pb5';
-import { renderSlide, layoutSlide } from './render.js?v=pb5';
-import { uiIcon } from './icons.js?v=pb5';
+import { FORMATS, MAX_SLIDES, clone } from './model.js?v=pb6';
+import { renderSlide, layoutSlide } from './render.js?v=pb6';
+import { uiIcon } from './icons.js?v=pb6';
 
 var THUMB_W = 120;
 var THUMB_W_WIDE = 190;

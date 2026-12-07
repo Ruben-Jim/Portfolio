@@ -55,8 +55,10 @@ const PORTFOLIO_PUBLIC_ORIGIN = "https://rubenjimenez.dev";
  * Projects tagged with a package ("Show as example on package") get labels from that package's price
  * (Buy Now) and the next package up (Premium), and open Hire Me with it preselected.
  * Untagged projects use the labels typed in Admin.
+ * Off since 2026-12-06: the labels are old one-time prices, and the site now sells
+ * monthly plans. The Get a quote button still shows.
  */
-const PORTFOLIO_SHOW_BUY_BUTTONS = true;
+const PORTFOLIO_SHOW_BUY_BUTTONS = false;
 
 /**
  * Logo shown for customer-submitted testimonials on the Home page (dynamic cards).

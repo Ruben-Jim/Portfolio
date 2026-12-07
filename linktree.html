@@ -21,7 +21,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CodeWithRuben — Websites &amp; apps for any business</title>
-  <meta name="description" content="Fresno web &amp; mobile dev studio. Branded websites and iOS/Android apps for any business — packages from $499, maintenance from $44/mo." data-price-template="Fresno web &amp; mobile dev studio. Branded websites and iOS/Android apps for any business — packages from {pkg_from}, maintenance from $44/mo." data-price-attr="content" />
+  <meta name="description" content="Fresno web &amp; mobile dev studio. Branded websites and iOS/Android apps for any business — monthly plans from $79/mo, $0 down." data-price-template="Fresno web &amp; mobile dev studio. Branded websites and iOS/Android apps for any business — monthly plans from {pkg_from}, $0 down." data-price-attr="content" />
   <link rel="canonical" href="https://rubenjimenez.dev/linktree" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rubenjimenez.dev/linktree" />
@@ -637,37 +637,37 @@
     <!-- Packages -->
     <div class="section">
       <p class="section-label" data-i18n="section.packages">What it costs</p>
-      <!-- Typed cards = the defaults; Admin → Link Tree picks the 3 (and Most popular) at /agencyPricing/linktree. -->
+      <!-- Typed cards = the defaults (the 3 monthly plans); Admin → Link Tree picks the 3 (and Most popular) at /agencyPricing/linktree. -->
       <div class="price-row" data-price-row>
-        <a href="https://rubenjimenez.dev/services-pricing" class="price-card" data-pkg="starter-page">
-          <span class="price-tag price-tag--sale" data-i18n="price.sale" hidden>On sale</span>
-          <span class="price-amount" data-price-template="{pkg_starter_page}">$499</span>
-          <span class="price-now" hidden></span>
-          <span class="price-name" data-i18n="pkg.starter-page.name">Website</span>
-          <span class="price-note" data-i18n="pkg.starter-page.note">1 page + owner admin</span>
-          <span class="price-limit" hidden></span>
-        </a>
-        <a href="https://rubenjimenez.dev/services-pricing" class="price-card" data-pkg="website">
-          <span class="price-tag price-tag--sale" data-i18n="price.sale" hidden>On sale</span>
-          <span class="price-amount" data-price-template="{pkg_website}">$999</span>
-          <span class="price-now" hidden></span>
-          <span class="price-name" data-i18n="pkg.website.name">Multi-page</span>
-          <span class="price-note" data-i18n="pkg.website.note">1–3 pages + live chat</span>
-          <span class="price-limit" hidden></span>
-        </a>
-        <a href="https://rubenjimenez.dev/services-pricing" class="price-card is-popular" data-pkg="starter">
+        <a href="https://rubenjimenez.dev/services-pricing" class="price-card is-popular" data-pkg="essential">
           <span class="price-tag price-tag--popular" data-i18n="price.popular">Most popular</span>
           <span class="price-tag price-tag--sale" data-i18n="price.sale" hidden>On sale</span>
-          <span class="price-amount" data-price-template="{pkg_starter}">$1,500</span>
+          <span class="price-amount" data-price-template="{pkg_plan_essential}">$79/mo</span>
           <span class="price-now" hidden></span>
-          <span class="price-name" data-i18n="pkg.starter.name">Website + app</span>
-          <span class="price-note" data-i18n="pkg.starter.note">iOS + Android app</span>
+          <span class="price-name" data-i18n="pkg.essential.name">Website</span>
+          <span class="price-note" data-i18n="pkg.essential.note">1 page + owner admin</span>
+          <span class="price-limit" hidden></span>
+        </a>
+        <a href="https://rubenjimenez.dev/services-pricing" class="price-card" data-pkg="standard">
+          <span class="price-tag price-tag--sale" data-i18n="price.sale" hidden>On sale</span>
+          <span class="price-amount" data-price-template="{pkg_plan_standard}">$150/mo</span>
+          <span class="price-now" hidden></span>
+          <span class="price-name" data-i18n="pkg.standard.name">Website + app</span>
+          <span class="price-note" data-i18n="pkg.standard.note">Monthly updates</span>
+          <span class="price-limit" hidden></span>
+        </a>
+        <a href="https://rubenjimenez.dev/services-pricing" class="price-card" data-pkg="priority">
+          <span class="price-tag price-tag--sale" data-i18n="price.sale" hidden>On sale</span>
+          <span class="price-amount" data-price-template="{pkg_plan_priority}">$300/mo</span>
+          <span class="price-now" hidden></span>
+          <span class="price-name" data-i18n="pkg.priority.name">Priority</span>
+          <span class="price-note" data-i18n="pkg.priority.note">Weekly updates</span>
           <span class="price-limit" hidden></span>
         </a>
       </div>
       <p class="price-foot">
-        <span data-i18n="price.foot">Maintenance from $44/mo · 1st month included</span> ·
-        <a href="https://rubenjimenez.dev/services-pricing" data-i18n="price.all">See all packages</a>
+        <span data-i18n="price.foot">$0 down · hosting &amp; updates included</span> ·
+        <a href="https://rubenjimenez.dev/services-pricing" data-i18n="price.all">Compare plans</a>
       </p>
     </div>
 
@@ -820,16 +820,16 @@
     - language toggle (shares localStorage['cwr-lang'] with the main site, so the
       choice carries over both ways). Spanish copy mirrors assets/js/i18n.js.
   -->
-  <script src="/assets/js/care-pricing.js?v=plans1-20261206"></script>
+  <script src="/assets/js/care-pricing.js?v=plans2-20261206"></script>
   <script src="/assets/js/media-url.js?v=webm1-20261204"></script>
   <script src="/assets/js/portfolio-assets.js?v=phone-20261124"></script>
-  <script src="/assets/js/linktree-work.js?v=showcase6-20261204"></script>
+  <script src="/assets/js/linktree-work.js?v=plans2-20261206"></script>
   <script>
     (function () {
       var DICT = {
         en: {
           'meta.title': 'CodeWithRuben — Websites & apps for any business',
-          'meta.desc': 'Fresno web & mobile dev studio. Branded websites and iOS/Android apps for any business — packages from {pkg_from}, maintenance from $44/mo.',
+          'meta.desc': 'Fresno web & mobile dev studio. Branded websites and iOS/Android apps for any business — monthly plans from {pkg_from}, $0 down.',
           'profile.title': 'Web & Mobile Dev Studio · Fresno, CA',
           'profile.bio': 'Websites and iOS/Android apps for any business, team or creator — built around how you actually work.',
           'status.taking': 'Taking new projects',
@@ -837,23 +837,18 @@
           'section.packages': 'What it costs',
           'pkg.linktree.name': 'Link Tree',
           'pkg.linktree.note': 'Your link-in-bio page',
-          'pkg.starter-page.name': 'Website',
-          'pkg.starter-page.note': '1 page + owner admin',
-          'pkg.website.name': 'Multi-page',
-          'pkg.website.note': '1–3 pages + live chat',
-          'pkg.starter.name': 'Website + app',
-          'pkg.starter.note': 'iOS + Android app',
-          'pkg.growth.name': 'Full platform',
-          'pkg.growth.note': 'Booking, payments + crew',
-          'pkg.agency.name': 'Business platform',
-          'pkg.agency.note': 'Website + crew app',
-          'pkg.studio.name': 'Custom build',
-          'pkg.studio.note': 'Fully custom platform',
+          'pkg.essential.name': 'Website',
+          'pkg.essential.note': '1 page + owner admin',
+          'pkg.standard.name': 'Website + app',
+          'pkg.standard.note': 'Monthly updates',
+          'pkg.priority.name': 'Priority',
+          'pkg.priority.note': 'Weekly updates',
+          'price.mo': '/mo',
           'price.from': 'From',
           'price.popular': 'Most popular',
           'price.sale': 'On sale',
-          'price.foot': 'Maintenance from $44/mo · 1st month included',
-          'price.all': 'See all packages',
+          'price.foot': '$0 down · hosting & updates included',
+          'price.all': 'Compare plans',
           'section.reviews': 'What clients say',
           'section.work': 'Recent work',
           'badge.live': 'Live',
@@ -870,7 +865,7 @@
         },
         es: {
           'meta.title': 'CodeWithRuben — Sitios web y apps para cualquier negocio',
-          'meta.desc': 'Estudio de desarrollo web y móvil en Fresno. Sitios web y apps iOS/Android con tu marca — paquetes desde {pkg_from}, mantenimiento desde $44/mes.',
+          'meta.desc': 'Estudio de desarrollo web y móvil en Fresno. Sitios web y apps iOS/Android con tu marca — planes mensuales desde {pkg_from}, $0 de enganche.',
           'profile.title': 'Estudio de desarrollo web y móvil · Fresno, CA',
           'profile.bio': 'Sitios web y apps iOS/Android para cualquier negocio, equipo o creador — hechos para cómo trabajas de verdad.',
           'status.taking': 'Aceptando proyectos',
@@ -878,23 +873,18 @@
           'section.packages': 'Cuánto cuesta',
           'pkg.linktree.name': 'Link Tree',
           'pkg.linktree.note': 'Tu página de enlaces',
-          'pkg.starter-page.name': 'Sitio web',
-          'pkg.starter-page.note': '1 página + panel de dueño',
-          'pkg.website.name': 'Varias páginas',
-          'pkg.website.note': '1–3 páginas + chat en vivo',
-          'pkg.starter.name': 'Sitio + app',
-          'pkg.starter.note': 'App iOS + Android',
-          'pkg.growth.name': 'Plataforma completa',
-          'pkg.growth.note': 'Reservas, pagos y equipo',
-          'pkg.agency.name': 'Plataforma de negocio',
-          'pkg.agency.note': 'Sitio + app para tu equipo',
-          'pkg.studio.name': 'A la medida',
-          'pkg.studio.note': 'Plataforma a tu medida',
+          'pkg.essential.name': 'Sitio web',
+          'pkg.essential.note': '1 página + panel de dueño',
+          'pkg.standard.name': 'Sitio + app',
+          'pkg.standard.note': 'Actualizaciones mensuales',
+          'pkg.priority.name': 'Prioritario',
+          'pkg.priority.note': 'Actualizaciones semanales',
+          'price.mo': '/mes',
           'price.from': 'Desde',
           'price.popular': 'Más popular',
           'price.sale': 'En oferta',
-          'price.foot': 'Mantenimiento desde $44/mes · 1er mes incluido',
-          'price.all': 'Ver todos los paquetes',
+          'price.foot': '$0 de enganche · hosting y actualizaciones incluidos',
+          'price.all': 'Comparar planes',
           'section.reviews': 'Lo que dicen los clientes',
           'section.work': 'Trabajo reciente',
           'badge.live': 'En vivo',
@@ -935,10 +925,15 @@
         return text.charAt(0).toUpperCase() + text.slice(1);
       }
 
-      // Which 3 packages show and which is Most popular: Admin → Link Tree, stored at
+      // Which 3 plans/items show and which is Most popular: Admin → Link Tree, stored at
       // /agencyPricing/linktree (rules in linktree-work.js). Prices always come from Pricing.
       var cardSettings = null;
-      var shownKey = 'starter-page,website,starter|starter';
+      var shownKey = 'essential,standard,priority|essential';
+
+      /** "$79/mo" for a monthly plan, "$X" for a one-time item. */
+      function cardPrice(pkg, d) {
+        return window.CarePricing.money(pkg.price) + (pkg.monthly ? (d['price.mo'] || '/mo') : '');
+      }
 
       function el(tag, className, text) {
         var n = document.createElement(tag);
@@ -974,7 +969,7 @@
             from.setAttribute('data-i18n', 'price.from');
             a.appendChild(from);
           }
-          a.appendChild(el('span', 'price-amount', window.CarePricing.money(pkg.price)));
+          a.appendChild(el('span', 'price-amount', cardPrice(pkg, d)));
           var now = el('span', 'price-now'); now.hidden = true; a.appendChild(now);
           var name = el('span', 'price-name', d['pkg.' + id + '.name'] || pkg.name);
           name.setAttribute('data-i18n', 'pkg.' + id + '.name');
@@ -1017,7 +1012,7 @@
         // Built cards have no price template: keep their regular price current.
         document.querySelectorAll('.price-card[data-pkg] .price-amount:not([data-price-template])').forEach(function (n) {
           var pkg = window.PackagePricing && window.PackagePricing.packageById(n.parentNode.getAttribute('data-pkg'));
-          if (pkg) n.textContent = window.CarePricing.money(pkg.price);
+          if (pkg) n.textContent = cardPrice(pkg, d);
         });
         document.querySelectorAll('[data-i18n]').forEach(function (n) {
           var v = d[n.getAttribute('data-i18n')];
@@ -1049,7 +1044,8 @@
         fetch(dbUrl + '/agencyPricing/linktree.json')
           .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
           .then(function (raw) {
-            var known = window.PackagePricing ? window.PackagePricing.PACKAGES.map(function (p) { return p.id; }) : null;
+            var PPk = window.PackagePricing;
+            var known = PPk ? (PPk.products ? PPk.products() : PPk.PACKAGES).map(function (p) { return p.id; }) : null;
             cardSettings = window.LinktreeWork.normalizeSettings(raw, known);
             apply(currentLang);
           })
@@ -1191,7 +1187,7 @@
       Card quote follows script.js: a short public quote (≤ 60 chars) defers to the
       private notes when they exist. Any failure just leaves the section hidden.
   -->
-  <script src="/assets/js/config.js?v=google-auth-20260527"></script>
+  <script src="/assets/js/config.js?v=plans2-20261206"></script>
   <script type="module">
     import { initializeApp as initFirebaseApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
     import { withAppCheck } from '/assets/js/app-check.js?v=recaptcha-key2-20261123';

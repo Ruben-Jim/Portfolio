@@ -135,7 +135,7 @@ const pages = [
     'Terms of Service',
     `          <p>These Terms govern use of <strong>rubenjimenez.dev</strong> and related CodeWithRuben studio pages. By using the site you agree to these Terms. If you are buying a project, the written proposal / statement of work (SOW) and invoice for that project control the commercial details.</p>
           <h3>What this site is</h3>
-          <p>The site is a portfolio and intake channel for custom web and mobile work. Content is informational. Package prices and timelines shown publicly are starting points; final scope is confirmed in writing before paid production work.</p>
+          <p>The site is a portfolio and intake channel for custom web and mobile work. Content is informational. Plan prices and timelines shown publicly are what we charge; final scope is confirmed in writing before the build starts.</p>
           <h3>Acceptable use</h3>
           <p>Do not misuse the site: no scraping that harms the service, no attempts to access admin or other people’s message threads, no malware, spam, or illegal content in forms or messages. See also our <a href="/acceptable-use/" onclick="if(typeof switchToPage==='function'){switchToPage('acceptable-use');}return false;">Acceptable Use Policy</a>.</p>
           <h3>Accounts &amp; messages</h3>
@@ -143,7 +143,7 @@ const pages = [
           <h3>Intellectual property</h3>
           <ul>
             <li><strong>Site content</strong> — CodeWithRuben branding, copy, and portfolio presentation on this site are owned by us unless noted otherwise.</li>
-            <li><strong>Client projects</strong> — Ownership and license for deliverables are defined in the project agreement (license vs buyout). Until agreed in writing, exploratory mockups remain our work product.</li>
+            <li><strong>Client projects</strong> — On a monthly plan, CodeWithRuben owns and hosts the site and you get a license to use it while the plan is paid; you own your domain and the content you provide. Buying the site outright takes a separate written agreement. Until agreed in writing, exploratory mockups remain our work product.</li>
           </ul>
           <h3>No guaranteed business outcomes</h3>
           <p>We build software and sites as specified. We do not guarantee leads, revenue, app-store approval outcomes, or third-party uptime. Results depend on your market, operations, and vendors you use.</p>
@@ -189,21 +189,27 @@ const pages = [
   [
     'refund',
     'Refund &amp; Cancellation Policy',
-    `          <p>This policy covers payments for CodeWithRuben studio packages and custom work sold through this site’s intake process. Project-specific SOWs override this page if they conflict.</p>
+    `          <p>This policy covers CodeWithRuben monthly plans, the Link Tree, and custom work sold through this site’s intake process. Your signed agreement overrides this page if they conflict.</p>
           <h3>Free mockups &amp; exploratory work</h3>
-            <p>Exploratory mockups offered before a paid package are complimentary and <strong>do not</strong> create a live product, hosting, maintenance, or legal-page obligation. They are not refundable because no fee was charged.</p>
-          <h3>Paid packages</h3>
+            <p>Exploratory mockups offered before you sign up are complimentary and <strong>do not</strong> create a live product, hosting, maintenance, or legal-page obligation. They are not refundable because no fee was charged.</p>
+          <h3>Monthly plans</h3>
           <ul>
-            <li>Production, hosting setup, care plans, and site essentials (including Privacy / Terms / cookie notice / branded 404 on client builds) begin after package payment and written approval of scope.</li>
+            <li>Monthly plans are $0 down with no setup fee. The first payment is due when your site goes live, and billing continues monthly (or yearly, if you chose yearly billing).</li>
+            <li>Each plan has a <strong>12-month minimum</strong> starting on your launch date. After 12 months it continues month to month, and you can cancel anytime with 30 days’ written notice.</li>
+            <li>If you cancel before the 12 months are up, the payments left in those first 12 months are still due.</li>
+            <li>If you cancel before your site goes live, nothing is owed for the plan.</li>
+            <li>Payments already billed for a period that has begun are non-refundable.</li>
+          </ul>
+          <h3>One-time items (Link Tree, custom work)</h3>
+          <ul>
+            <li>Production begins after payment and written approval of scope.</li>
             <li>Because custom software is made-to-order, <strong>all sales are generally final</strong> once paid production work has started.</li>
           </ul>
           <h3>Cancellations before work starts</h3>
-          <p>If you cancel in writing <strong>before</strong> we begin paid production (and before any kickoff materials beyond a free mockup), we will refund fees paid for that unstarted package, minus any non-refundable third-party costs we already incurred with your approval (for example domain or vendor fees).</p>
+          <p>If you cancel in writing <strong>before</strong> we begin paid production (and before any kickoff materials beyond a free mockup), we will refund fees paid for that unstarted work, minus any non-refundable third-party costs we already incurred with your approval (for example domain or vendor fees).</p>
           <h3>Cancellations after work starts</h3>
           <p>If you cancel after production has started, fees for work already performed are earned and non-refundable. Any unused prepaid portion may be discussed case-by-case; there is no automatic full refund.</p>
-          <h3>Maintenance / care plans</h3>
-          <p>Recurring care (when purchased) can be canceled going forward per the care terms on your invoice. Fees already billed for a period that has begun are typically non-refundable.</p>
-          <h3>Chargebacks</h3>
+                    <h3>Chargebacks</h3>
           <p>Please contact us first at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> so we can resolve issues. Unwarranted chargebacks may result in suspension of delivery and recovery of fees and costs.</p>
           <h3>How to request a refund or cancel</h3>
           <p>Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> with your name, project or invoice reference, and reason. We typically respond within a few business days.</p>`

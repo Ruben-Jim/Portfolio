@@ -25,7 +25,7 @@
   var PREFS = [
     { key: 'messages', label: 'Messages & email', hint: 'DMs, Hire Me, contact form, email to contact@, bounced emails' },
     { key: 'bookings', label: 'Bookings', hint: 'A call booked through Schedule' },
-    { key: 'portal', label: 'Client portal', hint: 'New ticket, ticket reply, contract signed, care plan request' },
+    { key: 'portal', label: 'Client portal', hint: 'New ticket, ticket reply, contract signed, plan request' },
     { key: 'reviews', label: 'Reviews', hint: 'A review sent from the review form' },
     { key: 'daily', label: 'Morning reminder', hint: '8:00 AM: follow-ups due and renewals this week' },
     { key: 'previews', label: 'Preview opens', hint: 'A prospect opened their /preview/ page (once per visit)' }

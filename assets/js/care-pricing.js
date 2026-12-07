@@ -1,5 +1,5 @@
 /**
- * Care plan pricing — one source for every yearly price, saving and promo on
+ * Monthly plan pricing — one source for every yearly price, saving and promo on
  * the site, the client portal, proposals and admin invoices.
  *
  * Monthly prices are fixed here. The yearly discount and the "first N months"
@@ -257,40 +257,56 @@
     });
   }
 
-  // ——— Setup packages + limited-time offers ———
-  // Regular prices are edited in the admin Pricing tab and live at
-  // /agencyPricing/packagePrices/<id> = { price, max? }. The prices below are
-  // the defaults until that loads, and what every typed copy in the site files
-  // shows: `node scripts/sync-prices.mjs` rewrites them (and those copies) from
-  // the live prices, and the pre-push gate fails while they differ.
-  // Offers live at /agencyPricing/packageOffers/<id> = { enabled, price, endsAt, spots, claimed }.
+  // ——— What we sell: monthly plans + one-time Link Tree ———
+  // Monthly plans ($0 down, 12-month minimum) ARE the three care tiers: same ids,
+  // same MONTHLY prices, same yearly discount. Existing clients' records
+  // (maintenance plan essential / standard / priority) are on these plans as-is.
+  // `summary` is the one-line "what's included" used in outreach DMs; keep it in
+  // step with llms.txt and the Services page.
+  var PLANS = [
+    { id: 'essential', name: 'Monthly Website Plan', shortName: 'Website', projectType: 'web',
+      summary: 'one branded page plus an owner admin for quotes, messages, and jobs, in English and Spanish, with hosting and updates' },
+    { id: 'standard', name: 'Standard Plan', shortName: 'Standard', projectType: 'both',
+      summary: 'a 1–3 page site plus iOS and Android apps for you and your team, with monthly updates and new features on request' },
+    { id: 'priority', name: 'Priority Plan', shortName: 'Priority', projectType: 'both',
+      summary: 'everything in the Standard Plan, plus weekly updates, the fastest replies, and first place in line' }
+  ];
+  PLANS.forEach(function (p) {
+    p.monthly = true;
+    p.offerable = false;
+    p.price = MONTHLY[p.id];
+  });
 
-  // `summary` is the one-line "what's included" used in outreach DMs. Keep it
-  // in step with the package bullets in llms.txt and the Services page.
+  function planById(id) {
+    for (var i = 0; i < PLANS.length; i++) if (PLANS[i].id === id) return PLANS[i];
+    return null;
+  }
+
+  /** "Monthly Website Plan" for a tier id; '' for anything else. */
+  function planName(tier) {
+    var p = planById(String(tier || '').toLowerCase());
+    return p ? p.name : '';
+  }
+
+  // One-time products. Regular prices are edited in the admin Pricing tab and
+  // live at /agencyPricing/packagePrices/<id> = { price, max? }. The prices below
+  // are the defaults until that loads, and what every typed copy in the site
+  // files shows: `node scripts/sync-prices.mjs` rewrites them (and those copies)
+  // from the live prices, and the pre-push gate fails while they differ.
+  // Offers live at /agencyPricing/packageOffers/<id> = { enabled, price, endsAt, spots, claimed }.
   // sync-prices: begin defaults
   var PACKAGES = [
     { id: 'linktree', name: 'Link Tree', price: 99, max: 199, projectType: 'web', offerable: true,
-      summary: 'a branded link-in-bio page with your logo, links, and social icons' },
-    { id: 'starter-page', name: 'Starter Package', price: 499, projectType: 'web', offerable: true,
-      summary: 'one page plus an owner admin for quotes, messages, and jobs, in English and Spanish' },
-    { id: 'website', name: 'Multi-Page Package', price: 999, projectType: 'web', offerable: true,
-      summary: '1–3 pages, live chat, gallery, SEO, hosting, and a branded Link Tree' },
-    { id: 'starter', name: 'Website + App Package', price: 1500, projectType: 'both', offerable: true,
-      summary: 'everything in Multi-Page Package, plus iOS and Android apps for you and your team' },
-    { id: 'growth', name: 'Growth Package', price: 3500, projectType: 'both', offerable: true,
-      summary: 'a website for customers, iOS and Android for your crew, and an admin for leads, jobs, and payments' },
-    { id: 'agency', name: 'Business Platform', price: 6000, max: 12000, projectType: 'both', offerable: false,
-      summary: 'a website plus a mobile app for your field crew, with owner and worker logins' },
-    { id: 'studio', name: 'Studio Build', price: 15000, max: 40000, projectType: 'both', offerable: false,
-      summary: 'a full custom platform, from quote to invoice, with recurring billing and multi-location' }
+      summary: 'a branded link-in-bio page with your logo, links, and social icons' }
   ];
   // sync-prices: end defaults
 
   var packageOffers = {};
 
+  /** A one-time package or a monthly plan by id; null for retired ids (old leads). */
   function packageById(id) {
     for (var i = 0; i < PACKAGES.length; i++) if (PACKAGES[i].id === id) return PACKAGES[i];
-    return null;
+    return planById(id);
   }
 
   // The prices the code (and so every typed copy in the files) ships with.
@@ -396,11 +412,11 @@
   /**
    * {pkg_*} tokens for i18n strings, templates and markers:
    * pkg_<id> (the price), pkg_<id>_max and pkg_<id>_range for ranges ("from–to"),
-   * pkg_<id>_k shorthand ("6k"), and pkg_from, the cheapest website package.
+   * pkg_<id>_k shorthand ("6k"), and pkg_from, the cheapest website: the
+   * Monthly Website Plan ("$79/mo").
    */
   function priceTokens() {
     var out = {};
-    var from = Infinity;
     PACKAGES.forEach(function (p) {
       var key = 'pkg_' + p.id.replace(/-/g, '_');
       out[key] = money(p.price);
@@ -410,9 +426,10 @@
         out[key + '_max'] = money(p.max);
         out[key + '_max_k'] = moneyK(p.max);
       }
-      if (p.id !== 'linktree') from = Math.min(from, p.price);
     });
-    out.pkg_from = money(from);
+    // Monthly plans: {pkg_plan_essential} → "$79/mo" (fixed in MONTHLY, not admin-edited).
+    PLANS.forEach(function (p) { out['pkg_plan_' + p.id] = regularLabel(p); });
+    out.pkg_from = regularLabel(PLANS[0]);
     return out;
   }
 
@@ -468,13 +485,15 @@
     };
   }
 
-  /** "Growth Package" stays as-is; "Link Tree" becomes "Link Tree package". */
+  /** "Standard Plan" stays as-is; "Link Tree" becomes "Link Tree package". */
   function withPackageWord(name) {
     var n = String(name || '').trim();
-    return /\bpackage$/i.test(n) ? n : n + ' package';
+    return /\b(package|plan)$/i.test(n) ? n : n + ' package';
   }
 
+  /** "<n>/mo" for a plan, "<from>–<to>" for a range, else "<price>". */
   function regularLabel(p) {
+    if (p.monthly) return money(p.price) + '/mo';
     return p.max ? money(p.price) + '–' + money(p.max) : money(p.price);
   }
 
@@ -509,12 +528,13 @@
 
   /**
    * What [package] / {{package}} becomes in a message, e.g.
-   * "our Multi-Page Package is <price>" or
-   * "our Multi-Page Package is <offer> (normally <price>) until Oct 31".
+   * "our Monthly Website Plan is $79/mo with $0 down", "our Link Tree is <price>" or
+   * "our Link Tree is <offer> (normally <price>) until Oct 31".
    */
   function packagePhrase(id) {
     var p = packageById(id);
     if (!p) return '';
+    if (p.monthly) return 'our ' + p.name + ' is ' + regularLabel(p) + ' with $0 down';
     var offer = activeOffer(id);
     if (offer) {
       var limit = offerLimitText(offer, 'en');
@@ -523,7 +543,7 @@
     return 'our ' + withPackageWord(p.name) + ' ' + (p.max ? 'runs ' + regularLabel(p) : 'is ' + money(p.price));
   }
 
-  /** Dropdown label, e.g. "Multi-Page Package — <offer> offer (normally <price>)". */
+  /** Dropdown label, e.g. "Monthly Website Plan — $79/mo" or "Link Tree — <offer> offer (normally <price>)". */
   function packageOptionLabel(id) {
     var p = packageById(id);
     if (!p) return '';
@@ -537,6 +557,7 @@
   function priceHtml(id, lang) {
     var p = packageById(id);
     if (!p) return '';
+    if (p.monthly) return money(p.price) + '<span class="enterprise-price-period">' + (lang === 'es' ? '/mes' : '/mo') + '</span>';
     var offer = activeOffer(id);
     if (!offer) return regularLabel(p);
     var limit = offerLimitText(offer, lang);
@@ -556,7 +577,7 @@
       el.innerHTML = priceHtml(id, lang);
       el.classList.toggle('has-package-offer', !!activeOffer(id));
     });
-    // Typed copies marked with a template: "Starter Package ({pkg_starter_page}) demo".
+    // Typed copies marked with a template: "Website Plan — {pkg_plan_essential}".
     // data-price-attr names an attribute to fill instead of the text (meta tags).
     // Custom dropdowns are skipped: their owners rebuild options and label from
     // the live prices, and rewriting a trigger label here could name the wrong
@@ -605,8 +626,13 @@
     packagePhrase: packagePhrase,
     withPackageWord: withPackageWord,
     PACKAGES: PACKAGES,
+    PLANS: PLANS,
+    /** Everything we sell, for pickers: the three plans, then Link Tree. */
+    products: function () { return PLANS.concat(PACKAGES); },
     get offers() { return packageOffers; },
     packageById: packageById,
+    planById: planById,
+    planName: planName,
     activeOffer: activeOffer,
     packagePrice: packagePrice,
     packageOptionLabel: packageOptionLabel,
@@ -631,6 +657,7 @@
   window.CarePricing = {
     TIERS: TIERS,
     MONTHLY: MONTHLY,
+    planName: planName,
     DEFAULTS: DEFAULTS,
     get config() { return config; },
     clampPct: clampPct,

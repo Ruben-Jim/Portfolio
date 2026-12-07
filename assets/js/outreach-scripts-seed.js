@@ -495,7 +495,7 @@
         '"Hey — is this the owner for [Company]? This is Ruben with CodeWithRuben. Have I caught you for 20 seconds?"\n' +
         '[continue] "I noticed you\'re on Instagram but don\'t have a website yet. I’d like to make you a free mockup with [Company]’s name on it. No cost, no strings. Want me to send it?"\n' +
         '[if not ready for a site] "No problem — I can start you with a custom link page for your Instagram bio, a branded Linktree. Live in a few days, from {pkg_linktree}. Want me to text you an example?"\n' +
-        '[if they ask the price] "For reference, [package], with your first month of care included."'
+        '[if they ask the price] "For reference, [package]. Nothing is billed until your site goes live."'
     },
     {
       id: 'no-site-ig-trades',
@@ -527,7 +527,7 @@
         '"Hey — is this [Name] with [Company]? This is Ruben with CodeWithRuben. Got 20 seconds?"\n' +
         '[continue] "I saw you\'re active online but don\'t have a website yet. I’d like to make you a free mockup with [Company]’s name on it. No cost, no strings. Want me to send it, or a live booking demo?"\n' +
         '[if not ready for a site] "No problem — I can start you with a custom link page for your Instagram bio, a branded Linktree. Live in a few days, from {pkg_linktree}. Want me to text you an example?"\n' +
-        '[if they ask the price] "For reference, [package], with your first month of care included."'
+        '[if they ask the price] "For reference, [package]. Nothing is billed until your site goes live."'
     },
     {
       id: 'no-site-ig-bump',
@@ -556,7 +556,7 @@
         'You:\n' +
         '"Hey — Ruben again with CodeWithRuben, quick follow-up on [Company]. Still open to a free mockup with your name on it, no strings?"\n' +
         '[if not ready for a site] "Totally fine — I can start you with a branded link page for your Instagram bio instead. From {pkg_linktree}. Want an example?"\n' +
-        '[if they ask the price] "For reference, [package], with your first month of care included."'
+        '[if they ask the price] "For reference, [package]. Nothing is billed until your site goes live."'
     },
     {
       id: 'restaurant',
@@ -727,7 +727,7 @@
         '"Hey — is this [Name] with [Company]? This is Ruben with CodeWithRuben. Got 20 seconds?"\n' +
         '[continue] "I saw your work on Instagram but couldn\'t find a website to book you. I build booking sites for photographers: packages, date, and the retainer paid online, in English and Spanish. I’d make you a free mockup first, no strings. Want me to send it, or the live demo?"\n' +
         '[if not ready for a site] "No problem — I can start you with a custom link page for your Instagram bio, a branded Linktree. Live in a few days, from {pkg_linktree}. Want me to text you an example?"\n' +
-        '[if they ask the price] "For reference, [package], with your first month of care included."'
+        '[if they ask the price] "For reference, [package]. Nothing is billed until your site goes live."'
     },
     {
       id: 'site-down',
@@ -759,7 +759,7 @@
         '[if no] "Customers searching for you are probably hitting the same thing. I build websites for local businesses, and you’d keep your same domain. Want me to send you a quick mockup or a fix-it plan?"\n' +
         '[if yes] "Got it. If you want a hand getting it back up, or a fresh site on the same domain, I can send a quick mockup. No pressure either way."\n' +
         '[stopgap] "While it’s down, I can also put up a branded link page so customers can still reach you — live in a day or two, from {pkg_linktree}."\n' +
-        '[if they ask the price] "For reference, [package], with your first month of care included."'
+        '[if they ask the price] "For reference, [package]. Nothing is billed until your site goes live."'
     },
     {
       id: 'site-outdated',
@@ -790,7 +790,7 @@
         'You:\n' +
         '"Hey — is this [Name] with [Company]? This is Ruben with CodeWithRuben here in [City]. Got 20 seconds?"\n' +
         '[continue] "I pulled up your website on my phone and a couple of things are hard to tap there. I rebuild sites mobile-friendly — same content, same web address — and add online booking or estimate requests."\n' +
-        '[if they ask the price] "For reference, [package], with your first month of care included."\n' +
+        '[if they ask the price] "For reference, [package]. Nothing is billed until your site goes live."\n' +
         '[if not ready for a site] "No problem — I can start you with a custom link page for your Instagram bio. Live in a few days, from {pkg_linktree}. Want me to text you an example?"\n' +
         '[close] "Want me to send a quick mockup of what the new homepage could look like?"'
     },
@@ -801,14 +801,14 @@
       vertical: 'businesses on WordPress, Wix, Squarespace, or GoDaddy builders',
       demoLink: '',
       order: 117,
-      text: 'Hey! I’m Ruben with CodeWithRuben here in [City]. Quick question: is [Company]’s site on a website builder like Wix or Squarespace? A lot of owners pay for the builder plus add-ons every month and still don’t have online booking. I can move you to a mobile-friendly site with booking built in, same content and web address, with hosting included in your care plan. Want a free mockup?\n\n[package line]\n\n[link tree line]',
+      text: 'Hey! I’m Ruben with CodeWithRuben here in [City]. Quick question: is [Company]’s site on a website builder like Wix or Squarespace? A lot of owners pay for the builder plus add-ons every month and still don’t have online booking. I can move you to a mobile-friendly site with booking built in, same content and web address, with hosting included in one monthly plan. Want a free mockup?\n\n[package line]\n\n[link tree line]',
       subject: 'Subject: [Company] — off the website builder, with booking built in',
       email:
         'Hi [Name],\n' +
         '\n' +
         'I’m Ruben with CodeWithRuben here in [City]. I noticed [Company]’s site runs on a website builder (WordPress, Wix, Squarespace and similar). A lot of owners are paying for the builder plus add-ons every month, fixing plugins that break after updates, and still don’t have a simple way for customers to book.\n' +
         '\n' +
-        'I can move you to a custom, mobile-friendly site: same content, same web address, nothing lost, with online booking or estimate requests built in. Hosting comes included in your care plan, so you’re not paying for a builder and add-ons on top.\n' +
+        'I can move you to a custom, mobile-friendly site: same content, same web address, nothing lost, with online booking or estimate requests built in. Hosting is included in one monthly plan with $0 down, so you’re not paying for a builder and add-ons on top.\n' +
         '\n' +
         'Here’s one I built: [demo link]\n' +
         '\n' +
@@ -823,8 +823,8 @@
         'You:\n' +
         '"Hey — is this [Name] with [Company]? This is Ruben with CodeWithRuben here in [City]. Got 20 seconds?"\n' +
         '[continue] "I noticed your site runs on a website builder. Are you paying for that plus add-ons every month?"\n' +
-        '[if yes] "I move businesses to a custom, mobile-friendly site — same content and web address — with booking built in, and hosting is included in the care plan."\n' +
-        '[if they ask the price] "For reference, [package], with your first month of care included."\n' +
+        '[if yes] "I move businesses to a custom, mobile-friendly site — same content and web address — with booking built in, and hosting is included in one monthly plan."\n' +
+        '[if they ask the price] "For reference, [package]. Nothing is billed until your site goes live."\n' +
         '[if not ready for a site] "No problem — I can start you with a custom link page for your Instagram bio. From {pkg_linktree}. Want an example?"\n' +
         '[close] "Want me to send a quick mockup?"'
     },
@@ -1028,7 +1028,7 @@
       call:
         'In person (best):\n' +
         '"Hi, is [Name] around? … I’m Ruben, I build websites here in [City]. I made [Company] a preview of a new website. Can I show you on my phone? It takes one minute."\n' +
-        '[after they look] "What would you change?" Then: "If you like it, I can have it live in [about two weeks]. It’s [package]: 50% to start the build and 50% when it goes live."\n' +
+        '[after they look] "What would you change?" Then: "If you like it, I can have it live in [about a week]. It’s [package]: nothing up front, and the first payment is due when it goes live."\n' +
         '\n' +
         'By phone:\n' +
         '"Hi, is this [Name]? This is Ruben with CodeWithRuben in [City]. I built [Company] a website preview, with your name and photos already on it. Can I text you the link and walk you through it for 10 minutes?"\n' +
@@ -1066,7 +1066,7 @@
         '1. Let them tap through it. Ask: “What would you change?”\n' +
         '2. Ask what a typical job is worth to them, and how many they lose to missed calls or slow replies.\n' +
         '3. Then the price: “[package].” Then stop talking and let them answer (objections: docs/sales/CALL_PLAYBOOK.md).\n' +
-        '4. To hold their start date: “It’s 50% to start, and the other 50% when it goes live. I’ll text you the payment link right now.”'
+        '4. To lock it in: “There’s nothing to pay today. I’ll send the plan agreement to sign, and billing starts the day your site goes live. It’s a 12-month minimum, then month to month.”'
     },
     {
       id: 'mf-bump',

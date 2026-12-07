@@ -186,7 +186,7 @@
     var PP = window.PackagePricing;
     if (!PP) return value;
     var t = PP.tokens();
-    var pairs = ['pkg_starter_page', 'pkg_starter', 'pkg_growth', 'pkg_agency_k'].map(function (k) {
+    var pairs = ['pkg_plan_essential', 'pkg_plan_standard', 'pkg_plan_priority'].map(function (k) {
       return { re: new RegExp(t[k].replace(/[$.*+?^{}()|[\]\\]/g, '\\$&') + '(?![\\d,]*\\d)', 'g'), token: '{' + k + '}', len: t[k].length };
     }).sort(function (a, b) { return b.len - a.len; });
     function walk(v) {

@@ -42,16 +42,16 @@ minutes to understand the business and I'll give you an exact number, not a rang
 
 When they say "yeah, exactly", they trust you. Don't skip this step.
 
-### 5. Recommend ONE package, then say the price and STOP
-Pick the package that fits (check the Pricing tab; never quote from memory):
-> "For what you described, I'd do the **[package]**. [One sentence in THEIR words: "customers pick the service and a time and pay the deposit, so you stop answering DMs at night."] It's **[price]**, and your first month of care is included."
+### 5. Recommend ONE plan, then say the price and STOP
+Pick the plan that fits (Website $79/mo for a site only; Standard or Priority when they need the app too):
+> "For what you described, I'd do the **[plan]**. [One sentence in THEIR words: "customers pick the service and a time and pay the deposit, so you stop answering DMs at night."] It's **[price] a month with $0 down**, and nothing is billed until your site is live."
 
 Then **stay silent**. The first one to talk after the price usually loses. Count to 5 in your head.
 
 Don't offer three options and don't apologize for the price. If it's clearly too big for them, that's when you step down (see the objections below).
 
 ### 6. Close for the next step: always ONE concrete step, never "let me know"
-- **Ready:** "Great. To hold your start date it's 50% up front, and I can text you the payment link right now. Does that work?" (Payment terms: 50% to start, 50% at launch. No deposit, no start date.)
+- **Ready:** "Great. There's nothing to pay today. I'll text you the plan agreement to sign right now, and billing starts the day your site goes live. Does that work?" (Plan terms: $0 down, 12-month minimum from launch, then month to month with 30 days' notice. Ending early means the rest of the 12 months is still due.)
 - **Wants to see it first:** "Easy. I'll make you a free mockup with [Company]'s name on it. I'll have it by [day]. Can we do 15 minutes [day/time] so I walk you through it?" **Put the time in your calendar while you're still on the phone.**
 - **Needs a partner or spouse to agree:** "Makes sense. Can we do 15 minutes when they're there too? How's [day/time]?"
 
@@ -62,13 +62,13 @@ Don't offer three options and don't apologize for the price. If it's clearly too
 ### Common objections (say it, then ask a question)
 | They say | You say |
 | --- | --- |
-| "That's too expensive." | "Compared to what?" Then: "You said a job is worth about $[X]. How many jobs would this need to bring in to pay for itself?" If it's truly out of reach: "Could start smaller: a **Starter Page** for [price], and we add booking later." Or the **Link Tree** (smallest package, see the Pricing tab). |
+| "That's too expensive." | "Compared to what?" Then: "You said a job is worth about $[X]. How many jobs would this need to bring in to pay for itself?" If it's truly out of reach: "Could start smaller: the **Monthly Website Plan** is $79 a month with nothing up front, and we move you up a plan when you need the app." Or the **Link Tree** (one-time, see the Pricing tab). |
 | "I need to think about it." | "Of course. Usually that means something didn't sit right. Is it the price, the timing, or whether it'll work for you?" |
 | "Just send me some info." | "Happy to. So I send the right thing: is it more about [the booking part] or [the price]?" Then book a 10-minute follow-up: "I'll send it today. Can I call you Thursday to answer questions?" |
 | "I already have Facebook / Instagram." | "Keep it. That's where people find you. This is where they book, so they don't sit in your DMs waiting for a reply." |
 | "My nephew / a friend does websites." | "Nice, then you've got help with the design. What I build is the booking and the dashboard behind it, and I keep it running every month. Want me to send a mockup so you can compare?" |
 | "We tried a website, it didn't do anything." | "What was it supposed to do?" (Usually it was a brochure with no booking. That's your opening.) |
-| "Do I own it?" | "You get it set up and running for a one-time setup fee plus care. The code stays licensed from me, and there's an optional buyout if you ever want full ownership." (Never say "you own it.") |
+| "Do I own it?" | "I build it and host it for you on the monthly plan, so there's no big bill up front. Your domain and your content are yours. If you ever want to own the site outright, we can talk about a buyout." (Never say "you own it.") |
 
 ### Things beginners do that kill calls
 - Talking more than the customer. Aim for them talking 70% of the time.
@@ -118,6 +118,10 @@ Rated on: does the first message get a **reply**? Is it **personal**, **honest**
 lead to **one next step** that fits your payment terms? The ratings are for the starter copies in
 `assets/js/outreach-scripts-seed.js`. If you edited a script in the admin, the live copy may differ.
 
+> **Update 2026-12-06: monthly plans.** Payment terms are now $0 down, billing from launch day, 12-month minimum.
+> The 50% / 50% wording below is history. The seed scripts say "[package]" (now the plan phrase) and the
+> mockup-ready close asks for the signed plan agreement, not a payment. **Reset to template** in the admin to pull it in.
+>
 > **Status 2026-12-02: fixed in `outreach-scripts-seed.js`.** "Pay only if you like it / no deposit" is gone
 > (the rule is now: free mockup or preview first, then 50% to start once they like it and 50% at launch). Texts lead with a detail and the
 > outcome, offer a free mockup and send no link until they say yes. "Most X I talk to" is reworded, the seasonal
@@ -163,7 +167,7 @@ lead to **one next step** that fits your payment terms? The ratings are for the 
 | `site-platform` (Wix/WordPress) | **5.5/10** | "Are you paying for that plus add-ons every month?" is a good question. But the text version is long, and "custom site" means nothing to them. Lead with booking. |
 | Niche "booking app" scripts (`lawn`, `trades`, `salon`, `electrician`, `carpet`, `grooming`, `roof-exterior` ×2, `tree` ×3) | **5/10** | Clear pains with good niche detail (carpet "how many rooms?", electrician "vague texts"). But they're feature-led, use the filler opener, put a link in the first text, and have no personal detail. **Convert them to the mockup-first pattern** and they become 8s. |
 | *No website* IG family (`no-site-ig`, `-trades`, `-bump`, `-photographer`) | **3/10** as written, **7/10** once fixed | The "pay only if you like it, no deposit" promise (problem 1). Otherwise a decent, simple ask. |
-| `realtor` | **4/10** | Opens a cold text with "$15k–$40k … fixed {pkg_growth}". A big price before any interest, and it's the hardest niche to sell cold. Use referrals, or the mockup-first pattern, for realtors. |
+| `realtor` | **4/10** | Opened a cold text with a big fixed package price (retired 12/06). A big price before any interest, and it's the hardest niche to sell cold. Use referrals, or the mockup-first pattern, for realtors. |
 
 ### What's missing
 - **A script for prospects you've ALREADY built a preview for**: Fresno Indoor Soccer and Thank You Hibachi. That's your strongest

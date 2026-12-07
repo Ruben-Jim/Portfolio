@@ -7405,18 +7405,19 @@ function initServicesPricingLayout() {
   if (!root || root._spLayoutBound) return;
   root._spLayoutBound = true;
 
-  // Links to the "Own it outright" packages (some live inside i18n strings, so
-  // delegate). Scroll instead of following the hash, which the router owns.
+  // "Ask about buying it" links (some live inside i18n strings, so delegate):
+  // open Contact with a buyout message filled in.
   root.addEventListener('click', function (e) {
-    var link = e.target.closest('[data-sp-own-link]');
+    var link = e.target.closest('[data-sp-buyout-link]');
     if (!link) return;
-    var own = document.getElementById('sp-own');
-    if (!own) return;
     e.preventDefault();
-    own.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof prefillContactForm === 'function') {
+      prefillContactForm('Buying my site', 'I’m interested in buying my site outright. What would the buyout price be?');
+    }
+    if (typeof switchToPage === 'function') switchToPage('contact');
   });
 
-  // Each toggle drives the grid named in data-billing-target (monthly plans, care plans).
+  // Each toggle drives the grid named in data-billing-target (the monthly plans grid).
   root.querySelectorAll('.sp-billing-toggle').forEach(function (toggle) {
     var grid = document.getElementById(toggle.getAttribute('data-billing-target') || 'sp-care-grid');
     if (!grid) return;
@@ -9852,7 +9853,8 @@ function resolveNavPageName(navText) {
   return navPageName;
 }
 
-var HIRE_ME_PACKAGE_IDS = ['linktree', 'starter-page', 'website', 'starter', 'growth', 'agency', 'studio'];
+// Monthly plans use the care tier ids (essential / standard / priority); see care-pricing.js PLANS.
+var HIRE_ME_PACKAGE_IDS = ['essential', 'standard', 'priority', 'linktree'];
 
 var HIRE_ME_GENERIC = {
   heroLabel: 'Open to new projects',
@@ -9898,179 +9900,80 @@ var HIRE_ME_PACKAGES = {
       'Interested in a Link Tree ({pkg_linktree_range}). I need a branded bio link page for Instagram/TikTok with my links and brand colors.',
     messagePlaceholder: 'What should visitors do from your bio link, and which links belong on the page?'
   },
-  'starter-page': {
-    id: 'starter-page',
-    pill: 'Starter Package',
-    price: '{pkg_starter_page} fixed',
-    bannerNote: 'One public page + owner admin · ~1 week · 1 month maintenance included',
-    heroLabel: 'Starter Package',
-    heroTitle: 'Launch with a',
-    heroTitleAccent: 'Starter Package',
+  essential: {
+    id: 'essential',
+    pill: 'Monthly Website Plan',
+    price: '{pkg_plan_essential} · $0 down',
+    bannerNote: 'One page + owner admin · $0 down · 12-month minimum · Live in about a week',
+    heroLabel: 'Monthly Website Plan',
+    heroTitle: 'We build it.',
+    heroTitleAccent: 'You show it off.',
     heroSub:
-      'One branded page for customers, plus an admin so you can see quotes, messages, and jobs — and change the page yourself. No phone app.',
-    timelineLabel: 'Your Starter Package path',
+      'One branded page for customers, plus an admin for quotes, messages, and jobs. $0 down: hosting, updates, and maintenance are in the monthly price.',
+    timelineLabel: 'Your Website Plan path',
     timelineSteps: [
       { title: 'Quick intake', desc: 'Logo, colors, services, and how customers should reach you.' },
-      { title: 'Design & build', desc: 'One public page plus owner admin (quotes, inbox, jobs).' },
-      { title: 'Review & revise', desc: 'One focused feedback round before launch.' },
-      { title: 'Go live', desc: 'You can edit services, photos, and hours from admin.' },
-      { title: 'First month support', desc: 'Maintenance included for 30 days post-launch.' }
+      { title: 'Free mockup', desc: 'You see your design before anything is billed.' },
+      { title: 'Build & review', desc: 'One public page plus owner admin, with one feedback round.' },
+      { title: 'Go live', desc: 'Billing starts on launch day. Edit services, photos, and hours from admin.' }
     ],
-    formTitle: 'Start Starter Package',
-    formLead: 'Tell me about your business — I\'ll confirm fit for the {pkg_starter_page} Starter Package (one page + admin).',
-    projectType: 'Starter Package — one page + admin',
-    budget: '{pkg_starter_page}',
+    formTitle: 'Start the Monthly Website Plan',
+    formLead: 'Tell me about your business — I\'ll send a free mockup. The plan is {pkg_plan_essential} with $0 down.',
+    projectType: 'Monthly Website Plan',
+    budget: '{pkg_plan_essential}',
     message:
-      'Interested in Starter Package ({pkg_starter_page}). I need one public page plus an owner admin for quotes, messages, a simple job list, and editing the page myself. English and Spanish. No phone app.',
+      'Interested in the Monthly Website Plan ({pkg_plan_essential}, $0 down). I need one branded page plus an owner admin for quotes, messages, and a simple job list. English and Spanish.',
     messagePlaceholder: 'What does your business do, and what should customers do on the page?'
   },
-  website: {
-    id: 'website',
-    pill: 'Multi-Page Package',
-    price: '{pkg_website} fixed',
-    bannerNote: '1–3 pages + owner admin · ~1–2 weeks · 1 month maintenance included',
-    heroLabel: 'Multi-Page Package',
-    heroTitle: 'Launch with a',
-    heroTitleAccent: 'Multi-Page Package',
+  standard: {
+    id: 'standard',
+    pill: 'Standard Plan',
+    price: '{pkg_plan_standard} · $0 down',
+    bannerNote: 'Website + iOS/Android · monthly updates · $0 down · 12-month minimum',
+    heroLabel: 'Standard Plan',
+    heroTitle: 'Your website and app,',
+    heroTitleAccent: 'for $0 down',
     heroSub:
-      'A branded 1–3 page site plus an owner admin for quotes, messages, and jobs — more room than Starter Package, still no phone app.',
-    timelineLabel: 'Your website path',
+      'A 1–3 page branded site plus iOS and Android apps for you and the team, with monthly updates and new features on request.',
+    timelineLabel: 'Your Standard Plan path',
     timelineSteps: [
-      { title: 'Quick intake', desc: 'Brand basics, pages, and how customers should reach you.' },
-      { title: 'Design & build', desc: 'Home, services, contact, forms, gallery, and admin.' },
-      { title: 'Review & revise', desc: 'One focused feedback round before launch.' },
-      { title: 'Go live', desc: 'Hosting, SEO basics, and you can edit pages from admin.' },
-      { title: 'First month support', desc: 'Maintenance included for 30 days post-launch.' }
+      { title: 'Quick intake', desc: 'Brand basics, pages, and who on the team needs the app.' },
+      { title: 'Free mockup', desc: 'You see your design before anything is billed.' },
+      { title: 'Build & review', desc: 'Website, staff app, chat, and gallery, with one feedback round.' },
+      { title: 'Go live', desc: 'App store setup and hosting. Billing starts on launch day.' }
     ],
-    formTitle: 'Start Multi-Page Package',
-    formLead: 'Tell me about your business and what the site should do — I\'ll confirm fit for the {pkg_website} website + admin package.',
-    projectType: 'Multi-Page Package',
-    budget: '{pkg_website}',
+    formTitle: 'Start the Standard Plan',
+    formLead: 'Tell me about your business and your team — the Standard Plan is {pkg_plan_standard} with $0 down.',
+    projectType: 'Standard Plan',
+    budget: '{pkg_plan_standard}',
     message:
-      'Interested in the Multi-Page Package ({pkg_website}). I need a branded 1–3 page site plus owner admin (quotes, inbox, jobs) with gallery, bilingual copy, and hosting — no phone app.',
-    messagePlaceholder: 'What does your business do, and what should customers do on the website?'
-  },
-  starter: {
-    id: 'starter',
-    pill: 'Website + App Package',
-    price: '{pkg_starter} fixed',
-    bannerNote: 'Website + iOS/Android · quotes & chat · ~2–3 weeks · 1 month maintenance included',
-    heroLabel: 'Website + App Package',
-    heroTitle: 'Launch with',
-    heroTitleAccent: 'Website + App',
-    heroSub:
-      'The same branded website, plus iOS and Android for you and the team. Customers stay on the site — quotes and chat, not a full ops dashboard.',
-    timelineLabel: 'Your starter launch path',
-    timelineSteps: [
-      { title: 'Quick intake', desc: 'Brand basics, pages, and how the team should get alerts.' },
-      { title: 'Design & build', desc: 'Website, staff app, forms, and chat.' },
-      { title: 'Review & revise', desc: 'One focused feedback round before launch.' },
-      { title: 'Go live', desc: 'Hosting, store setup support, SEO basics, and analytics.' },
-      { title: 'First month support', desc: 'Maintenance included for 30 days post-launch.' }
-    ],
-    formTitle: 'Start Website + App Package',
-    formLead: 'Tell me about your business — I\'ll confirm fit for the {pkg_starter} Website + App package.',
-    projectType: 'Website + App Package',
-    budget: '{pkg_starter}',
-    message:
-      'Interested in the Website + App Package ({pkg_starter}). I need a branded site for customers plus iOS/Android for the team (quotes and chat, not full admin).',
+      'Interested in the Standard Plan ({pkg_plan_standard}, $0 down). I need a branded 1–3 page site plus iOS/Android for my team, with monthly updates.',
     messagePlaceholder: 'What does your business do, and who on the team needs the phone app?'
   },
-  growth: {
-    id: 'growth',
-    pill: 'Growth Package',
-    price: '{pkg_growth} fixed',
-    bannerNote: 'Website + iOS/Android + admin · 3–4 weeks · 1 month maintenance included',
-    heroLabel: 'Growth Package',
-    heroTitle: 'Run the business with',
-    heroTitleAccent: 'Growth Package',
+  priority: {
+    id: 'priority',
+    pill: 'Priority Plan',
+    price: '{pkg_plan_priority} · $0 down',
+    bannerNote: 'Website + iOS/Android · weekly updates · fastest replies · $0 down · 12-month minimum',
+    heroLabel: 'Priority Plan',
+    heroTitle: 'First in line,',
+    heroTitleAccent: 'every week',
     heroSub:
-      'One branded website for customers, iOS and Android for the crew, and an admin to run leads, jobs, money, and the team.',
-    timelineLabel: 'Your growth platform path',
+      'Everything in the Standard Plan, plus weekly updates, a major update every 6 months, the fastest replies, and first place in line.',
+    timelineLabel: 'Your Priority Plan path',
     timelineSteps: [
-      { title: 'Scope & content', desc: 'Website pages, crew app, and admin needs.' },
-      { title: 'Design system', desc: 'Branding across web and the staff app.' },
-      { title: 'Build & integrate', desc: 'Quotes, Stripe, jobs, calendar, and inbox.' },
-      { title: 'Test & train', desc: 'Walkthrough so you and the crew can run day one.' },
-      { title: 'Launch + month 1', desc: 'Stores, hosting, and maintenance included.' }
+      { title: 'Quick intake', desc: 'Brand basics, pages, and how the team works.' },
+      { title: 'Free mockup', desc: 'You see your design before anything is billed.' },
+      { title: 'Build & review', desc: 'Website and staff app, with one feedback round.' },
+      { title: 'Go live', desc: 'Weekly updates from day one. Billing starts on launch day.' }
     ],
-    formTitle: 'Start Growth Package',
-    formLead: 'Share how jobs, crews, and payments work today — I\'ll confirm scope for the {pkg_growth} Growth Package.',
-    projectType: 'Growth Package',
-    budget: '{pkg_growth}',
+    formTitle: 'Start the Priority Plan',
+    formLead: 'Tell me how your business runs — the Priority Plan is {pkg_plan_priority} with $0 down.',
+    projectType: 'Priority Plan',
+    budget: '{pkg_plan_priority}',
     message:
-      'Interested in the Growth Package ({pkg_growth}) — website for customers, iOS/Android staff app, and admin for leads, jobs, Stripe, crew, and Tap to Pay.',
-    messagePlaceholder: 'How do jobs get booked, assigned, and paid today?'
-  },
-  agency: {
-    id: 'agency',
-    pill: 'Agency Build · Website + App',
-    price: '{pkg_agency_k} – {pkg_agency_max_k}',
-    bannerNote: 'Website + mobile · Scoped after discovery · 1 month maintenance included',
-    heroLabel: 'Agency Build · Discovery',
-    heroTitle: 'Book your',
-    heroTitleAccent: 'Discovery Call',
-    heroSub:
-      'Website plus iOS and Android for crews in the field — payments, job assignment, and day-to-day ops from one dashboard. Scope and exact investment confirmed after discovery.',
-    timelineLabel: 'After discovery — typical path',
-    timelineSteps: [
-      { title: 'Discovery call', desc: '15–30 min to map ops, users, and priorities.' },
-      { title: 'Scope & proposal', desc: 'Fixed milestones and investment range ({pkg_agency_k}–{pkg_agency_max_k}).' },
-      { title: 'Design & build', desc: 'Web + mobile with regular check-ins.' },
-      { title: 'Test with your team', desc: 'Crew workflows, payments, and admin review.' },
-      { title: 'Launch & support', desc: 'Go-live plus one month maintenance.' }
-    ],
-    formTitle: 'Book Discovery — Agency Build',
-    formLead: 'Share your operations and timeline — we\'ll use the discovery call to scope the Business Platform tier.',
-    projectType: 'Agency Build — Business Platform (Website + App)',
-    budget: '{pkg_agency} – {pkg_agency_max}',
-    message:
-      'Interested in an Agency Build (Business Platform — Website + App). I need web + mobile for field crews, payments, and admin — ready for a discovery call to scope investment.',
-    messagePlaceholder: 'Describe your team workflow, customers, and must-have features for day one.',
-    discoveryTitle: 'What we cover on discovery',
-    discoveryLead:
-      'Agency Build is scoped to your operations — the call aligns crew workflows, platforms, and a clear proposal before build.',
-    discoveryItems: [
-      { icon: 'people-outline', text: 'Who uses the app — owners, crews, and customers' },
-      { icon: 'card-outline', text: 'Payments, bookings, and job assignment flows' },
-      { icon: 'phone-portrait-outline', text: 'Web + iOS + Android from one shared codebase' },
-      { icon: 'calendar-outline', text: 'Timeline, milestones, and investment range ({pkg_agency_k}–{pkg_agency_max_k})' }
-    ]
-  },
-  studio: {
-    id: 'studio',
-    pill: 'Studio Build · Website + App',
-    price: '{pkg_studio_k} – {pkg_studio_max_k}',
-    bannerNote: 'Full field-service platform · Custom scope · 1 month maintenance included',
-    heroLabel: 'Studio Build · Discovery',
-    heroTitle: 'Scope your',
-    heroTitleAccent: 'Studio Build',
-    heroSub:
-      'A full field-service operations platform (website + app) — crews, billing, back-office automation, and the tier we use for live production apps. Timeline and investment finalized after discovery.',
-    timelineLabel: 'Studio engagement — typical path',
-    timelineSteps: [
-      { title: 'Deep discovery', desc: 'Ops map, integrations, and phased rollout plan.' },
-      { title: 'Architecture & proposal', desc: 'Custom scope with milestone pricing ({pkg_studio_k}–{pkg_studio_max_k}).' },
-      { title: 'Phased build', desc: 'Core ops first, then billing, automation, and polish.' },
-      { title: 'UAT with your team', desc: 'Field testing, admin training, and data migration.' },
-      { title: 'Launch & hypercare', desc: 'Production cutover plus first month support.' }
-    ],
-    formTitle: 'Start Discovery — Studio Build',
-    formLead: 'Outline your field operations and scale — we\'ll shape a Studio Build proposal after discovery.',
-    projectType: 'Studio Build — Field Operations (Website + App)',
-    budget: '{pkg_studio} – {pkg_studio_max}',
-    message:
-      'Interested in a Studio Build (Website + App). I need a full field-service platform (crews, quotes, invoicing, subscriptions, admin) — ready to start discovery for custom scope.',
-    messagePlaceholder: 'What operations do you run today, and what should the platform own end-to-end?',
-    discoveryTitle: 'Studio discovery focus',
-    discoveryLead:
-      'Studio Build is a custom engagement — discovery maps your quote-to-cash pipeline, crew workflows, and phased delivery before we commit to scope.',
-    discoveryItems: [
-      { icon: 'construct-outline', text: 'Field teams, job pipeline, and back-office automation' },
-      { icon: 'document-text-outline', text: 'Estimates, invoices, subscriptions, and customer comms' },
-      { icon: 'git-network-outline', text: 'Integrations, multi-location rules, and reporting needs' },
-      { icon: 'rocket-outline', text: 'Phased rollout, timeline, and investment range ({pkg_studio_k}–{pkg_studio_max_k})' }
-    ]
+      'Interested in the Priority Plan ({pkg_plan_priority}, $0 down). I need a website plus iOS/Android for my team, with weekly updates and fast replies.',
+    messagePlaceholder: 'What does your business do, and what should change week to week?'
   }
 };
 
@@ -10558,8 +10461,10 @@ function applyHireMePackageView(packageId) {
   if (isPackage && pill) pill.textContent = config.pill;
   if (isPackage && price) price.textContent = config.price;
   // Lets care-pricing.js refresh the banner if offers load after this view.
+  // Monthly plans have no offers and keep their own "$79/mo · $0 down" text.
   if (price) {
-    if (isPackage && window.PackagePricing && window.PackagePricing.packageById(packageId)) {
+    var bannerPkg = isPackage && window.PackagePricing ? window.PackagePricing.packageById(packageId) : null;
+    if (bannerPkg && !bannerPkg.monthly) {
       price.setAttribute('data-package-price', packageId);
     } else {
       price.removeAttribute('data-package-price');
@@ -13802,12 +13707,12 @@ window.addEventListener('load', function() {
     return getDemoById(id || (ADMIN_CLIENT_EMAIL_DEMOS[0] && ADMIN_CLIENT_EMAIL_DEMOS[0].id));
   }
 
-  /** Package dropdown: names + current price (or the live offer). */
+  /** Plan / package dropdown: the monthly plans + Link Tree, with current prices. */
   function ensureAdminClientEmailPackages(els, preferredId) {
     if (!els.package || !window.PackagePricing) return;
-    var current = preferredId != null ? String(preferredId) : String(els.package.value || 'website');
-    var options = [{ value: '', label: 'No package (leave the price out)' }].concat(
-      window.PackagePricing.PACKAGES.map(function (p) {
+    var current = preferredId != null ? String(preferredId) : String(els.package.value || 'essential');
+    var options = [{ value: '', label: 'No plan (leave the price out)' }].concat(
+      window.PackagePricing.products().map(function (p) {
         return { value: p.id, label: window.PackagePricing.packageOptionLabel(p.id) };
       })
     );
@@ -14082,7 +13987,7 @@ window.addEventListener('load', function() {
     var pitch = getDemoPitch(demo);
     var companyName = isDemo ? nextRaw || 'your company' : 'your project';
     var siteUrl = displaySiteUrl(els.siteUrl && els.siteUrl.value);
-    // "our Multi-Page Package is <price>" (or the live offer wording).
+    // "our Monthly Website Plan is $79/mo with $0 down" (or a Link Tree offer's wording).
     var packageId = isDemo && els.package ? String(els.package.value || '') : '';
     var packageText = packageId && window.PackagePricing ? window.PackagePricing.packagePhrase(packageId) : '';
     return {
@@ -14105,7 +14010,7 @@ window.addEventListener('load', function() {
       agreedTime: agreedTime,
       agreedTimeBlock: agreedTimeBlock,
       package: packageText,
-      packageLine: packageText ? 'For reference, ' + packageText + ', with your first month of care included.' : ''
+      packageLine: packageText ? 'For reference, ' + packageText + '.' : ''
     };
   }
 
@@ -15541,7 +15446,9 @@ window.addEventListener('load', function() {
    * @property {string=} maintenancePaymentKey - invoice only; dedupe key for auto maintenance payment invoices
    * @property {string=} sourceMaintenanceId - invoice only; agencyMaintenance id that spawned this invoice
    * @property {string=} sourceProposalId - contract only; id of the accepted proposal it was generated from
-   * @property {'license'|'buyout'=} ipTransferMode - contract only; defaults to 'license'
+   * @property {'plan'|'license'|'buyout'=} ipTransferMode - contract only. 'plan' = monthly plan agreement (all new
+   *   contracts since 2026-12). 'license' / 'buyout' are the old package agreements: kept so contracts signed under
+   *   them still render exactly as signed. Missing = 'license' (contracts saved before this field existed).
    * @property {'onetime'|'deposit-final'|'deposit-milestone-final'|'custom'=} paymentScheduleType - contract only; defaults to 'deposit-milestone-final'
    * @property {{ label: string, percent: number }[]=} paymentStages - contract only; percentages of `total` per stage
    * @property {string=} paymentMethods - contract only; free text, e.g. "Bank transfer, credit/debit card"
@@ -15811,7 +15718,7 @@ window.addEventListener('load', function() {
     }
     if (type === 'contract') {
       var ipMode = String(doc.ipTransferMode || '').toLowerCase();
-      out.ipTransferMode = ipMode === 'buyout' ? 'buyout' : 'license';
+      out.ipTransferMode = ipMode === 'buyout' || ipMode === 'plan' ? ipMode : 'license';
       var scheduleType = String(doc.paymentScheduleType || '').toLowerCase();
       out.paymentScheduleType =
         ['onetime', 'deposit-final', 'deposit-milestone-final', 'custom'].indexOf(scheduleType) >= 0
@@ -19568,8 +19475,9 @@ window.addEventListener('load', function() {
   const businessDocAddonsList = document.getElementById('business-doc-addons-list');
   const businessDocAddAddonBtn = document.getElementById('business-doc-add-addon-btn');
 
-  /** "Add a setup package": inserts the package at its live price, keeping the
-   *  normal price as compareAt so the PDF can cross it out. */
+  /** "Add a one-time item" (Link Tree): inserts it at its live price, keeping the
+   *  normal price as compareAt so the PDF can cross it out. Monthly plans are
+   *  picked in the plan section, not here. */
   function initBusinessDocAddPackage() {
     var input = document.getElementById('business-doc-add-package');
     if (!input || input.dataset.bound || !window.PackagePricing) return;
@@ -19580,7 +19488,7 @@ window.addEventListener('load', function() {
         window.PackagePricing.PACKAGES.map(function (p) {
           return { value: p.id, label: window.PackagePricing.packageOptionLabel(p.id) };
         }),
-        { placeholder: 'Choose a package…', value: '' }
+        { placeholder: 'Choose an item…', value: '' }
       );
     }
     fill();
@@ -19594,8 +19502,8 @@ window.addEventListener('load', function() {
       businessDocAddonsList.appendChild(createAddonCardEl({
         name: PP.withPackageWord(p.name),
         description: offer
-          ? 'Limited-time offer' + (limit ? ' — ' + limit : '') + '. Normally ' + PP.regularLabel(p) + '. First month of care included.'
-          : 'Fixed-price setup package. First month of care included.',
+          ? 'Limited-time offer' + (limit ? ' — ' + limit : '') + '. Normally ' + PP.regularLabel(p) + '. One-time price.'
+          : 'One-time price.',
         priceOptions: [{ label: '', amount: PP.packagePrice(p.id) }],
         compareAt: offer ? p.price : 0
       }));
@@ -20659,7 +20567,7 @@ window.addEventListener('load', function() {
       businessDocMaintenancePickers.hidden = isProposal;
     }
     if (businessDocMaintenanceHint) {
-      // Proposals explain the care plan in the note card instead.
+      // Proposals explain the plans in the note card instead.
       businessDocMaintenanceHint.hidden = isProposal;
       businessDocMaintenanceHint.textContent = isProposal
         ? ''
@@ -20949,7 +20857,8 @@ window.addEventListener('load', function() {
     }
     fillBusinessDocAddonsUI(doc);
     if (businessDocIpModeInput) {
-      businessDocIpModeInput.value = String(doc.ipTransferMode || '').toLowerCase() === 'buyout' ? 'buyout' : 'license';
+      var ipModeFill = String(doc.ipTransferMode || '').toLowerCase();
+      businessDocIpModeInput.value = ipModeFill === 'buyout' || ipModeFill === 'plan' ? ipModeFill : 'license';
     }
     var scheduleType = ['onetime', 'deposit-final', 'deposit-milestone-final', 'custom'].indexOf(doc.paymentScheduleType) >= 0
       ? doc.paymentScheduleType
@@ -21110,7 +21019,7 @@ window.addEventListener('load', function() {
           theme: doc.theme || 'cwr',
           sourceProposalId: doc.id,
           priceBreakdown: doc.priceBreakdown || '',
-          ipTransferMode: 'license',
+          ipTransferMode: 'plan',
           createdAt: nowIso,
           updatedAt: nowIso
         });
@@ -21634,10 +21543,8 @@ window.addEventListener('load', function() {
         } else {
           delete doc.sourceProposalId;
         }
-        doc.ipTransferMode =
-          businessDocIpModeInput && String(businessDocIpModeInput.value || '').toLowerCase() === 'buyout'
-            ? 'buyout'
-            : 'license';
+        var ipModeSave = businessDocIpModeInput ? String(businessDocIpModeInput.value || '').toLowerCase() : '';
+        doc.ipTransferMode = ipModeSave === 'buyout' || ipModeSave === 'license' ? ipModeSave : 'plan';
         var scheduleTypeVal = businessDocPaymentScheduleTypeInput
           ? String(businessDocPaymentScheduleTypeInput.value || '').toLowerCase()
           : '';
@@ -23562,11 +23469,17 @@ window.addEventListener('load', function() {
 
   function buildPipelinePackageLine(lead) {
     var p = lead.packageId && window.PackagePricing ? window.PackagePricing.packageById(lead.packageId) : null;
-    if (!p) return '';
+    if (!p) {
+      // Leads from before the monthly plans keep their old package id (e.g. "growth").
+      return lead.packageId
+        ? '<p class="pipeline-card-touch pipeline-card-package">Old package · ' + escapeHtml(String(lead.packageId)) + '</p>'
+        : '';
+    }
     var price = lead.packageOfferPrice
       ? formatPipelineMoney(lead.packageOfferPrice) + ' offer' + (lead.offerClaimed ? ' · spot claimed' : '')
       : window.PackagePricing.regularLabel(p);
-    return '<p class="pipeline-card-touch pipeline-card-package">Package · ' + escapeHtml(p.name) + ' · ' + escapeHtml(price) + '</p>';
+    return '<p class="pipeline-card-touch pipeline-card-package">' + (p.monthly ? 'Plan' : 'Package') + ' · ' +
+      escapeHtml(p.name) + ' · ' + escapeHtml(price) + '</p>';
   }
 
   function buildPipelineDraftLine(lead) {
@@ -27763,7 +27676,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (pkgId) {
       var pkg = typeof window.PackagePricing !== 'undefined' && window.PackagePricing.packageById
         ? window.PackagePricing.packageById(pkgId) : null;
-      rows.push(['Package', (pkg && pkg.name) || pkgId]);
+      rows.push([pkg && pkg.monthly ? 'Plan' : 'Package', (pkg && pkg.name) || pkgId]);
     }
     var projectType = given(conv.projectType || conv.project_type);
     if (projectType) rows.push(['Project', projectType]);

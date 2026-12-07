@@ -43,7 +43,7 @@ const el = id => (store[id] ||= mkEl(id, id === 'outreach-preview' ? 'textarea' 
 ['outreach-composer', 'outreach-preview', 'outreach-steps', 'outreach-add-lead', 'outreach-ask', 'outreach-ask-text',
   'outreach-ask-actions', 'outreach-lead-status', 'outreach-var-name', 'outreach-var-company', 'outreach-var-phone',
   'outreach-var-email', 'outreach-var-city', 'outreach-var-demo', 'outreach-var-package', 'outreach-script-select'].forEach(el);
-store['outreach-var-package'].value = 'website';
+store['outreach-var-package'].value = 'essential';
 
 const seedSrc = fs.readFileSync('assets/js/outreach-scripts-seed.js', 'utf8');
 const sandbox = {
@@ -126,5 +126,5 @@ ok(p.status === 'promoted' && !!lead, 'prospect promoted and linked to a new lea
 ok(lead.prospectId === pid && lead.stage === 'lead' && lead.source === 'cold', 'lead links back to the prospect');
 ok(Object.keys(lead.history || {}).length === 3, 'lead history carries both texts + the reply');
 ok(lead.outreach && lead.outreach.text > 0, 'lead last-contacted carries over');
-ok(lead.packageId === 'website' && lead.value > 0, 'package from the composer lands on the lead');
+ok(lead.packageId === 'essential' && lead.value === 79 && lead.projectType === 'web', 'plan from the composer lands on the lead (monthly price)');
 ok(store['outreach-add-lead'].textContent === 'In Leads Pipeline' && store['outreach-add-lead'].disabled, 'button shows it is already in the pipeline');

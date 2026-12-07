@@ -12,7 +12,7 @@
   'use strict';
 
   var RTDB_PATH = 'agencyOutreachScripts';
-  var SEED_SRC = '/assets/js/outreach-scripts-seed.js?v=scripts-fix2-20261202';
+  var SEED_SRC = '/assets/js/outreach-scripts-seed.js?v=plans2-20261206';
   var STORE_KEY = 'cwrOutreachVars';
   // Last script used on this device, so the picker reopens on it (never empty).
   var LAST_SCRIPT_KEY = 'cwrOutreachLastScript';
@@ -31,7 +31,7 @@
     { token: '[Company]', field: 'company' },
     { token: '[City]', field: 'city' },
     { token: '[demo link]', field: 'demo' },
-    // "our Multi-Page Package is <price>" — or the live offer wording.
+    // "our Monthly Website Plan is $79/mo with $0 down" — or a Link Tree offer's wording.
     { token: '[package]', field: 'package' },
     // Whole paragraphs the composer writes from the Demo picker and the controls
     // under Package. Removed (with their blank line) when empty, so templates
@@ -44,7 +44,7 @@
 
   var BLOCK_TOKENS = TOKENS.filter(function (t) { return t.block; });
 
-  var DEFAULT_PACKAGE = 'website';
+  var DEFAULT_PACKAGE = 'essential';
   var LINK_TREE_EXAMPLE = 'rubenjimenez.dev/link-in-bio';
   var OFFER_LEADS = ['This month only', 'This week only', 'Limited-time offer', 'Launch special'];
   var CUSTOM_LEAD = '__custom';
@@ -361,27 +361,29 @@
   }
 
   /**
-   * "Multi-Page Package — <price>: 1–3 pages, … . First month of care included."
-   * With "Lead with the offer" on and an offer live:
-   * "This month only: our Multi-Page Package is <offer> (normally <price>) for
-   *  the next 3 clients. First month of care included."
+   * Plan: "Monthly Website Plan — $79/mo, $0 down: one branded page + owner admin, … ."
+   * Link Tree: "Link Tree — <price>: … ." With "Lead with the offer" on and an
+   * offer live: "This month only: our Link Tree is <offer> (normally <price>) …"
    */
   function packageLine() {
     var PP = global.PackagePricing;
     var p = PP && selectedPackageId() ? PP.packageById(selectedPackageId()) : null;
     if (!p) return '';
-    var lead = els.offerLead && els.offerLead.checked ? leadOffer() : null;
+    if (p.monthly) {
+      return p.name + ' — ' + PP.regularLabel(p) + ', $0 down' + (p.summary ? ': ' + p.summary : '') +
+        '. 12-month minimum, billing starts when the site goes live.';
+    }
+    var lead = els.offerLead && els.offerLead.checked && !p.monthly ? leadOffer() : null;
     if (lead) {
       var limit = PP.offerLimitText(lead, 'en');
       return offerLeadIn() + ': our ' + PP.withPackageWord(p.name) + ' is ' + money(lead.price) +
-        ' (normally ' + PP.regularLabel(p) + ')' + (limit ? ' ' + limit : '') +
-        '. First month of care included.';
+        ' (normally ' + PP.regularLabel(p) + ')' + (limit ? ' ' + limit : '') + '.';
     }
     var offer = selectedOffer();
     var price = offer ? money(offer.price) + ' (normally ' + PP.regularLabel(p) + ')' : PP.regularLabel(p);
     return p.summary
-      ? p.name + ' — ' + price + ': ' + p.summary + '. First month of care included.'
-      : p.name + ' — ' + price + ', with your first month of care included.';
+      ? p.name + ' — ' + price + ': ' + p.summary + '.'
+      : p.name + ' — ' + price + '.';
   }
 
   /** Off when unchecked, and when Link Tree is already the package being pitched. */
@@ -391,7 +393,7 @@
     var phrase = PP.packagePhrase('linktree');
     if (!phrase) return '';
     return 'Not ready for a full site? ' + phrase.charAt(0).toUpperCase() + phrase.slice(1) +
-      ', with your first month of care included. Example: ' + LINK_TREE_EXAMPLE;
+      '. Example: ' + LINK_TREE_EXAMPLE;
   }
 
   function templateHas(token) {
@@ -407,7 +409,9 @@
     els.pricingBlocks.hidden = !hasPackage && !hasLinkTree;
     var offer = hasPackage ? selectedOffer() : null;
     var leading = !!(hasPackage && els.offerLead && els.offerLead.checked);
-    if (els.offerWrap) els.offerWrap.hidden = !hasPackage || !selectedPackageId();
+    var pickedPlan = !!(selectedPackageId() && global.PackagePricing.planById && global.PackagePricing.planById(selectedPackageId()));
+    // Monthly plans have no offers: the price is the price.
+    if (els.offerWrap) els.offerWrap.hidden = !hasPackage || !selectedPackageId() || pickedPlan;
     if (els.offerLead) els.offerLead.disabled = false;
     if (els.offerHint) {
       els.offerHint.textContent = offer
@@ -506,8 +510,8 @@
   function renderPackageSelect() {
     if (!els.packageSelect || !global.PackagePricing) return;
     var current = selectedPackageId();
-    var options = [{ value: '', label: 'No package' }].concat(
-      global.PackagePricing.PACKAGES.map(function (p) {
+    var options = [{ value: '', label: 'No plan' }].concat(
+      global.PackagePricing.products().map(function (p) {
         return { value: p.id, label: global.PackagePricing.packageOptionLabel(p.id) };
       })
     );
@@ -535,7 +539,11 @@
       var el = k === 'phone' ? els.phone : els[k];
       if (el && v[k]) el.value = v[k];
     });
-    if (els.packageSelect && v.packageId != null) els.packageSelect.value = v.packageId;
+    // A saved retired package id (website, growth …) falls back to the default plan.
+    if (els.packageSelect && v.packageId != null) {
+      var knownId = v.packageId === '' || (global.PackagePricing && global.PackagePricing.packageById(v.packageId));
+      els.packageSelect.value = knownId ? v.packageId : DEFAULT_PACKAGE;
+    }
     if (els.offerLead) els.offerLead.checked = v.offerLead === true;
     if (els.offerLeadSelect && v.offerLeadIn) els.offerLeadSelect.value = v.offerLeadIn;
     if (els.offerLeadCustom && v.offerLeadCustom) els.offerLeadCustom.value = v.offerLeadCustom;

@@ -318,11 +318,13 @@
     return out;
   }
 
-  // ── What it costs: which 3 packages and which is Most popular ──
+  // ── What it costs: which 3 plans/items and which is Most popular ──
   // Stored at /agencyPricing/linktree = { packages: [id, id, id], popular: id | '' }.
 
-  var DEFAULT_PACKAGES = ['starter-page', 'website', 'starter'];
-  var DEFAULT_POPULAR = 'starter';
+  // The three monthly plans (care-pricing.js PLANS). Saved picks with retired
+  // package ids fail normalizeSettings and fall back to these.
+  var DEFAULT_PACKAGES = ['essential', 'standard', 'priority'];
+  var DEFAULT_POPULAR = 'essential';
 
   /** Three different known ids (else the defaults); popular must be one of them or ''. */
   function normalizeSettings(raw, knownIds) {

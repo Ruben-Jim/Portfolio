@@ -106,35 +106,31 @@ Primary: **local / service businesses** that need booking, crews, payments, admi
 
 ## 5. What CWR sells
 
-### 5.1 Build packages (public site)
+### 5.1 Monthly plans (public site, since 2026-12-06)
 
-Every package includes **1 month of the maintenance plan the customer picks** after launch unless otherwise agreed. Final scope is confirmed on a discovery call.
+The only build offer. **$0 down, no setup fee.** Billing starts on launch day. **12-month minimum** from launch, then month to month (cancel with 30 days' notice). Ending early: the rest of the first 12 months is still due. Ending before launch: nothing owed. Yearly billing gets the discount set in the admin Pricing tab (35% today).
 
-| Package | Platform | Price | Typical fit | Timeline (marketing) |
-|---------|----------|-------|-------------|----------------------|
-| **Multi-Page Package** | Website | $799 fixed | Marketing site only; customers on the web; no app, no admin | ~1–2 weeks |
-| **Website + App Package** | Website + App | $1,500 fixed | Same site + iOS/Android for the team (quotes/chat); customers stay on the web | ~2–3 weeks |
-| **Growth Package** | Website + App | $3,500 fixed (Most Popular) | ProCleaning-class template: customer site, crew app, full admin (Stripe, jobs, Tap to Pay) | 3–4 weeks |
-| **Business Platform** | Website + App | $6k – $12k (scoped) | Custom / larger ops beyond the fixed Growth template | After discovery |
-| **Studio Build** | Website + App | $15k – $40k (custom) | Full custom field-service ops platform | After discovery |
+| Plan | Platform | Monthly | Yearly (35%) | Typical fit | Live in |
+|------|----------|---------|--------------|-------------|---------|
+| **Monthly Website Plan** | Website | $79/mo | $617/yr | One branded page + owner admin (quotes, inbox, job list), self-edit, reviews, EN/ES | ~1 week |
+| **Standard Plan** | Website + App | $150/mo | $1,170/yr | 1–3 pages + iOS/Android for owner and team, monthly updates, new features on request | ~2–3 weeks |
+| **Priority Plan** | Website + App | $300/mo | $2,340/yr | Everything in Standard + weekly updates, a major update every 6 months, fastest replies | ~2–3 weeks |
 
-Every build package includes a **branded Link Tree** (Instagram / TikTok bio link page) pointing into the product. **Customers use the website.** Native iOS/Android is the **staff app** (owner/crew), not a customer storefront app. Multi-Page Package is site-only.
+Hosting, updates, maintenance and support are in the monthly price. **Customers use the website.** Native iOS/Android is the **staff app** (owner/crew), not a customer storefront app.
 
-**Home price line:** Packages from **$799** · Maintenance from about **$44/mo** (annual Essential Care).
+| Plan | Hours · sessions | Normal reply | If site/app is down |
+|------|------------------|--------------|---------------------|
+| Website | 2 hrs · 1 work session | 5 business days | 1 business day, weekdays only |
+| Standard | 6 hrs · 2 work sessions | 2 business days | 4 hours, evenings/weekends included |
+| Priority | 10 hrs · 3 work sessions | 3 business hours | 2 hours, evenings/weekends, ahead of Standard |
 
-### 5.2 Typical package themes
+Weekdays **10am–6pm Pacific**. US federal holidays pause the weekday clock. Store accounts: **CodeWithRuben**; app named for the client. Payments: client Stripe only. **Intake:** portal preferred; email and text also start the reply clock.
 
-**Multi-Page Package** — Branded marketing site (home, services, work, contact), quote/booking forms, gallery/reviews, chat, click-to-call/text, bilingual EN/ES, SEO/analytics, launch + hosting, Link Tree. No app, no admin.
+> The public Services & Pricing page, the portal plan picker and the proposal/contract cards share this catalog (`care-pricing.js`). Internal tracker defaults: hours 2 / 6 / 10 and SLA hours 120 / 72 / 24.
 
-**Website + App Package** — Same customer website plus iOS/Android for you and the team. Quotes and chat. Not the full jobs/payments admin. Store setup, SEO, hosting, Link Tree.
+Retired 2026-12-06: the fixed-price packages (Starter, Multi-Page, Website + App, Growth, Business Platform, Studio Build) and separate care plans. Older signed contracts keep their own terms.
 
-**Growth (Website + App)** — The live template (ProCleaning-class): customer site (Home, Services, Work, Reviews, Contact), staff iOS/Android, admin for leads/jobs/calendar/customers/inbox, Stripe (tips, tax, subscriptions), PDFs, crew hours, before/after approval, reminders, Tap to Pay, store setup, Link Tree. GHL and similar integrations are not promised on this card — they stay in scoped Field Ops / Studio.
-
-**Business Platform (Website + App)** — Shared web + iOS + Android app, staff roles, Stripe, job scheduling/history, admin for quotes/bookings/customers, branded Link Tree.
-
-**Studio Build (Website + App)** — Field team management (clock in/out), quote → estimate → job → invoice, PDFs, recurring billing, live chat + inbox, portfolio workflow, multi-location / tax / tips / promos / iCal-class ops, branded Link Tree.
-
-### 5.2b Standalone Link Tree
+### 5.2 Standalone Link Tree
 
 | | |
 |--|--|
@@ -145,33 +141,19 @@ Every build package includes a **branded Link Tree** (Instagram / TikTok bio lin
 | Timeline | ~3–5 days · one revision round · hosting setup help |
 | Template | `assets/templates/client-linktree/` |
 
-### 5.3 Maintenance plans (public site)
+### 5.3 Ownership
 
-After the included first month (whichever plan they pick):
+On a plan, CWR **owns and hosts** the site/app and the client has a **license to use** it while the plan is paid. The client owns their domain and the content they provide.
 
-| Plan | Monthly | Annual | Hours · sessions | Normal reply | If site/app is down |
-|------|---------|--------|------------------|--------------|---------------------|
-| **Essential Care** | $79/mo | $522/yr (~$44/mo) | 2 hrs · 1 work session | 5 business days | 1 business day, weekdays only |
-| **Standard Care** (recommended) | $150/mo | $990/yr (~$83/mo) | 6 hrs · 2 work sessions | 2 business days | 4 hours, evenings/weekends included |
-| **Priority Care** | $300/mo | $1,980/yr (~$165/mo) | 10 hrs · 3 work sessions | 3 business hours | 2 hours, evenings/weekends, ahead of Standard |
-
-**Also on Standard / Priority:** separate content cadence (monthly / weekly), small features in hours, modest add-ons (quarterly / monthly), large add-ons (yearly / every 6 months). Essential quotes new features and add-ons. Weekdays **10am–6pm Pacific**. US federal holidays pause the weekday clock. Store accounts: **CodeWithRuben**; app named for the client; listings transfer on buyout. Payments: client Stripe only.
-
-**Intake:** portal preferred; email and text also start the reply clock.
-
-> Public Services & Pricing, portal catalog, and proposal/contract cards share this catalog. Internal tracker defaults: hours 2 / 6 / 10 and SLA hours 120 / 72 / 24.
-
-### 5.4 Ownership upgrade (buyout)
+### 5.4 Buyout
 
 | | |
 |--|--|
-| Offer | Ownership Upgrade (Buyout) |
-| Price range | **$8,000 – $15,000** one-time (scope-based) |
+| Offer | Buying the site outright |
+| Price | **TODO: set by Ruben** (one-time, separate written agreement) |
 | Intent | Full transfer of site, app, code, store listings, and accounts |
 
-**Default without buyout:** Setup package + monthly care plan (Essential / Standard / Priority) is a **license to use**. CWR owns the product, hosting, and store accounts. First month of the chosen care plan is included with the package.
-
-**After buyout (hard stop):** Code, files, listings, and logins transfer to the client or their developer. CWR **stops** hosting, maintenance, and support. No ongoing CWR care plan after handoff.
+**After buyout (hard stop):** Code, files, listings, and logins transfer to the client or their developer. CWR **stops** hosting, maintenance, and support.
 
 ### 5.5 À la carte / modules (examples)
 
@@ -197,7 +179,7 @@ Broader “What we build” catalog also covers booking apps, dashboards, quotes
 - Crew / job ops  
 - Client messaging / inbox  
 - Bilingual experiences  
-- Hosting + care plans  
+- Hosting + support (in the monthly plan)  
 
 **Public tech labels:** React Native, Firebase, Node.js, Expo, JavaScript — web + iOS + Android.
 
@@ -230,7 +212,7 @@ Broader “What we build” catalog also covers booking apps, dashboards, quotes
 - Deposit non-refundable if client ends early; completed milestone work handled pro-rata  
 - Electronic signature via **CWR Client Portal** before work begins  
 - Governing law: **California**; venue **Fresno County** courts  
-- **14-day** post-launch defect warranty; then as-is unless a care plan is active  
+- **14-day** post-launch defect warranty; then covered by the active monthly plan  
 - Liability capped at fees paid; no indirect/consequential damages  
 - Change orders billed at CWR’s standard change-order rate (**amount To confirm**)  
 
@@ -291,7 +273,7 @@ The portfolio site is also the studio’s back office:
 | Tagline | Web & Mobile Dev Studio |
 | Hero | Run your business from your phone |
 | Proof | Fresno-based studio · Web + iOS + Android · Real-time admin dashboards |
-| Price anchor | From $799 · care from ~$44/mo annual |
+| Price anchor | Monthly plans from $79/mo, $0 down |
 | Ownership default | License + monthly care; studio owns until buyout, then CWR services end |
 | Differentiator | Local founder builds it — no offshore handoff |
 
