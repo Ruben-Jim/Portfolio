@@ -2635,6 +2635,7 @@
       portalBookingCtrl = window.CwrBooking.createController({
         source: 'schedule',
         allowHireMeInquiry: false,
+        pickType: true, // clients in the portal still choose the kind of call
         // The sheet controls visibility, so the controller must not also try
         // to reveal itself on load.
         autoOpen: false,

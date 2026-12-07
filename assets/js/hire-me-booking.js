@@ -231,8 +231,19 @@
    * @param {HTMLInputElement|null} [cfg.nameInput]
    * @param {HTMLInputElement|null} [cfg.emailInput]
    */
+  // Public bookings (Hire Me, /schedule) don't choose a call type: they book a plain call
+  // and Ruben decides what kind of meeting it is. Admin invite links (?type=…) still lock
+  // to their type, and surfaces that pass cfg.pickType: true (client portal) keep the picker.
+  var PUBLIC_CALL = { id: 'call', label: 'Call', durationMin: 30 };
+
+  function callPhrase(label) {
+    var l = String(label || '').trim();
+    return (!l || l === PUBLIC_CALL.label) ? 'a call' : l;
+  }
+
   function createBookingController(cfg) {
     if (!cfg || !cfg.bookingStep || !cfg.typesContainer || !cfg.confirmBtn) return null;
+    var pickType = !!cfg.pickType;
 
     var state = {
       loaded: false,
@@ -299,8 +310,10 @@
       } else {
         if (summaryText) summaryText.textContent = '';
         if (titleEl) titleEl.textContent = 'Pick a time to talk';
-        if (leadEl) leadEl.textContent = 'Choose a call type and slot below. Confirmation goes to the email you enter.';
-        if (cfg.changeTypeBtn) cfg.changeTypeBtn.hidden = false;
+        if (leadEl) leadEl.textContent = pickType
+          ? 'Choose a call type and slot below. Confirmation goes to the email you enter.'
+          : 'Pick a day and time below. Confirmation goes to the email you enter.';
+        if (cfg.changeTypeBtn) cfg.changeTypeBtn.hidden = !pickType;
       }
     }
 
@@ -467,7 +480,7 @@
     }
 
     function showTypeStep() {
-      if (state.inviteLocked) return;
+      if (state.inviteLocked || !pickType) return;
       state.callTypeId = null;
       state.selectedCallType = null;
       state.selectedSlot = null;
@@ -495,6 +508,9 @@
         if (cfg.selectedTypeWrap) cfg.selectedTypeWrap.hidden = true;
         if (cfg.changeTypeBtn) cfg.changeTypeBtn.hidden = true;
         setInviteLockedUi(true, ct);
+      } else if (!pickType) {
+        if (cfg.selectedTypeWrap) cfg.selectedTypeWrap.hidden = true;
+        if (cfg.changeTypeBtn) cfg.changeTypeBtn.hidden = true;
       } else {
         if (cfg.selectedTypeLabelEl) {
           cfg.selectedTypeLabelEl.textContent = ct.label + ' · ' + (Number(ct.durationMin) || 30) + ' min';
@@ -717,7 +733,7 @@
       if (cfg.pickerWrap) cfg.pickerWrap.hidden = true;
       if (cfg.confirmedWrap) cfg.confirmedWrap.hidden = false;
       if (cfg.confirmedText) {
-        cfg.confirmedText.textContent = 'You’re set for ' + ct.label + ' on ' + formatSlotFull(slot.start) + '.' +
+        cfg.confirmedText.textContent = 'You’re set for ' + callPhrase(ct.label) + ' on ' + formatSlotFull(slot.start) + '.' +
           (emailFailed
             ? ' I couldn’t send a confirmation email just now, but you’re on the calendar — I’ll follow up directly.'
             : ' A confirmation is on its way to ' + lead.email + '.');
@@ -746,7 +762,7 @@
       if (cfg.pickerWrap) cfg.pickerWrap.hidden = true;
       if (cfg.confirmedWrap) cfg.confirmedWrap.hidden = false;
       if (cfg.confirmedText) {
-        cfg.confirmedText.textContent = 'You’re set for ' + saved.callTypeLabel + ' on ' +
+        cfg.confirmedText.textContent = 'You’re set for ' + callPhrase(saved.callTypeLabel) + ' on ' +
           formatSlotFull(new Date(saved.startISO)) + '. A confirmation was sent to ' + saved.email + '.';
       }
       state.loaded = true;
@@ -805,6 +821,10 @@
         if (lockInvite) {
           setInviteLockedUi(true, preCt);
           selectCallType(preCt, { lockInvite: true });
+        } else if (!pickType) {
+          setInviteLockedUi(false, null);
+          cfg.typesContainer.hidden = true;
+          selectCallType(preCt || PUBLIC_CALL);
         } else {
           setInviteLockedUi(false, null);
           renderCallTypes(availability);
