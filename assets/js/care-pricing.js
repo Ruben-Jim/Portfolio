@@ -132,6 +132,8 @@
       yearly_pct: pctLabel(e.pct),
       // Month-to-month prices (Services FAQ).
       ess_mo: money(e.monthly), std_mo: money(s.monthly), pri_mo: money(p.monthly),
+      // Twelve months at the monthly price (monthly plans: "save $331 vs $948").
+      ess_full: money(e.monthly * 12), std_full: money(s.monthly * 12), pri_full: money(p.monthly * 12),
       ess_annual: money(e.annual), ess_permo: money(e.perMonth), ess_save: money(e.save),
       std_annual: money(s.annual), std_permo: money(s.perMonth), std_save: money(s.save),
       pri_annual: money(p.annual), pri_permo: money(p.perMonth), pri_save: money(p.save),
@@ -153,12 +155,16 @@
     window.CWR_I18N_VARS = Object.assign({}, window.CWR_I18N_VARS || {}, i18nVars());
   }
 
-  /** Services page: the yearly price figures and the promo line. */
+  /** Services page: the monthly and yearly price figures and the promo line. */
   function applyToServicesPage() {
     if (typeof document === 'undefined') return;
     document.querySelectorAll('[data-care-annual]').forEach(function (el) {
       var q = quote(el.getAttribute('data-care-annual'));
       el.innerHTML = money(q.annual) + '<span class="enterprise-price-period">/yr</span>';
+    });
+    document.querySelectorAll('[data-care-monthly]').forEach(function (el) {
+      var q = quote(el.getAttribute('data-care-monthly'));
+      el.innerHTML = money(q.monthly) + '<span class="enterprise-price-period">/mo</span>';
     });
     document.querySelectorAll('[data-care-promo]').forEach(function (el) {
       el.hidden = !config.promo.enabled;
