@@ -1,0 +1,182 @@
+/* Los Hijos Del Valle: link page preview (CodeWithRuben).
+   One gold, one dark surface, one border. Serif only for names and headings. */
+:root{
+  --bg:#0b0a08;--card:#14120e;--card2:#1b1813;--line:#2a251c;--line2:#3a3224;
+  --text:#f2ece0;--muted:#9d937f;--faint:#6d6555;
+  --gold:#d2a24c;--gold-hi:#e7c27a;--on-gold:#191207;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.45 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:460px;margin:0 auto;min-height:100dvh;position:relative;overflow:hidden}
+/* Background: their valley at sunset, fixed behind the whole page and darkened so text stays readable. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,10,8,.78) 0%,rgba(11,10,8,.9) 45%,rgba(11,10,8,.72) 100%),url('/img/bg-valley.jpg') center 70%/cover no-repeat,var(--bg)}
+
+/* top row: status pill left, share + language right */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 0}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--text);font-weight:600;font-size:12px}
+.badge i{width:7px;height:7px;border-radius:50%;background:#4fbf7d}
+.top-r{display:flex;align-items:center;gap:8px}
+.ibtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--text);display:inline-flex;align-items:center;justify-content:center}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:2px}
+.lang button{border:0;background:none;color:var(--muted);font-weight:600;font-size:12px;padding:6px 9px;border-radius:8px}
+.lang button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+
+/* intro: logo, name, icon rows */
+.intro{text-align:center;padding:20px 16px 0}
+.logo{width:112px;height:112px;margin:0 auto;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.name{margin:14px 0 2px;font:700 24px/1.15 Cinzel,serif;letter-spacing:.01em;color:var(--text)}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.icons{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.icons.music{margin-top:10px}
+.icons a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line2);color:var(--text);transition:border-color .15s,color .15s}
+.icons a:hover{border-color:var(--gold);color:var(--gold-hi)}
+.icons svg{width:20px;height:20px}
+.icons.music a{background:transparent}
+
+/* booking: full-width bar pinned to the bottom of the screen */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:#12100c;border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.sticky-in{max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.st{min-width:0}
+.st b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.st small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.st-btn{flex:none;padding:10px 18px;border-radius:8px;background:var(--gold);color:var(--on-gold);font-weight:600;font-size:14px}
+.st-btn:hover{background:var(--gold-hi)}
+.wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body{background:var(--bg)}
+
+/* booking button (booking page submit) */
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 16px 0;padding:13px 14px 13px 18px;border-radius:var(--r);background:var(--gold);color:var(--on-gold);border:0;text-align:left;transition:background .15s}
+.cta:hover{background:var(--gold-hi)}
+.cta-t b{display:block;font-size:15px;font-weight:700}
+.cta-t small{display:block;font-size:12px;font-weight:500;opacity:.72;margin-top:1px}
+.cta-a{width:34px;height:34px;border-radius:50%;background:rgba(25,18,7,.12);display:flex;align-items:center;justify-content:center;flex:none}
+.cta.center{justify-content:center;font-weight:700;font-size:15px;padding:14px}
+
+.spot{margin:12px 16px 0;border-radius:12px;overflow:hidden;background:#121212;height:80px}
+.spot iframe{display:block;width:100%;height:80px;border:0}
+
+/* sections */
+.sec{margin:34px 16px 0}
+.sec h2{margin:0 0 12px;font:700 19px/1.2 Cinzel,serif;color:var(--text);letter-spacing:.01em}
+
+/* next show */
+.show{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line2)}
+.example{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:500}
+.example svg{flex:none;color:var(--gold)}
+.show-top{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px}
+.show-top .past img{width:96px;height:128px;aspect-ratio:auto;border-radius:8px}
+.show-kind{font-size:12px;font-weight:600;color:var(--gold)}
+.show-name{margin:3px 0 6px;font:700 19px/1.15 Cinzel,serif;color:var(--text)}
+.show-when{font-size:13px;font-weight:600}
+.show-where{font-size:13px;color:var(--muted);margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--card2);border:1px solid var(--line2);color:var(--text)}
+.guests{margin-top:6px;font-size:12px;color:var(--muted)}
+
+/* public countdown: one strip */
+.cd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 14px 12px;padding:11px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.cd-l{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted)}
+.cd-l svg{color:var(--gold)}
+.cd-v{display:inline-flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums}
+.cd-v b{font:600 20px/1 Inter,sans-serif;color:var(--text);letter-spacing:-.01em}
+.cd-v i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);margin:0 7px 0 2px}
+.cd-v i:last-child{margin-right:0}
+
+.mapbox{position:relative;margin:0 14px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+#map{height:210px;background:#0d0b08}
+#map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(1) brightness(.72) contrast(1.1) sepia(.3)}
+#map .leaflet-control-attribution{background:rgba(11,10,8,.75);color:#7d735f;font-size:9px}
+#map .leaflet-control-attribution a{color:#b9ad95}
+.pin{background:none;border:0}
+.pin div{width:30px;height:30px;transform:translate(-50%,-100%);display:flex;align-items:center;justify-content:center}
+.pin svg{filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));animation:drop .45s ease-out}
+@keyframes drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+
+/* private: the map is the countdown */
+.lock{position:absolute;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px;
+  background:rgba(11,10,8,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:opacity .5s}
+.lock.gone{opacity:0;pointer-events:none}
+.lock svg{color:var(--gold);margin-bottom:4px}
+.lock p{margin:0;font-weight:600;font-size:13px;color:var(--muted)}
+.lock .t{margin:2px 0;font:600 34px/1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
+.lock small{color:var(--muted);font-size:12px}
+.reveal{display:none;margin:10px 14px 0;padding:9px 12px;border-radius:10px;background:rgba(79,191,125,.08);border:1px solid rgba(79,191,125,.3);color:#a6dcb9;font-size:13px}
+.reveal.on{display:block}
+.show-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--text);font-weight:600;font-size:13px}
+.btn.gold{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.mode-inline{display:none;margin:12px 14px 0;border:1px solid var(--line2);border-radius:10px;padding:2px;background:var(--card2)}
+.mode-inline.on{display:flex}
+.mode-inline button{flex:1;border:0;background:none;color:var(--muted);font-weight:600;font-size:12px;padding:7px;border-radius:8px}
+.mode-inline button.on{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* Public / Private switch, sitting in the CWR preview bar's single row */
+.lhv-seg{flex:none;display:inline-flex;padding:2px;border-radius:999px;background:#1b1a18;border:1px solid #2b2a27}
+.lhv-seg button{border:0;background:none;color:#a8a49b;font:600 11px/1 Inter,system-ui,sans-serif;padding:5px 9px;border-radius:999px}
+.lhv-seg button.on{background:#2b2a27;color:hsl(45,54%,58%)}
+
+/* past shows */
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.past{flex:0 0 44%;scroll-snap-align:start;border:0;padding:0;background:none;text-align:left}
+.past img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line)}
+.past b{display:block;margin-top:8px;font-size:13px;font-weight:600;line-height:1.25}
+.past span{display:block;font-size:12px;color:var(--muted)}
+
+/* live videos (YouTube, played in place) */
+.player{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;border:0;padding:0;background:none;text-align:left}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
+.poster .play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(11,10,8,.72);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.poster .play svg{fill:#fff;margin-left:3px}
+.poster .cap{position:absolute;z-index:1;left:14px;right:14px;bottom:11px}
+.poster .cap b{display:block;font-size:15px;font-weight:600}
+.poster .cap small{font-size:12px;color:#cfc8ba}
+.vrail{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 4px;scroll-padding-inline:16px;scrollbar-width:none}
+.vrail::-webkit-scrollbar{display:none}
+.vthumb{flex:0 0 38%;border:0;padding:0;background:none;text-align:left}
+.vthumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;opacity:.7;transition:opacity .15s}
+.vthumb.on img,.vthumb:hover img{opacity:1}
+.vthumb.on img{box-shadow:0 0 0 2px var(--gold)}
+.vthumb span{display:block;margin-top:6px;font-size:12px;line-height:1.25;color:var(--muted)}
+.vthumb.on span{color:var(--text)}
+.more{display:inline-flex;margin-top:12px;font-size:13px;font-weight:600;color:var(--gold-hi)}
+
+.foot{text-align:center;padding:40px 16px 36px;color:var(--faint);font-size:11px}
+.foot img{width:96px;margin:0 auto 10px;border-radius:8px;opacity:.85}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:88dvh;border-radius:10px}
+.lb button{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid #444;background:#111;color:#fff;font-size:20px}
+
+/* booking page */
+.form{display:flex;flex-direction:column;gap:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:16px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.types label{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 6px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:13px;font-weight:600;color:var(--text);margin:0;cursor:pointer;text-align:center;line-height:1.2}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types input:checked+label{border-color:var(--gold);color:var(--gold-hi);background:var(--card2)}
+.types input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.done{display:none;text-align:center;padding:26px 18px;border-radius:var(--r);border:1px solid var(--line2);background:var(--card)}
+.done.on{display:block}
+.done h3{margin:10px 0 6px;font:700 21px/1.2 Cinzel,serif}
+.done p{margin:0 0 12px;color:var(--muted)}
+.note{margin-top:12px;padding:12px;border-radius:10px;background:var(--card2);border:1px dashed var(--line2);color:var(--muted);font-size:13px}

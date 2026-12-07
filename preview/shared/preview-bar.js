@@ -1,7 +1,7 @@
 /* CodeWithRuben preview bar.
    Each preview page sets <body data-preview-client="Business Name">.
    The bar says who the preview is for and links to the booking page.
-   Dismissing it hides it for this browser tab only (sessionStorage). */
+   Dismissing it hides it until the page is reloaded: every visit and refresh shows it again. */
 (function () {
   // ── Open tracking: tells Ruben (admin push + Prospects card) when a prospect
   // opens their preview at https://<slug>.rubenjimenez.dev. functions/preview-opens.js
@@ -29,9 +29,7 @@
     } catch (e) { /* old browsers */ }
   })();
 
-  var KEY = 'cwr-preview-bar-hidden';
   var client = (document.body && document.body.getAttribute('data-preview-client')) || '';
-  try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) { /* storage blocked: show the bar */ }
 
   var bar = document.createElement('div');
   bar.className = 'cwr-pbar';
@@ -43,11 +41,12 @@
   long.textContent = 'Website preview' + (client ? ' for ' + client : '') + ' · built by ';
   var short = document.createElement('span');
   short.className = 'cwr-pbar-short';
-  short.textContent = 'Website preview · ';
+  short.textContent = 'Preview · ';
+  text.className = 'cwr-pbar-label';
   text.appendChild(long);
   text.appendChild(short);
   var brand = document.createElement('b');
-  brand.textContent = 'CodeWithRuben';
+  brand.innerHTML = '<span class="cwr-pbar-long">CodeWithRuben</span><span class="cwr-pbar-short">CWR</span>';
   text.appendChild(brand);
 
   var cta = document.createElement('a');
@@ -66,7 +65,6 @@
   close.textContent = '×';
   close.addEventListener('click', function () {
     bar.remove();
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
   });
 
   var top = document.createElement('div');

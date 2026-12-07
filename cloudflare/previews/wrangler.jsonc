@@ -23,6 +23,10 @@
       "custom_domain": true
     },
     {
+      "pattern": "loshijosdelvalle.rubenjimenez.dev",
+      "custom_domain": true
+    },
+    {
       "pattern": "thank-you-hibachi.rubenjimenez.dev",
       "custom_domain": true
     }

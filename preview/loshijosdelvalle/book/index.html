@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070605">
+<title>Contrata a Los Hijos Del Valle (preview)</title>
+<meta name="description" content="Pide fecha para tu boda, XV años, fiesta o baile con Los Hijos Del Valle. Preview por CodeWithRuben.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loshijosdelvalle.rubenjimenez.dev/book/">
+<meta property="og:title" content="Contrata a Los Hijos Del Valle">
+<meta property="og:description" content="Pide fecha para tu boda, XV años, fiesta o baile.">
+<meta property="og:image" content="https://loshijosdelvalle.rubenjimenez.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loshijosdelvalle.rubenjimenez.dev/og.jpg">
+<link rel="icon" href="/img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/preview-bar.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body data-preview-client="Los Hijos Del Valle">
+<div class="wrap">
+
+<div class="top">
+  <a class="back" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-en="Back">Regresar</span></a>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" class="on">ES</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</div>
+
+<header class="intro">
+  <img class="logo" src="/img/portrait.jpg" alt="Los Hijos Del Valle" width="88" height="88" style="width:88px;height:88px">
+  <h1 class="name" data-en="Book us for your event">Contrátanos para tu evento</h1>
+  <p class="sub" data-en="Tell us the date and city. We answer the same day.">Dinos la fecha y la ciudad. Te contestamos el mismo día.</p>
+</header>
+
+<section class="sec">
+  <form class="form" id="bookForm" novalidate>
+    <div class="field">
+      <label data-en="Type of event">Tipo de evento</label>
+      <div class="types">
+        <input type="radio" name="type" id="t1" value="Boda" checked><label for="t1"><span data-en="Wedding">Boda</span></label>
+        <input type="radio" name="type" id="t2" value="XV años"><label for="t2"><span data-en="Quinceañera">XV años</span></label>
+        <input type="radio" name="type" id="t3" value="Cumpleaños"><label for="t3"><span data-en="Birthday">Cumpleaños</span></label>
+        <input type="radio" name="type" id="t4" value="Bautizo"><label for="t4"><span data-en="Baptism">Bautizo</span></label>
+        <input type="radio" name="type" id="t5" value="Fiesta privada"><label for="t5"><span data-en="Private party">Fiesta privada</span></label>
+        <input type="radio" name="type" id="t6" value="Baile / promotor"><label for="t6"><span data-en="Dance / promoter">Baile / promotor</span></label>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="date" data-en="Date">Fecha</label><input id="date" type="date" required></div>
+      <div class="field"><label for="guests" data-en="Guests">Invitados</label><input id="guests" type="number" inputmode="numeric" min="1" placeholder="150"></div>
+    </div>
+    <div class="field"><label for="city" data-en="City">Ciudad</label><input id="city" type="text" autocomplete="address-level2" placeholder="Fresno, CA" required></div>
+    <div class="row2">
+      <div class="field"><label for="name" data-en="Your name">Tu nombre</label><input id="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="phone" data-en="Phone">Teléfono</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(559) 555-0123" required></div>
+    </div>
+    <div class="field"><label for="msg" data-en="Anything else? (optional)">¿Algo más? (opcional)</label><textarea id="msg" rows="3" placeholder="Horas, canciones, lugar…" data-en-ph="Hours, songs, venue…"></textarea></div>
+    <button type="submit" class="cta center" style="margin:4px 0 0;width:100%"><span data-en="Request my date">Pedir mi fecha</span></button>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#d9ae55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>
+    <h3 class="title" data-en="Request sent!">¡Solicitud enviada!</h3>
+    <p id="doneLine"></p>
+    <div class="note" data-en="Preview: on your real page this goes straight to your phone (text + email), with the date, city and their number ready to call back.">Preview: en tu página real, esto te llega directo al teléfono (texto + correo), con la fecha, la ciudad y su número listo para regresar la llamada.</div>
+    <a class="btn" href="/" style="margin-top:14px"><span data-en="Back to the link page">Regresar a la página</span></a>
+  </div>
+</section>
+<footer class="foot">© Los Hijos Del Valle</footer>
+</div>
+
+<script src="/shared/preview-bar.js"></script>
+<script src="/app.js"></script>
+<script>
+(function () {
+  var f = document.getElementById('bookForm'), done = document.getElementById('done');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = ['date', 'city', 'name', 'phone'].filter(function (id) {
+      var el = document.getElementById(id); var bad = !el.value.trim(); el.style.borderColor = bad ? '#e05a4f' : ''; return bad;
+    });
+    if (missing.length) { document.getElementById(missing[0]).focus(); return; }
+    var en = document.documentElement.lang === 'en';
+    var type = f.querySelector('input[name=type]:checked');
+    var typeLabel = type.nextElementSibling.lastElementChild.textContent;
+    var d = new Date(document.getElementById('date').value + 'T12:00:00');
+    var when = isNaN(d) ? '' : d.toLocaleDateString(en ? 'en-US' : 'es-MX', { weekday: 'long', month: 'long', day: 'numeric' });
+    var city = document.getElementById('city').value.trim();
+    document.getElementById('doneLine').textContent = en
+      ? typeLabel + ' · ' + when + ' · ' + city + '. We’ll call you back today.'
+      : typeLabel + ' · ' + when + ' · ' + city + '. Te llamamos hoy mismo.';
+    f.hidden = true; done.classList.add('on');
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+</script>
+</body>
+</html>

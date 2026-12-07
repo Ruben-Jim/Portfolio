@@ -1,28 +1,24 @@
-/* CodeWithRuben preview bar: shown on every /preview/<slug>/ page.
-   Uses CWR brand colors so it reads as "built by CWR", not part of the client's site. */
-.cwr-pbar{position:relative;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:8px;padding:9px 44px 9px 16px;background:#111110;border-bottom:1px solid #2b2a27;color:#e9e6df;font:500 13px/1.4 Inter,system-ui,-apple-system,sans-serif;text-align:center}
+/* CodeWithRuben preview bar: one slim row on every preview subdomain.
+   CWR colors so it reads as "built by CWR", not part of the client's site.
+   A preview page can add its own controls to .cwr-pbar-top (between the label and Book a call). */
+.cwr-pbar{position:relative;z-index:9999;display:flex;flex-direction:column;gap:6px;padding:6px 12px;background:#111110;border-bottom:1px solid #2b2a27;color:#e9e6df;font:500 12px/1.3 Inter,system-ui,-apple-system,sans-serif}
 .cwr-pbar b{color:hsl(45,54%,58%);font-weight:700}
-.cwr-pbar a.cwr-pbar-cta{display:inline-flex;align-items:center;gap:6px;background:hsl(45,54%,58%);color:#111110;padding:6px 12px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
+.cwr-pbar-top{display:flex;align-items:center;gap:8px;width:100%;max-width:960px;margin:0 auto}
+.cwr-pbar-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cwr-pbar a.cwr-pbar-cta{flex:none;display:inline-flex;align-items:center;background:hsl(45,54%,58%);color:#111110;padding:5px 10px;border-radius:999px;font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap}
 .cwr-pbar a.cwr-pbar-cta:hover{filter:brightness(1.08);color:#111110}
-.cwr-pbar button.cwr-pbar-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#a8a49b;font-size:18px;line-height:1;cursor:pointer}
+.cwr-pbar button.cwr-pbar-x{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:#a8a49b;font-size:16px;line-height:1;cursor:pointer;padding:0}
 .cwr-pbar button.cwr-pbar-x:hover{background:#22211e;color:#fff}
 .cwr-pbar-short{display:none}
-.cwr-pbar-top{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.cwr-pbar-tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.cwr-pbar-tabs{display:flex;justify-content:center;gap:4px;overflow-x:auto;width:100%;max-width:960px;margin:0 auto;scrollbar-width:none}
 .cwr-pbar-tabs::-webkit-scrollbar{display:none}
-.cwr-pbar-tabs a{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;color:#cfcbc2;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid #2b2a27;font-weight:600;font-size:12px;white-space:nowrap}
+.cwr-pbar-tabs a{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;color:#cfcbc2;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid #2b2a27;font-weight:600;font-size:12px;white-space:nowrap}
 .cwr-pbar-tabs a:hover{color:#fff;border-color:#4a4843}
 .cwr-pbar-tabs a.on{background:#2b2a27;color:hsl(45,54%,58%);border-color:hsl(45,54%,58%)}
-/* Phones: one tidy row (label · Book a call · ×), then the page tabs as a segmented control. */
+.cwr-pbar-tabs a svg{flex:none;opacity:.85;width:12px;height:12px}
 @media (max-width:560px){
-.cwr-pbar{align-items:stretch;gap:8px;padding:8px 10px 10px;font-size:12px;text-align:left}
+.cwr-pbar{padding:6px 8px 6px 10px}
 .cwr-pbar-long{display:none}.cwr-pbar-short{display:inline}
-.cwr-pbar-top{flex-wrap:nowrap;justify-content:flex-start;gap:8px;width:100%}
-.cwr-pbar-top>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
-.cwr-pbar a.cwr-pbar-cta{padding:7px 12px;font-size:12px}
-.cwr-pbar button.cwr-pbar-x{position:static;transform:none;flex:none;width:30px;height:30px;font-size:17px}
-.cwr-pbar-tabs{width:100%;gap:2px;padding:3px;background:#1b1a18;border:1px solid #2b2a27;border-radius:999px;box-sizing:border-box}
-.cwr-pbar-tabs a{flex:1 0 auto;text-align:center;border:0;padding:7px 10px}
-.cwr-pbar-tabs a.on{background:#2b2a27;border:0;box-shadow:inset 0 0 0 1px hsl(45,54%,58%)}
+.cwr-pbar-tabs{justify-content:flex-start}
+.cwr-pbar-tabs a{flex:1 0 auto}
 }
-.cwr-pbar-tabs a svg{flex:none;opacity:.85}
