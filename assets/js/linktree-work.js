@@ -321,8 +321,8 @@
   // ── What it costs: which 3 packages and which is Most popular ──
   // Stored at /agencyPricing/linktree = { packages: [id, id, id], popular: id | '' }.
 
-  var DEFAULT_PACKAGES = ['starter-page', 'website', 'starter'];
-  var DEFAULT_POPULAR = 'starter';
+  var DEFAULT_PACKAGES = ['starter-page', 'website', 'growth'];
+  var DEFAULT_POPULAR = '';
 
   /** Three different known ids (else the defaults); popular must be one of them or ''. */
   function normalizeSettings(raw, knownIds) {

@@ -75,7 +75,7 @@ ok(JSON.stringify(W.movePatches(rows.shown, 0, -1)) === '{}', 'moving past the t
 // ── Package settings ──
 const KNOWN = ['linktree', 'starter-page', 'website', 'starter', 'growth'];
 const def = W.normalizeSettings(null, KNOWN);
-ok(def.packages.join() === 'starter-page,website,starter' && def.popular === 'starter', 'nothing saved → defaults with Website + app popular');
+ok(def.packages.join() === 'starter-page,website,growth' && def.popular === '', 'nothing saved → defaults (Starter, Business, Website + app), none popular');
 ok(W.normalizeSettings({ packages: ['website', 'starter', 'growth'], popular: 'growth' }, KNOWN).popular === 'growth', 'saved picks are kept');
 ok(W.normalizeSettings({ packages: { 0: 'website', 1: 'starter', 2: 'growth' } }, KNOWN).popular === '', 'RTDB object arrays work; no popular saved → none');
 ok(W.normalizeSettings({ packages: ['website', 'website', 'growth'] }, KNOWN).packages.join() === def.packages.join(), 'duplicates → defaults');

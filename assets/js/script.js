@@ -8101,12 +8101,12 @@ function sanitizePricingPackage(raw) {
   return allowed.indexOf(id) >= 0 ? id : '';
 }
 
-// Package names for the popup's "Growth Package demo" tag (names only: prices live in the Pricing tab).
+// Package names for the popup's "Website + App Package demo" tag (names only: prices live in the Pricing tab).
 var PORTFOLIO_PACKAGE_NAMES = {
   'starter-page': 'Starter Package',
   website: 'Business Package',
-  starter: 'Website + App Package',
-  growth: 'Growth Package'
+  starter: 'Website + App (retired)',
+  growth: 'Website + App Package'
 };
 
 /**
@@ -9285,7 +9285,7 @@ function initPackageExamplesSheet() {
     'starter-page': 'Starter Package examples',
     website: 'Business Package examples',
     starter: 'Website + App Package examples',
-    growth: 'Growth Package examples',
+    growth: 'Website + App Package examples',
     linktree: 'Link Tree examples'
   };
   var sheetPackageId = '';
@@ -9978,12 +9978,12 @@ var HIRE_ME_PACKAGES = {
   },
   growth: {
     id: 'growth',
-    pill: 'Growth Package',
+    pill: 'Website + App Package',
     price: '{pkg_growth} fixed',
     bannerNote: 'Website + iOS/Android + admin · 3–4 weeks · 1 month maintenance included',
-    heroLabel: 'Growth Package',
+    heroLabel: 'Website + App Package',
     heroTitle: 'Run the business with',
-    heroTitleAccent: 'Growth Package',
+    heroTitleAccent: 'Website + App Package',
     heroSub:
       'One branded website for customers, iOS and Android for the crew, and an admin to run leads, jobs, money, and the team.',
     timelineLabel: 'Your growth platform path',
@@ -9994,12 +9994,12 @@ var HIRE_ME_PACKAGES = {
       { title: 'Test & train', desc: 'Walkthrough so you and the crew can run day one.' },
       { title: 'Launch + month 1', desc: 'Stores, hosting, and maintenance included.' }
     ],
-    formTitle: 'Start Growth Package',
-    formLead: 'Share how jobs, crews, and payments work today — I\'ll confirm scope for the {pkg_growth} Growth Package.',
-    projectType: 'Growth Package',
+    formTitle: 'Start Website + App Package',
+    formLead: 'Share how jobs, crews, and payments work today — I\'ll confirm scope for the {pkg_growth} Website + App Package.',
+    projectType: 'Website + App Package',
     budget: '{pkg_growth}',
     message:
-      'Interested in the Growth Package ({pkg_growth}) — website for customers, iOS/Android staff app, and admin for leads, jobs, Stripe, crew, and Tap to Pay.',
+      'Interested in the Website + App Package ({pkg_growth}) — website for customers, iOS/Android staff app, and admin for leads, jobs, Stripe, crew, and Tap to Pay.',
     messagePlaceholder: 'How do jobs get booked, assigned, and paid today?'
   },
   agency: {

@@ -49,10 +49,10 @@ const en = { 'services.starter_cta': 'Choose {pkg_starter} Package', 'home.price
 
 // ——— llms.txt ———
 {
-  const txt = '> Packages are fixed-price from $499, and…\n- **Website + App Package — $1,500** (~2–3 weeks)\n- **Business Platform — $6,000–$12,000** (scoped)\n- Budget under ~$1,500? Ask.';
+  const txt = '> Packages are fixed-price from $499, and…\n- **Website + App (retired) — $1,500** (~2–3 weeks)\n- **Business Platform — $6,000–$12,000** (scoped)\n- Budget under ~$1,500? Ask.';
   const out = renderLlms(txt, live);
   ok(out.includes('fixed-price from $599'), 'llms.txt "from" phrase');
-  ok(out.includes('**Website + App Package — $1,800**') && out.includes('**Business Platform — $7,000–$14,000**'), 'llms.txt package bullets by name');
+  ok(out.includes('**Website + App (retired) — $1,800**') && out.includes('**Business Platform — $7,000–$14,000**'), 'llms.txt package bullets by name');
   ok(out.includes('under ~$1,500?'), 'llms.txt leaves other figures');
 }
 
@@ -60,11 +60,11 @@ const en = { 'services.starter_cta': 'Choose {pkg_starter} Package', 'home.price
 {
   const cp = readFileSync(join(ROOT, 'assets/js/care-pricing.js'), 'utf8');
   const out = renderClientDefaults(cp, live);
-  ok(/\{ id: 'starter', name: 'Website \+ App Package', price: 1800,/.test(out) && /\{ id: 'agency', [^\n]*price: 7000, max: 14000,/.test(out), 'care-pricing.js defaults rewritten');
+  ok(/\{ id: 'starter', name: 'Website \+ App \(retired\)', price: 1800,/.test(out) && /\{ id: 'agency', [^\n]*price: 7000, max: 14000,/.test(out), 'care-pricing.js defaults rewritten');
   ok(renderClientDefaults(cp, files) === cp, 'care-pricing.js defaults match the file prices today');
   const fn = readFileSync(join(ROOT, 'functions/inbound-leads.js'), 'utf8');
   const fnOut = renderFunctionDefaults(fn, live);
-  ok(/\n  starter: \{ name: "Website \+ App Package", price: 1800,/.test(fnOut) && /\n  "starter-page": \{ name: "Starter Package", price: 599,/.test(fnOut), 'Cloud Function defaults rewritten');
+  ok(/\n  starter: \{ name: "Website \+ App \(retired\)", price: 1800,/.test(fnOut) && /\n  "starter-page": \{ name: "Starter Package", price: 599,/.test(fnOut), 'Cloud Function defaults rewritten');
   ok(renderFunctionDefaults(fn, files) === fn, 'Cloud Function defaults match the file prices today');
 }
 
@@ -74,7 +74,7 @@ const en = { 'services.starter_cta': 'Choose {pkg_starter} Package', 'home.price
   mkdirSync(join(root, 'assets/js'), { recursive: true });
   mkdirSync(join(root, 'examples'), { recursive: true });
   writeFileSync(join(root, 'index.html'), '<script src="/assets/js/script.js?v=1"></script>\n<p data-price-template="Growth {pkg_growth}">Growth $3,500</p>\n<p>Hand-typed Growth $3,500 here</p>\n<p>Under ~$1,500</p>\n');
-  writeFileSync(join(root, 'llms.txt'), '- **Growth Package — $3,500** (3–4 weeks)\n');
+  writeFileSync(join(root, 'llms.txt'), '- **Website + App Package — $3,500** (3–4 weeks)\n');
   writeFileSync(join(root, 'assets/js/x.js'), "var a = 'Agencies charge $15k–$40k'; var b = 'Growth is $3500 flat';\n");
   const hits = unmarkedPrices(files, en, [{ text: 'Under ~$1,500' }, { text: '$15k–$40k', file: 'assets/js/x.js' }], root);
   const where = hits.map((h) => h.file + ':' + h.line + ' ' + h.figure);

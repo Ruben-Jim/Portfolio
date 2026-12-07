@@ -49,8 +49,8 @@ async function load(stored, opts = {}) {
   ok(PP.packageById('starter').price === 1800 && fromList.price === 1800, 'saved price wins (packageById and PACKAGES)');
   ok(PP.packagePrice('starter') === 1800, 'packagePrice uses it');
   ok(PP.regularLabel(PP.packageById('linktree')) === '$149–$249', 'saved range');
-  ok(PP.packagePhrase('starter') === 'our Website + App Package is $1,800', 'outreach phrase follows');
-  ok(PP.packageOptionLabel('starter') === 'Website + App Package — $1,800', 'dropdown label follows');
+  ok(PP.packagePhrase('starter') === 'our Website + App (retired) package is $1,800', 'outreach phrase follows');
+  ok(PP.packageOptionLabel('starter') === 'Website + App (retired) — $1,800', 'dropdown label follows');
   ok(PP.priceHtml('starter', 'en') === '$1,800', 'Services card price follows');
   const v = CP.i18nVars();
   ok(v.pkg_starter === '$1,800' && v.pkg_linktree === '$149' && v.pkg_linktree_max === '$249' && v.pkg_linktree_range === '$149–$249', 'i18n tokens', v);
@@ -87,10 +87,10 @@ async function load(stored, opts = {}) {
   ok(PP.validatePricing(base, PP.offers).length === 0, 'current prices + offers are valid');
   ok(PP.validatePricing(Object.assign({}, base, { website: { price: 899 } }), PP.offers).some((e) => /Business Package/.test(e) && /offer/i.test(e)),
     'a new price that is not above the live offer is refused, naming the package');
-  ok(PP.validatePricing(Object.assign({}, base, { starter: { price: 0 } }), {}).some((e) => /Website \+ App Package/.test(e)), 'price must be at least $1');
+  ok(PP.validatePricing(Object.assign({}, base, { starter: { price: 0 } }), {}).some((e) => /Website \+ App \(retired\)/.test(e)), 'price must be at least $1');
   ok(PP.validatePricing(Object.assign({}, base, { starter: { price: 12.5 } }), {}).some((e) => /whole/.test(e)), 'price must be whole dollars');
   ok(PP.validatePricing(Object.assign({}, base, { agency: { price: 7000, max: 7000 } }), {}).some((e) => /Business Platform/.test(e)), 'a range needs "to" above "from"');
-  ok(PP.validatePricing(base, { growth: { enabled: true, price: 4000 } }).some((e) => /Growth Package/.test(e)), 'an offer above the regular price is refused');
+  ok(PP.validatePricing(base, { growth: { enabled: true, price: 4000 } }).some((e) => /Website \+ App Package/.test(e)), 'an offer above the regular price is refused');
   ok(PP.validatePricing(base, { growth: { enabled: false, price: 4000 } }).length === 0, 'a switched-off offer is not checked');
 }
 

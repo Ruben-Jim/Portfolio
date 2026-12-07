@@ -145,27 +145,27 @@ ok(store['outreach-linktree-wrap'].hidden === true, 'Link Tree checkbox hidden w
 ok(body().includes('Link Tree — $99–$199: a branded link-in-bio page'), 'package line follows the picker');
 
 // Offer-first: unavailable without an offer, then live once one exists.
-store['outreach-var-package'].value = 'starter';
+store['outreach-var-package'].value = 'growth';
 store['outreach-var-package'].change();
 ok(store['outreach-offer-lead'].disabled === false, 'Lead with the offer can be checked with no live offer');
-ok(body().includes('Website + App Package — $1,500: everything in Business Package'), 'regular price when no offer');
+ok(body().includes('Website + App Package — $3,500: a website for customers'), 'regular price when no offer');
 store['outreach-offer-lead'].checked = true;
 store['outreach-offer-lead'].change();
 ok(store['outreach-offer-oneoff'].hidden === false, 'one-off offer fields appear when there is no live offer');
-ok(body().includes('Website + App Package — $1,500:'), 'no one-off price yet → regular line stays');
-ok(/below \$1,500/.test(store['outreach-offer-oneoff-note'].textContent), 'note asks for a price below the regular one');
-store['outreach-offer-price'].value = '1800';
+ok(body().includes('Website + App Package — $3,500:'), 'no one-off price yet → regular line stays');
+ok(/below \$3,500/.test(store['outreach-offer-oneoff-note'].textContent), 'note asks for a price below the regular one');
+store['outreach-offer-price'].value = '4000';
 store['outreach-offer-price'].input();
-ok(body().includes('Website + App Package — $1,500:'), 'a price above regular is ignored');
-store['outreach-offer-price'].value = '1200';
+ok(body().includes('Website + App Package — $3,500:'), 'a price above regular is ignored');
+store['outreach-offer-price'].value = '3000';
 store['outreach-offer-spots'].value = '3';
 store['outreach-offer-ends'].value = '2026-11-30';
 store['outreach-offer-ends'].change();
-ok(body().includes('This month only: our Website + App Package is $1,200 (normally $1,500) until Nov 30 or for the next 3 clients, whichever comes first. First month of care included.'),
+ok(body().includes('This month only: our Website + App Package is $3,000 (normally $3,500) until Nov 30 or for the next 3 clients, whichever comes first. First month of care included.'),
   'one-off offer line uses price, spots and end date');
 store['outreach-offer-lead'].checked = false;
 store['outreach-offer-lead'].change();
-ok(body().includes('Website + App Package — $1,500:'), 'unchecking drops the one-off offer');
+ok(body().includes('Website + App Package — $3,500:'), 'unchecking drops the one-off offer');
 store['outreach-var-package'].value = 'website';
 store['outreach-var-package'].change();
 ok(store['outreach-offer-lead'].disabled === false, 'Lead with the offer enabled once an offer is live');

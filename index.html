@@ -120,7 +120,7 @@
       }
     })();
   </script>
-  <script src="/assets/js/seo.js?v=business-20261207"></script>
+  <script src="/assets/js/seo.js?v=webapp-20261207"></script>
   
   <!-- Sitemap -->
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -2154,48 +2154,24 @@
                 </button>
               </div>
 
-              <div class="enterprise-card">
-                <div class="enterprise-card-tags">
-                  <span class="enterprise-card-platform" data-i18n="services.platform_web_app">Website + App</span>
-                </div>
-                <div class="enterprise-card-title" data-i18n="services.starter_title">Website + App Package</div>
-                <div class="enterprise-card-sub" data-i18n="services.starter_sub">
-                  The same branded site, plus iOS &amp; Android for you and the team. Customers stay on the website — quotes and chat, not a full ops dashboard.
-                </div>
-                <div class="enterprise-price" data-package-price="starter">$1,500</div>
-                <div class="enterprise-price-note" data-i18n="services.starter_note">Fixed price · ~2–3 weeks · First month of care included</div>
-                <ul class="enterprise-feature-list">
-                  <li data-i18n="services.starter_f1">Everything in Business Package</li>
-                  <li data-i18n="services.starter_f2">iOS &amp; Android for you and the team</li>
-                  <li data-i18n="services.starter_f3">App store setup</li>
-                  <li data-i18n="services.starter_f4">Alerts on new inquiries</li>
-                </ul>
-                <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('starter'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
-                  <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
-                  <span data-i18n="services.starter_cta" data-package-cta="starter">Choose $1,500 Package</span>
-                </a>
-                <button type="button" class="enterprise-examples-btn" data-package-examples="starter" hidden>
-                  <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
-                  <span data-i18n="services.examples_btn">See examples</span>
-                </button>
-              </div>
 
               <div class="enterprise-card featured-card">
                 <div class="enterprise-card-tags">
                   <span class="enterprise-card-platform" data-i18n="services.platform_web_app">Website + App</span>
-                  <span class="enterprise-card-badge" data-i18n="services.growth_badge">Most Popular</span>
                 </div>
-                <div class="enterprise-card-title" data-i18n="services.growth_title">Growth Package</div>
+                <div class="enterprise-card-title" data-i18n="services.growth_title">Website + App Package</div>
                 <div class="enterprise-card-sub" data-i18n="services.growth_sub">
-                  One branded website for customers, iOS &amp; Android for the crew, and an admin to run leads, jobs, money, and the team.
+                  One branded website for customers, iOS &amp; Android apps for you and the crew, and an admin to run leads, jobs, money, and the team.
                 </div>
                 <div class="enterprise-price" data-package-price="growth">$3,500</div>
                 <div class="enterprise-price-note" data-i18n="services.growth_note">Fixed price · 3–4 weeks · First month of care included</div>
                 <ul class="enterprise-feature-list">
-                  <li data-i18n="services.growth_f1">Everything in Website + App Package</li>
-                  <li data-i18n="services.growth_f2">Admin: calendar, crew, and job workflow</li>
-                  <li data-i18n="services.growth_f3">Stripe, PDFs, and Tap to Pay</li>
-                  <li data-i18n="services.growth_f4">Crew hours + before/after you approve</li>
+                  <li data-i18n="services.growth_f1">Everything in Business Package</li>
+                  <li data-i18n="services.growth_f2">iOS &amp; Android apps for you and the crew</li>
+                  <li data-i18n="services.growth_f3">App store setup + alerts on new inquiries</li>
+                  <li data-i18n="services.growth_f4">Admin: calendar, crew, and job workflow</li>
+                  <li data-i18n="services.growth_f5">Stripe, PDFs, and Tap to Pay</li>
+                  <li data-i18n="services.growth_f6">Crew hours + before/after you approve</li>
                 </ul>
                 <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('growth'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
                   <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
@@ -2210,7 +2186,7 @@
             </div>
             <div class="sp-swipe-dots" id="sp-packages-dots" aria-hidden="true"></div>
 
-            <!-- Plan comparison: Starter, Business, Growth (Website + App stays as a card only). Strings: services.cmp_* / r_* / c_* in i18n.js. Prices fill from the admin Pricing tab. -->
+            <!-- Plan comparison: Starter, Business, Website + App (the old Website + App package is retired). Strings: services.cmp_* / r_* / c_* in i18n.js. Prices fill from the admin Pricing tab. -->
             <section class="sp-compare" aria-labelledby="sp-compare-title">
               <p class="sp-compare-eyebrow" data-i18n="services.cmp_eyebrow">Compare plans</p>
               <h3 class="h3 service-title sp-compare-title" id="sp-compare-title" data-i18n="services.cmp_title">What each package includes</h3>
@@ -2221,7 +2197,7 @@
                       <th scope="col" class="sp-compare-feature"><span data-i18n="services.cmp_feature">What you get</span></th>
                       <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_starter">Starter</span><span class="sp-compare-price" data-price-template="{pkg_starter_page}">$499</span></th>
                       <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_business">Business</span><span class="sp-compare-price" data-price-template="{pkg_website}">$999</span></th>
-                      <th scope="col" class="is-featured"><span class="sp-compare-plan" data-i18n="services.cmp_col_growth">Growth</span><span class="sp-compare-price" data-price-template="{pkg_growth}">$3,500</span></th>
+                      <th scope="col" class="is-featured"><span class="sp-compare-plan" data-i18n="services.cmp_col_growth">Website + App</span><span class="sp-compare-price" data-price-template="{pkg_growth}">$3,500</span></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2232,6 +2208,8 @@
                     <tr><th scope="row" data-i18n="services.r_chat">Live chat, gallery, and extra forms</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
                     <tr><th scope="row" data-i18n="services.r_seo">SEO, hosting, and a branded Link Tree</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
                     <tr><th scope="row" data-i18n="services.r_apps">iOS &amp; Android apps for you and the crew</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_store">App store setup</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_alerts">Alerts on new inquiries</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
                     <tr><th scope="row" data-i18n="services.r_workflow">Calendar, crew, and job workflow</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
                     <tr><th scope="row" data-i18n="services.r_pay">Stripe, PDFs, and Tap to Pay</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
                     <tr><th scope="row" data-i18n="services.r_crew">Crew hours + before/after photos you approve</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
@@ -3112,8 +3090,7 @@
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="linktree" data-i18n="hire.package_linktree">Link Tree — $99–$199</button>
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="starter-page" data-i18n="hire.package_page">Starter Package — $499</button>
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="website" data-i18n="hire.package_website">Business Package — $999</button>
-                    <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="starter" data-i18n="hire.package_starter">Website + App Package — $1,500</button>
-                    <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="growth" data-i18n="hire.package_growth">Growth Package — $3,500</button>
+                    <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="growth" data-i18n="hire.package_growth">Website + App Package — $3,500</button>
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="agency" data-i18n="hire.package_agency">Business Platform (Website + App) — $6k–$12k</button>
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="studio" data-i18n="hire.package_studio">Studio Build (Website + App) — $15k–$40k</button>
                   </div>
@@ -5777,7 +5754,7 @@
                       <h3 class="text-lg font-semibold mt-3 mb-2">Managed Build (CWR hosts)</h3>
                       <ol class="step-list text-sm">
                         <li>Client licenses a branded site/app; CWR owns code, repo, and hosting until buyout.</li>
-                        <li data-price-template="Packages: Starter {pkg_starter_page} · Business {pkg_website} · Website + App {pkg_starter} · Growth {pkg_growth}.">Packages: Starter $499 · Business $999 · Website + App $1,500 · Growth $3,500.</li>
+                        <li data-price-template="Packages: Starter {pkg_starter_page} · Business {pkg_website} · Website + App {pkg_growth}.">Packages: Starter $499 · Business $999 · Website + App $3,500.</li>
                         <li>Deliverable: live branded product + owner admin (app stores when the package includes them).</li>
                         <li>After launch: monthly care plan (first month included). Essential from about $51/mo paid yearly (see the Pricing tab).</li>
                       </ol>
@@ -5797,7 +5774,7 @@
                       <h3 class="text-lg font-semibold mt-3 mb-2">Mockup → Approve → Pay</h3>
                       <ol class="step-list text-sm">
                         <li>IG / no-website outreach may offer a free mockup — no deposit to start the mockup.</li>
-                        <li>Client only pays when they like the result and choose a package (Starter / Growth, etc.).</li>
+                        <li>Client only pays when they like the result and choose a package (Starter / Business / Website + App).</li>
                         <li>Mockup ≠ live product. Production, hosting, and care start after package payment + approval.</li>
                         <li>Do not invent custom SKUs in DMs — map every close back to a licensed package or buyout.</li>
                       </ol>
@@ -8190,22 +8167,22 @@
                 </div>
                 <div class="portfolio-package-demo" data-package-demo="starter">
                   <div class="form-group">
-                    <label for="portfolio-project-demo-starter" data-price-template="Website + App Package ({pkg_starter}) demo">Website + App Package ($1,500) demo</label>
+                    <label for="portfolio-project-demo-starter" data-price-template="Website + App (retired) ({pkg_starter}) demo">Website + App (retired) ($1,500) demo</label>
                     <input type="url" id="portfolio-project-demo-starter" maxlength="500" placeholder="https://…--website-app.expo.app">
                   </div>
                   <div class="portfolio-package-features" data-package-features="starter" hidden>
                     <p class="form-hint">What this package's demo includes (shown when a visitor opens it from See examples):</p>
-                    <div class="portfolio-feature-chips" data-package-chips="starter" role="group" aria-label="What the Website + App Package includes"></div>
+                    <div class="portfolio-feature-chips" data-package-chips="starter" role="group" aria-label="What the retired Website + App includes"></div>
                   </div>
                 </div>
                 <div class="portfolio-package-demo" data-package-demo="growth">
                   <div class="form-group">
-                    <label for="portfolio-project-demo-growth" data-price-template="Growth Package ({pkg_growth}) demo">Growth Package ($3,500) demo</label>
+                    <label for="portfolio-project-demo-growth" data-price-template="Website + App Package ({pkg_growth}) demo">Website + App Package ($3,500) demo</label>
                     <input type="url" id="portfolio-project-demo-growth" maxlength="500" placeholder="https://…--growth.expo.app">
                   </div>
                   <div class="portfolio-package-features" data-package-features="growth" hidden>
                     <p class="form-hint">What this package's demo includes (shown when a visitor opens it from See examples):</p>
-                    <div class="portfolio-feature-chips" data-package-chips="growth" role="group" aria-label="What the Growth Package includes"></div>
+                    <div class="portfolio-feature-chips" data-package-chips="growth" role="group" aria-label="What the Website + App Package includes"></div>
                   </div>
                 </div>
             </div>
@@ -9229,7 +9206,7 @@
   <script src="/assets/js/portfolio-built-in-data.js?v=chair-studio-20261015"></script>
   <script src="/assets/js/portfolio-assets.js?v=phone-cards-20261115"></script>
   <script src="/assets/js/business-systems-data.js?v=pricing-20261029"></script>
-  <script src="/assets/js/care-pricing.js?v=business-20261207"></script>
+  <script src="/assets/js/care-pricing.js?v=webapp-20261207"></script>
   <script src="/assets/js/blog-covers.js?v=category-covers-20261015"></script>
   <script src="/assets/js/lead-match.js?v=leads-flow-20261010"></script>
   <script src="/assets/js/business-doc-shared.js?v=compare-terms-20261109"></script>
@@ -9241,7 +9218,7 @@
   <script src="/assets/js/media-url.js?v=webm1-20261204"></script>
   <script src="/assets/js/portfolio-detail-shared.js?v=pages1-20261125"></script>
   <script src="/assets/js/email-templates-client.js?v=email-links-20261203"></script>
-  <script src="/assets/js/i18n.js?v=compare-20261207"></script>
+  <script src="/assets/js/i18n.js?v=webapp-20261207"></script>
   <!--
     - Admin-only scripts: loaded on /admin or after admin sign-in, never for
       public visitors (they were ~220 KB gz of the homepage). Order matches the
@@ -9255,11 +9232,11 @@
         { src: '/assets/js/ticket-shared.js?v=tickets-20261021' },
         { src: '/assets/js/agency-tools.js?v=kits1-20261125' },
         { src: '/assets/js/ig-posts.js?v=uxpass-20261030' },
-        { src: '/assets/js/outreach-composer.js?v=business-20261207' },
+        { src: '/assets/js/outreach-composer.js?v=webapp-20261207' },
         { src: '/assets/js/prospects.js?v=prospect-edit-20261203' },
         { src: '/assets/js/demo-reel-admin.js?v=reel1-20261203' },
         { src: '/assets/js/social-proof-admin.js?v=reviews-tab-20261020' },
-        { src: '/assets/js/linktree-work.js?v=showcase6-20261204' },
+        { src: '/assets/js/linktree-work.js?v=webapp-20261207' },
         { src: '/assets/js/linktree-admin.js?v=phone-20261124' },
         { src: '/assets/js/reviews-admin.js?v=linktree-20261122' },
         { src: '/assets/js/admin-push.js?v=push-previews-20261201' },
@@ -9300,7 +9277,7 @@
   </script>
   <script src="/assets/js/admin-ui.js?v=uxpass-20261030"></script>
   <script src="/assets/js/kits-catalog.js?v=gate3-20261128"></script>
-  <script src="/assets/js/script.js?v=business-20261207"></script>
+  <script src="/assets/js/script.js?v=webapp-20261207"></script>
   <script src="/assets/js/business-systems.js?v=pricing-20261029"></script>
 
   <!--
