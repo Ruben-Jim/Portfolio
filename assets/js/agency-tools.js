@@ -1992,7 +1992,11 @@
     var table = document.getElementById('package-offers-table');
     var PP = window.PackagePricing;
     if (!table || !PP) return;
-    var rows = PP.PACKAGES.map(function (p) {
+    // Pricing-page packages first (Link Tree, Starter, Business, Premium), then
+    // the ones that never show on the pricing page (scoped builds, retired).
+    var onPage = PP.PACKAGES.filter(function (p) { return p.offerable && !p.retired; });
+    var offPage = PP.PACKAGES.filter(function (p) { return !p.offerable || p.retired; });
+    var rowHtml = function (p) {
       var range = !!PP.DEFAULT_PRICES[p.id].max;
       var head =
         '<div class="package-offers-name">' + esc(p.name) + '</div>' +
@@ -2006,8 +2010,10 @@
         '</div>';
       if (!p.offerable) {
         return (
-          '<div class="package-offers-row" data-package="' + esc(p.id) + '">' + head +
-          '<div class="package-offers-na">Scoped per client, so no limited-time offer</div>' +
+          '<div class="package-offers-row' + (p.retired ? ' is-retired' : '') + '" data-package="' + esc(p.id) + '">' + head +
+          '<div class="package-offers-na">' + (p.retired
+            ? 'Retired · not on the pricing page or offered; kept so older leads and proposals still read right'
+            : 'Scoped per client, so no limited-time offer') + '</div>' +
           '</div>'
         );
       }
@@ -2035,9 +2041,14 @@
         '</div>' +
         '</div>'
       );
-    }).join('');
+    };
     table.innerHTML =
-      '<div class="package-offers-head" aria-hidden="true"><span>Package</span><span>Price</span><span>Limited-time offer</span></div>' + rows;
+      '<p class="package-offers-group">On the pricing page and compare table</p>' +
+      '<div class="package-offers-head" aria-hidden="true"><span>Package</span><span>Price</span><span>Limited-time offer</span></div>' +
+      onPage.map(rowHtml).join('') +
+      (offPage.length
+        ? '<p class="package-offers-group">Not on the pricing page</p>' + offPage.map(rowHtml).join('')
+        : '');
     renderPackageFilesNotice();
   }
 

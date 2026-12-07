@@ -73,12 +73,12 @@ const en = { 'services.starter_cta': 'Choose {pkg_starter} Package', 'home.price
   const root = mkdtempSync(join(tmpdir(), 'price-guard-'));
   mkdirSync(join(root, 'assets/js'), { recursive: true });
   mkdirSync(join(root, 'examples'), { recursive: true });
-  writeFileSync(join(root, 'index.html'), '<script src="/assets/js/script.js?v=1"></script>\n<p data-price-template="Growth {pkg_growth}">Growth $3,500</p>\n<p>Hand-typed Growth $3,500 here</p>\n<p>Under ~$1,500</p>\n');
+  writeFileSync(join(root, 'index.html'), '<script src="/assets/js/script.js?v=1"></script>\n<p data-price-template="Business {pkg_website}">Business $999</p>\n<p>Hand-typed Business $999 here</p>\n<p>Under ~$1,500</p>\n');
   writeFileSync(join(root, 'llms.txt'), '- **Premium Package — $3,500** (3–4 weeks)\n');
-  writeFileSync(join(root, 'assets/js/x.js'), "var a = 'Agencies charge $15k–$40k'; var b = 'Growth is $3500 flat';\n");
+  writeFileSync(join(root, 'assets/js/x.js'), "var a = 'Agencies charge $15k–$40k'; var b = 'Platform is $6000 flat';\n");
   const hits = unmarkedPrices(files, en, [{ text: 'Under ~$1,500' }, { text: '$15k–$40k', file: 'assets/js/x.js' }], root);
   const where = hits.map((h) => h.file + ':' + h.line + ' ' + h.figure);
-  ok(where.includes('index.html:3 $3,500') && where.includes('assets/js/x.js:1 $3500'), 'hand-typed prices are caught (with or without the comma)', where);
+  ok(where.includes('index.html:3 $999') && where.includes('assets/js/x.js:1 $6000'), 'hand-typed prices are caught (with or without the comma)', where);
   ok(!where.some((w) => /index\.html:2|llms\.txt|\$1,500|\$15k/.test(w)), 'marked copies, llms bullets and allowlisted text pass', where);
 }
 

@@ -35328,3 +35328,15 @@ html:not(.kits-entry-on):not(.kits-entry-guess) [data-kits-entry] { display: non
 /* Store badges are icon-only. */
 .sp-store { padding: 4px 10px; }
 .sp-store ion-icon { font-size: 15px; }
+
+/* Admin Pricing: group labels and the retired package row. */
+.package-offers-group {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  font-weight: var(--fw-600);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange-yellow-crayola);
+}
+.package-offers-group:first-child { margin-top: 0; }
+.package-offers-row.is-retired { opacity: 0.6; }

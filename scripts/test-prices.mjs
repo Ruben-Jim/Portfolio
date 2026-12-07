@@ -73,7 +73,7 @@ async function load(stored, opts = {}) {
 // ——— bad stored values fall back ———
 {
   const { PP } = await load({ packagePrices: { starter: { price: 'abc' }, growth: { price: -5 }, linktree: { price: 300, max: 200 }, website: { price: 1250.6 }, bogus: { price: 1 } } });
-  ok(PP.packageById('starter').price === 1500 && PP.packageById('growth').price === 3500, 'non-numbers and negatives use the default');
+  ok(PP.packageById('starter').price === 1500 && PP.packageById('growth').price === 1500, 'non-numbers and negatives use the default');
   ok(PP.packageById('website').price === 1251, 'fractions round to whole dollars');
   const lt = PP.packageById('linktree');
   ok(lt.price === 300 && !lt.max, 'a "to" at or below "from" is dropped instead of showing a backwards range', lt);
