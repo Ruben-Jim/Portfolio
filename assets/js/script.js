@@ -7399,38 +7399,38 @@ async function sendPortfolioEmailRequest(body, options) {
   return data;
 }
 
-/** Services & Pricing: "Ownership options" links, package swipe dots, Monthly/Annual toggles. */
+/** Services & Pricing: Ownership Upgrade reveal, package swipe dots, care billing toggle. */
 function initServicesPricingLayout() {
   var root = document.querySelector('article.services-pricing');
   if (!root || root._spLayoutBound) return;
   root._spLayoutBound = true;
 
-  // Links to the "Own it outright" packages (some live inside i18n strings, so
-  // delegate). Scroll instead of following the hash, which the router owns.
-  root.addEventListener('click', function (e) {
-    var link = e.target.closest('[data-sp-own-link]');
-    if (!link) return;
-    var own = document.getElementById('sp-own');
-    if (!own) return;
-    e.preventDefault();
-    own.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  var buyoutBtn = document.getElementById('sp-buyout-toggle');
+  var buyout = document.getElementById('sp-buyout');
+  if (buyoutBtn && buyout) {
+    buyoutBtn.addEventListener('click', function () {
+      var open = buyout.hidden;
+      buyout.hidden = !open;
+      buyoutBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) buyout.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
 
-  // Each toggle drives the grid named in data-billing-target (monthly plans, care plans).
-  root.querySelectorAll('.sp-billing-toggle').forEach(function (toggle) {
-    var grid = document.getElementById(toggle.getAttribute('data-billing-target') || 'sp-care-grid');
-    if (!grid) return;
+  var toggle = root.querySelector('.sp-billing-toggle');
+  var careGrid = document.getElementById('sp-care-grid');
+  if (toggle && careGrid) {
     toggle.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-billing]');
       if (!btn) return;
-      grid.setAttribute('data-billing', btn.getAttribute('data-billing'));
+      var billing = btn.getAttribute('data-billing');
+      careGrid.setAttribute('data-billing', billing);
       toggle.querySelectorAll('[data-billing]').forEach(function (b) {
         var on = b === btn;
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     });
-  });
+  }
 
   // Dots only matter in the phone swipe layout; CSS hides them otherwise.
   var track = document.getElementById('sp-setup');

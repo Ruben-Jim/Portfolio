@@ -120,7 +120,7 @@
       }
     })();
   </script>
-  <script src="/assets/js/seo.js?v=plans1-20261206"></script>
+  <script src="/assets/js/seo.js?v=pages1-20261125"></script>
   
   <!-- Sitemap -->
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -140,7 +140,7 @@
     - custom css link
   -->
   <link rel="preload" as="image" href="/assets/images/hero/brand-r.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=plans1-20261206">
+  <link rel="stylesheet" href="/assets/css/style.css?v=herotext1-20261205">
   <link rel="stylesheet" href="/assets/css/customer-chat.css?v=cc-20261123">
   <link rel="stylesheet" href="/assets/css/portfolio-markdown.css?v=guide-lang-20261109">
   <style id="admin-auth-critical">
@@ -2092,133 +2092,13 @@
 
         <section class="about-text">
           <p data-i18n="services.intro">
-            Housecall Pro, Jobber, GoDaddy, and tools like them rent you a generic template, on their rules. We build a branded website around how you actually work, for $0 down: one monthly plan covers the build, hosting, updates, and support. Rather own it outright? Pay once with an ownership package.
+            Housecall Pro, Jobber, GoDaddy, and tools like them rent you a generic template, with monthly fees and their rules. We build a branded website and app around how you actually work, and keep it running for you. You pay a setup package, then a monthly care plan for hosting, updates, and support. Every package includes 1 month of the care plan you pick. Want to own the code outright? There’s an Ownership Upgrade.
           </p>
         </section>
 
         <section class="service">
 
           <div class="pricing-content">
-            <!-- Monthly plans: the main offer. $0 down, 12-month minimum. Prices are the
-                 care-tier figures from care-pricing.js (data-care-monthly / data-care-annual),
-                 so Admin → Pricing moves both sections together. -->
-            <div class="sp-plans" id="sp-plans">
-              <p class="sp-plans-eyebrow" data-i18n="services.plans_eyebrow">Monthly plans · $0 down</p>
-              <h3 class="h3 service-title sp-plans-title" data-i18n="services.plans_title">We build it. You show it off.</h3>
-              <p class="maintenance-billing-lead" data-i18n="services.plans_lead">$0 down and no setup fee. We build your site, host it, and keep it updated for one monthly price. 12-month minimum, then month-to-month. Paying yearly <strong>saves 35%</strong>.</p>
-              <div class="sp-billing-toggle" role="group" aria-label="Billing period" data-billing-target="sp-plans-grid">
-                <button type="button" class="sp-billing-btn is-active" data-billing="monthly" aria-pressed="true"><span data-i18n="services.monthly_label">Monthly</span></button>
-                <button type="button" class="sp-billing-btn" data-billing="annual" aria-pressed="false"><span data-i18n="services.ess_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span></button>
-              </div>
-              <div class="enterprise-grid maintenance-tier-grid sp-plans-grid" id="sp-plans-grid" data-billing="monthly">
-
-                <div class="enterprise-card featured-card maintenance-plan-card sp-plan-card">
-                  <div class="enterprise-card-tags">
-                    <span class="enterprise-card-platform" data-i18n="services.platform_web_admin">Website + Admin</span>
-                    <span class="enterprise-card-badge maintenance-recommended-badge" data-i18n="services.plan_badge">$0 down</span>
-                  </div>
-                  <div class="enterprise-card-title" data-i18n="services.plan_web_title">Monthly Website Plan</div>
-                  <div class="enterprise-card-sub" data-i18n="services.plan_web_sub">One branded page for your customers, plus an owner admin. We build it, host it, and keep it updated.</div>
-                  <div class="maintenance-billing-row">
-                    <div class="maintenance-billing-block">
-                      <span class="maintenance-billing-label" data-i18n="services.monthly_label">Monthly</span>
-                      <div class="enterprise-price" data-care-monthly="essential">$79<span class="enterprise-price-period">/mo</span></div>
-                      <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.plan_mo_note">$0 down · no setup fee</div>
-                    </div>
-                    <div class="maintenance-billing-block maintenance-billing-block--annual">
-                      <span class="maintenance-billing-label" data-i18n="services.ess_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span>
-                      <div class="enterprise-price" data-care-annual="essential">$617<span class="enterprise-price-period">/yr</span></div>
-                      <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.plan_web_ann_note">$51/mo, paid yearly · save $331 vs $948</div>
-                    </div>
-                  </div>
-                  <p class="sp-plan-terms" data-i18n="services.plan_web_terms">12-month minimum, then month-to-month · Live in about a week</p>
-                  <ul class="enterprise-feature-list maintenance-plan-features">
-                    <li data-i18n="services.plan_web_f1">One branded page for customers</li>
-                    <li data-i18n="services.plan_web_f2">Owner admin at /admin: quotes, inbox, and a simple job list</li>
-                    <li data-i18n="services.plan_web_f3">Update services, photos, and hours yourself</li>
-                    <li data-i18n="services.plan_web_f4">Reviews + English and Spanish</li>
-                    <li data-i18n="services.plan_web_f5">Hosting, updates, and maintenance included</li>
-                  </ul>
-                  <a href="/schedule/" class="enterprise-cta sp-plan-cta" onclick="if(typeof switchToPage === 'function') { switchToPage('schedule'); return false; }">
-                    <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
-                    <span data-i18n="services.plan_cta">Get started for $0 down</span>
-                  </a>
-                  <p class="sp-plan-own-note" data-i18n="services.plan_own_note">CodeWithRuben owns and hosts the site. Want to own it outright? <a href="#sp-own" class="sp-own-link" data-sp-own-link>See Ownership options</a>.</p>
-                </div>
-
-                <div class="enterprise-card maintenance-plan-card sp-plan-card">
-                  <div class="enterprise-card-tags">
-                    <span class="enterprise-card-platform" data-i18n="services.platform_web_app">Website + App</span>
-                  </div>
-                  <div class="enterprise-card-title" data-i18n="services.plan_std_title">Standard Plan</div>
-                  <div class="enterprise-card-sub" data-i18n="services.plan_std_sub">A 1–3 page branded site plus iOS &amp; Android apps for you and your team, with monthly updates included.</div>
-                  <div class="maintenance-billing-row">
-                    <div class="maintenance-billing-block">
-                      <span class="maintenance-billing-label" data-i18n="services.monthly_label">Monthly</span>
-                      <div class="enterprise-price" data-care-monthly="standard">$150<span class="enterprise-price-period">/mo</span></div>
-                      <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.plan_mo_note">$0 down · no setup fee</div>
-                    </div>
-                    <div class="maintenance-billing-block maintenance-billing-block--annual">
-                      <span class="maintenance-billing-label" data-i18n="services.std_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span>
-                      <div class="enterprise-price" data-care-annual="standard">$1,170<span class="enterprise-price-period">/yr</span></div>
-                      <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.plan_std_ann_note">$98/mo, paid yearly · save $630 vs $1,800</div>
-                    </div>
-                  </div>
-                  <p class="sp-plan-terms" data-i18n="services.plan_std_terms">12-month minimum, then month-to-month · Live in about 2–3 weeks</p>
-                  <ul class="enterprise-feature-list maintenance-plan-features">
-                    <li data-i18n="services.plan_std_f1">Everything in the Monthly Website Plan</li>
-                    <li data-i18n="services.plan_std_f2">1–3 pages, live chat, gallery, and SEO</li>
-                    <li data-i18n="services.plan_std_f3">iOS &amp; Android apps for you and your team, with app store setup</li>
-                    <li data-i18n="services.plan_std_f4">Send photos and videos any time, published every month</li>
-                    <li data-i18n="services.plan_std_f5">New features on request · replies in 2 business days, 4 hours if your site or app is down</li>
-                  </ul>
-                  <a href="/schedule/" class="enterprise-cta sp-plan-cta" onclick="if(typeof switchToPage === 'function') { switchToPage('schedule'); return false; }">
-                    <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
-                    <span data-i18n="services.plan_cta">Get started for $0 down</span>
-                  </a>
-                </div>
-
-                <div class="enterprise-card maintenance-plan-card sp-plan-card">
-                  <div class="enterprise-card-tags">
-                    <span class="enterprise-card-platform" data-i18n="services.platform_web_app">Website + App</span>
-                  </div>
-                  <div class="enterprise-card-title" data-i18n="services.plan_pri_title">Priority Plan</div>
-                  <div class="enterprise-card-sub" data-i18n="services.plan_pri_sub">Everything in the Standard Plan, with weekly updates, the fastest replies, and first place in line.</div>
-                  <div class="maintenance-billing-row">
-                    <div class="maintenance-billing-block">
-                      <span class="maintenance-billing-label" data-i18n="services.monthly_label">Monthly</span>
-                      <div class="enterprise-price" data-care-monthly="priority">$300<span class="enterprise-price-period">/mo</span></div>
-                      <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.plan_mo_note">$0 down · no setup fee</div>
-                    </div>
-                    <div class="maintenance-billing-block maintenance-billing-block--annual">
-                      <span class="maintenance-billing-label" data-i18n="services.pri_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span>
-                      <div class="enterprise-price" data-care-annual="priority">$2,340<span class="enterprise-price-period">/yr</span></div>
-                      <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.plan_pri_ann_note">$195/mo, paid yearly · save $1,260 vs $3,600</div>
-                    </div>
-                  </div>
-                  <p class="sp-plan-terms" data-i18n="services.plan_pri_terms">12-month minimum, then month-to-month · Live in about 2–3 weeks</p>
-                  <ul class="enterprise-feature-list maintenance-plan-features">
-                    <li data-i18n="services.plan_pri_f1">Everything in the Standard Plan</li>
-                    <li data-i18n="services.plan_pri_f2">Content published weekly</li>
-                    <li data-i18n="services.plan_pri_f3">One major update every 6 months (like a redesign, or new pages or tools)</li>
-                    <li data-i18n="services.plan_pri_f4">Replies in 3 business hours · 2 hours if down, nights and weekends included</li>
-                    <li data-i18n="services.plan_pri_f5">First in line, ahead of every other client</li>
-                  </ul>
-                  <a href="/schedule/" class="enterprise-cta sp-plan-cta" onclick="if(typeof switchToPage === 'function') { switchToPage('schedule'); return false; }">
-                    <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
-                    <span data-i18n="services.plan_cta">Get started for $0 down</span>
-                  </a>
-                </div>
-
-              </div>
-            </div>
-
-            <p class="sp-reveal">
-              <a href="#sp-own" class="sp-reveal-btn" data-sp-own-link><span data-i18n="services.buyout_jump">Want to own it outright? See Ownership options ↓</span></a>
-            </p>
-
-            <h3 class="h3 service-title standard-addons-heading sp-own-title" id="sp-own" data-i18n="services.own_title">Own it outright</h3>
-            <p class="maintenance-billing-lead" data-i18n="services.own_lead">Rather pay once? Each package is a one-time price, and the site is yours. Your first month of care is included; after that, pick a care plan below to keep it hosted and updated.</p>
             <div class="enterprise-grid standard-bundles-grid sp-packages-grid" id="sp-setup">
 
               <div class="enterprise-card">
@@ -2300,7 +2180,7 @@
                 </button>
               </div>
 
-              <div class="enterprise-card">
+              <div class="enterprise-card featured-card">
                 <div class="enterprise-card-tags">
                   <span class="enterprise-card-platform" data-i18n="services.platform_web_app">Website + App</span>
                   <span class="enterprise-card-badge" data-i18n="services.growth_badge">Most Popular</span>
@@ -2329,6 +2209,33 @@
 
             </div>
             <div class="sp-swipe-dots" id="sp-packages-dots" aria-hidden="true"></div>
+
+            <p class="sp-reveal">
+              <button type="button" class="sp-reveal-btn" id="sp-buyout-toggle" aria-expanded="false" aria-controls="sp-buyout">
+                <span class="sp-reveal-show" data-i18n="services.buyout_jump">Want to own it outright? See Ownership Upgrade →</span>
+                <span class="sp-reveal-hide" data-i18n="services.buyout_hide">Hide Ownership Upgrade ↑</span>
+              </button>
+            </p>
+            <div class="enterprise-grid standard-addons-grid sp-buyout" id="sp-buyout" hidden>
+              <div class="enterprise-card full-width">
+                <span class="enterprise-card-badge" data-i18n="services.buyout_badge">Optional</span>
+                <div class="enterprise-card-title" data-i18n="services.buyout_title">Ownership Upgrade (Buyout Option)</div>
+                <div class="enterprise-card-sub" data-i18n="services.buyout_sub">
+                  Ready to own it outright? This one-time buyout transfers the site, app, code, stores, and accounts to you. After handoff, CodeWithRuben no longer hosts, maintains, or supports the product — it’s yours to run or hand to another developer.
+                </div>
+                <div class="enterprise-price">$8,000–$15,000</div>
+                <div class="enterprise-price-note" data-i18n="services.buyout_note">One-time fee · Scope-based · Separate from setup packages and monthly care</div>
+                <ul class="enterprise-feature-list">
+                  <li data-i18n="services.buyout_f1">Full ownership — code, files, and store listings transfer to you</li>
+                  <li data-i18n="services.buyout_f2">Accounts, logins, and documentation handed to you or your developer</li>
+                  <li data-i18n="services.buyout_f3">CWR hosting, maintenance, and support stop at handoff</li>
+                </ul>
+                <a href="#contact" class="enterprise-cta" onclick="prefillContactForm('Ownership Upgrade (Buyout Option)', 'Interested in Ownership Upgrade buyout ($8,000–$15,000 range). Please share what is included for source-code/IP transfer and handoff.'); if(typeof switchToPage === 'function') { switchToPage('contact'); } return false;">
+                  <ion-icon name="document-text-outline"></ion-icon>
+                  <span data-i18n="services.buyout_cta">Discuss Ownership Transfer</span>
+                </a>
+              </div>
+            </div>
 
             <div class="sp-extras" id="sp-extras">
               <div class="sp-extras-col">
@@ -2364,18 +2271,18 @@
             </div>
 
             <h3 class="h3 service-title standard-addons-heading" id="sp-care" data-i18n="services.maint_title">Maintenance Plans</h3>
-            <p class="maintenance-billing-lead" data-i18n="services.maint_lead">For sites you own. Essential covers a website; Standard and Priority cover a website and app. Annual pricing: Essential $617/year · Standard $1,170/year · Priority $2,340/year. Paying annually <strong>saves 35%</strong>.</p>
+            <p class="maintenance-billing-lead" data-i18n="services.maint_lead">Annual pricing: Essential $522/year · Standard $990/year · Priority $1,980/year. Paying annually <strong>saves 45%</strong> compared to month-to-month on any plan.</p>
             <p class="maintenance-billing-lead maintenance-promo-note" data-care-promo data-i18n="services.maint_promo" hidden></p>
-            <div class="sp-billing-toggle" role="group" aria-label="Billing period" data-billing-target="sp-care-grid">
+            <div class="sp-billing-toggle" role="group" aria-label="Billing period">
               <button type="button" class="sp-billing-btn" data-billing="monthly" aria-pressed="false"><span data-i18n="services.monthly_label">Monthly</span></button>
-              <button type="button" class="sp-billing-btn is-active" data-billing="annual" aria-pressed="true"><span data-i18n="services.ess_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span></button>
+              <button type="button" class="sp-billing-btn is-active" data-billing="annual" aria-pressed="true"><span data-i18n="services.ess_ann_label">Annual <span class="maintenance-save-badge">Save 45%</span></span></button>
             </div>
             <div class="enterprise-grid maintenance-tier-grid" id="sp-care-grid" data-billing="annual">
               <div class="enterprise-card maintenance-plan-card">
                 <span class="enterprise-card-badge">Essential</span>
                 <div class="enterprise-card-title" data-i18n="services.ess_title">Essential Care</div>
                 <div class="enterprise-card-sub" data-i18n="services.ess_sub">
-                  For a website you own: it stays hosted, secure, and online. Content changes and new features are quoted separately.
+                  Your website and app stay hosted, secure, and online. Content changes and new features are quoted separately.
                 </div>
 
                 <div class="maintenance-billing-row">
@@ -2387,17 +2294,17 @@
                 </div>
 
                 <div class="maintenance-billing-block maintenance-billing-block--annual">
-                  <span class="maintenance-billing-label" data-i18n="services.ess_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span>
-                  <div class="enterprise-price" data-care-annual="essential">$617<span class="enterprise-price-period">/yr</span></div>
+                  <span class="maintenance-billing-label" data-i18n="services.ess_ann_label">Annual <span class="maintenance-save-badge">Save 45%</span></span>
+                  <div class="enterprise-price" data-care-annual="essential">$522<span class="enterprise-price-period">/yr</span></div>
                   <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.ess_ann_note">Just $51/mo, paid yearly · save $331</div>
                 </div>
                 </div>
 
                 <ul class="enterprise-feature-list maintenance-plan-features">
-                  <li data-i18n="services.ess_f1">Website stays hosted, secure, and online</li>
-                  <li data-i18n="services.ess_f2">Security and software updates</li>
+                  <li data-i18n="services.ess_f1">Website and app stay hosted, secure, and online</li>
+                  <li data-i18n="services.ess_f2">App Store and Play Store updates 4 times a year</li>
                   <li data-i18n="services.ess_f3">Questions answered in 5 business days</li>
-                  <li data-i18n="services.ess_f4">If your site is down, reply in 1 business day — weekdays only</li>
+                  <li data-i18n="services.ess_f4">If your app is down, reply in 1 business day — weekdays only</li>
                   <li data-i18n="services.ess_f5">Website content changes and new features are quoted separately</li>
                 </ul>
               </div>
@@ -2409,7 +2316,7 @@
                 </div>
                 <div class="enterprise-card-title" data-i18n="services.std_title">Standard Care</div>
                 <div class="enterprise-card-sub" data-i18n="services.std_sub">
-                  For a website and app you own. Everything in Essential, plus monthly content, included features, and faster replies — $553 more a year, about $46 a month.
+                  Everything in Essential, plus monthly content, included features, and faster replies — $468 more a year, about $39 a month.
                 </div>
 
                 <div class="maintenance-billing-row">
@@ -2421,9 +2328,9 @@
                 </div>
 
                 <div class="maintenance-billing-block maintenance-billing-block--annual">
-                  <span class="maintenance-billing-label" data-i18n="services.std_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span>
-                  <div class="enterprise-price" data-care-annual="standard">$1,170<span class="enterprise-price-period">/yr</span></div>
-                  <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.std_ann_note">Just $98/mo, paid yearly · save $630</div>
+                  <span class="maintenance-billing-label" data-i18n="services.std_ann_label">Annual <span class="maintenance-save-badge">Save 45%</span></span>
+                  <div class="enterprise-price" data-care-annual="standard">$990<span class="enterprise-price-period">/yr</span></div>
+                  <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.std_ann_note">Just $83/mo, paid yearly · save $810</div>
                 </div>
                 </div>
 
@@ -2440,7 +2347,7 @@
                 <span class="enterprise-card-badge">Priority</span>
                 <div class="enterprise-card-title" data-i18n="services.pri_title">Priority Care</div>
                 <div class="enterprise-card-sub" data-i18n="services.pri_sub">
-                  Everything in Standard, plus weekly content, faster replies, and first place in line — $1,170 more a year, about $98 a month.
+                  Everything in Standard, plus weekly content, faster replies, and first place in line — $990 more a year, about $83 a month.
                 </div>
 
                 <div class="maintenance-billing-row">
@@ -2452,9 +2359,9 @@
                 </div>
 
                 <div class="maintenance-billing-block maintenance-billing-block--annual">
-                  <span class="maintenance-billing-label" data-i18n="services.pri_ann_label">Annual <span class="maintenance-save-badge">Save 35%</span></span>
-                  <div class="enterprise-price" data-care-annual="priority">$2,340<span class="enterprise-price-period">/yr</span></div>
-                  <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.pri_ann_note">Just $195/mo, paid yearly · save $1,260</div>
+                  <span class="maintenance-billing-label" data-i18n="services.pri_ann_label">Annual <span class="maintenance-save-badge">Save 45%</span></span>
+                  <div class="enterprise-price" data-care-annual="priority">$1,980<span class="enterprise-price-period">/yr</span></div>
+                  <div class="enterprise-price-note maintenance-billing-note" data-i18n="services.pri_ann_note">Just $165/mo, paid yearly · save $1,620</div>
                 </div>
                 </div>
 
@@ -2489,32 +2396,19 @@
               <div class="sp-faq-list">
                 <details class="sp-faq-q" name="sp-faq" open>
                   <summary><span data-i18n="services.faq_q1">How long until my site is live?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a1">A Monthly Website Plan site is live in about a week. A site with its own iOS and Android app (Standard and Priority plans, or an app package) takes 2&ndash;3 weeks, and a Link Tree page takes 3&ndash;5 days. Bigger platforms get scheduled after a short discovery call.</p></div>
+                  <div class="sp-faq-a"><p data-i18n="services.faq_a1">Most sites are live in about 1&ndash;2 weeks. A Link Tree page takes 3&ndash;5 days, and a website with its own iOS and Android app takes 2&ndash;3 weeks. Bigger platforms get scheduled after a short discovery call.</p></div>
                 </details>
                 <details class="sp-faq-q" name="sp-faq">
                   <summary><span data-i18n="services.faq_q2">What do I pay upfront?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a2">On a monthly plan, $0: no deposit and no setup fee, just your monthly price. If you buy an ownership package, you see a free mockup first; then 50% starts the build and the other 50% is due when your site goes live. You pay through your client portal with Zelle, PayPal or Venmo.</p></div>
+                  <div class="sp-faq-a"><p data-i18n="services.faq_a2">Nothing to see your design &mdash; you get a free mockup first. If you like it, 50% starts the build and the other 50% is due when your site goes live. You pay through your client portal with Zelle, PayPal or Venmo, and every package includes your first month of care.</p></div>
                 </details>
                 <details class="sp-faq-q" name="sp-faq">
-                  <summary><span data-i18n="services.faq_q9">What does the 12-month plan mean?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a9">Monthly plans have a 12-month minimum: you pay your plan&rsquo;s price for at least the first 12 months, monthly or once a year (which saves 35%). That minimum is what lets us build your site for $0 down.</p></div>
-                </details>
-                <details class="sp-faq-q" name="sp-faq">
-                  <summary><span data-i18n="services.faq_q10">What happens after 12 months?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a10">Your plan goes month-to-month. Keep it as long as you like, or cancel anytime with 30 days&rsquo; notice.</p></div>
-                </details>
-                <details class="sp-faq-q" name="sp-faq">
-                  <summary><span data-i18n="services.faq_q3">Who owns the website?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a3">On a monthly plan, CodeWithRuben owns and hosts the site. You own your domain and your content: your business name, logo, photos, and text. Want to own the site itself? Pick an ownership package instead, or buy your site later.</p></div>
-                </details>
-                <details class="sp-faq-q" name="sp-faq">
-                  <summary><span data-i18n="services.faq_q11">Can I buy my site later?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <!-- TODO(Ruben): buyout price for plan sites; edit services.faq_a11 (EN + ES) in i18n.js. -->
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a11">Yes. You can buy your plan site outright at any time; ask us for a buyout price. See <a href="#sp-own" class="sp-own-link" data-sp-own-link>Ownership options</a>.</p></div>
+                  <summary><span data-i18n="services.faq_q3">Do I own my website?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
+                  <div class="sp-faq-a"><p data-i18n="services.faq_a3">Your package is a license to use what we build. That way you can fully trust CodeWithRuben to manage the system made for your business: hosting, updates and support are all handled for you. If you&rsquo;d rather own the code outright, there&rsquo;s an Ownership Upgrade (buyout), usually $8,000&ndash;$15,000 &mdash; most often chosen by larger companies with their own tech team. After a buyout, hosting and support from CWR end.</p></div>
                 </details>
                 <details class="sp-faq-q" name="sp-faq">
                   <summary><span data-i18n="services.faq_q4">What does a care plan cover?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a4">Care plans are for sites you own: hosting, security, and keeping things running. <strong>Essential</strong> ($79/mo) covers a website. <strong>Standard</strong> ($150/mo) covers a website and app, with monthly updates and new features on request. <strong>Priority</strong> ($300/mo) adds weekly updates and the fastest replies. Paying yearly saves 35%.</p></div>
+                  <div class="sp-faq-a"><p data-i18n="services.faq_a4">Hosting, security and keeping your site and app running. <strong>Essential</strong> ($79/mo) covers the basics, with app store updates 4 times a year. <strong>Standard</strong> ($150/mo) adds monthly updates and new features on request. <strong>Priority</strong> ($300/mo) adds weekly updates and the fastest replies. Paying yearly saves 45%.</p></div>
                 </details>
                 <details class="sp-faq-q" name="sp-faq">
                   <summary><span data-i18n="services.faq_q5">Can I cancel my care plan?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
@@ -2522,11 +2416,11 @@
                 </details>
                 <details class="sp-faq-q" name="sp-faq">
                   <summary><span data-i18n="services.faq_q6">I already have a domain. Can I keep it?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a6">Yes. You keep your domain and we point it to your new site. No domain yet? We&rsquo;ll register one for you, and it&rsquo;s covered by your plan.</p></div>
+                  <div class="sp-faq-a"><p data-i18n="services.faq_a6">Yes. You keep your domain and we point it to your new site. No domain yet? We&rsquo;ll register one for you, and it&rsquo;s covered by your care plan.</p></div>
                 </details>
                 <details class="sp-faq-q" name="sp-faq">
                   <summary><span data-i18n="services.faq_q7">Do you build in Spanish?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
-                  <div class="sp-faq-a"><p data-i18n="services.faq_a7">Yes. Every plan and package includes English and Spanish.</p></div>
+                  <div class="sp-faq-a"><p data-i18n="services.faq_a7">Yes. Every package includes English and Spanish.</p></div>
                 </details>
                 <details class="sp-faq-q" name="sp-faq">
                   <summary><span data-i18n="services.faq_q8">How do I ask for a change or report a problem?</span><span class="sp-faq-icon" aria-hidden="true"></span></summary>
@@ -9303,7 +9197,7 @@
   <script src="/assets/js/portfolio-built-in-data.js?v=chair-studio-20261015"></script>
   <script src="/assets/js/portfolio-assets.js?v=phone-cards-20261115"></script>
   <script src="/assets/js/business-systems-data.js?v=pricing-20261029"></script>
-  <script src="/assets/js/care-pricing.js?v=plans1-20261206"></script>
+  <script src="/assets/js/care-pricing.js?v=sales1-20261202"></script>
   <script src="/assets/js/blog-covers.js?v=category-covers-20261015"></script>
   <script src="/assets/js/lead-match.js?v=leads-flow-20261010"></script>
   <script src="/assets/js/business-doc-shared.js?v=compare-terms-20261109"></script>
@@ -9315,7 +9209,7 @@
   <script src="/assets/js/media-url.js?v=webm1-20261204"></script>
   <script src="/assets/js/portfolio-detail-shared.js?v=pages1-20261125"></script>
   <script src="/assets/js/email-templates-client.js?v=email-links-20261203"></script>
-  <script src="/assets/js/i18n.js?v=plans1-20261206"></script>
+  <script src="/assets/js/i18n.js?v=herotext1-20261205"></script>
   <!--
     - Admin-only scripts: loaded on /admin or after admin sign-in, never for
       public visitors (they were ~220 KB gz of the homepage). Order matches the
@@ -9374,7 +9268,7 @@
   </script>
   <script src="/assets/js/admin-ui.js?v=uxpass-20261030"></script>
   <script src="/assets/js/kits-catalog.js?v=gate3-20261128"></script>
-  <script src="/assets/js/script.js?v=plans1-20261206"></script>
+  <script src="/assets/js/script.js?v=showcase6-20261204"></script>
   <script src="/assets/js/business-systems.js?v=pricing-20261029"></script>
 
   <!--

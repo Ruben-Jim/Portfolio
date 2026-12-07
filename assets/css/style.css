@@ -5638,76 +5638,14 @@ body.package-examples-open {
   text-decoration-color: var(--orange-yellow-crayola);
 }
 
-/* Monthly plans: the main offer, above the "Own it outright" packages. */
-.sp-plans {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 18px;
+/* Both labels carry data-i18n, so the state swap is CSS, not textContent. */
+.sp-reveal-btn[aria-expanded="false"] .sp-reveal-hide,
+.sp-reveal-btn[aria-expanded="true"] .sp-reveal-show {
+  display: none;
 }
 
-.sp-plans-eyebrow {
-  margin: 0 0 6px;
-  font-size: var(--fs-8);
-  font-weight: var(--fw-600);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--orange-yellow-crayola);
-}
-
-.services-pricing .sp-plans-title {
-  margin: 0 0 10px;
-}
-
-.sp-plans .sp-billing-toggle {
-  align-self: flex-start;
-}
-
-.sp-plan-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.sp-plan-terms {
-  margin: -6px 0 14px;
-  font-size: var(--fs-8);
-  font-weight: var(--fw-500);
-  color: var(--white-2);
-}
-
-.sp-plan-card .maintenance-plan-features {
-  flex: 1 0 auto;
-  margin-bottom: 18px;
-}
-
-.sp-plan-card .sp-plan-cta {
-  align-self: stretch;
-  justify-content: center;
-}
-
-.sp-plan-own-note {
-  margin: 12px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--light-gray-70);
-}
-
-.sp-own-link {
-  display: inline;
-  color: var(--orange-yellow-crayola);
-  text-decoration: underline;
-  text-decoration-color: hsla(45, 70%, 55%, 0.42);
-  text-underline-offset: 3px;
-}
-
-.sp-own-link:hover,
-.sp-own-link:focus-visible {
-  text-decoration-color: var(--orange-yellow-crayola);
-}
-
-.services-pricing .sp-own-title {
-  margin-top: 12px;
-  margin-bottom: 8px;
-  scroll-margin-top: 24px;
+.sp-buyout[hidden] {
+  display: none;
 }
 
 .services-pricing .maintenance-policies-note {

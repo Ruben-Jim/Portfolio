@@ -44,10 +44,9 @@
     'services-pricing': {
       path: '/services-pricing/',
       image: 'services.jpg',
-      // $79 is the Essential monthly price, fixed in care-pricing.js (not admin-editable).
-      title: 'Services & Pricing | Websites from $79/mo, $0 Down',
+      title: 'Services & Pricing | Web & Mobile Apps from {pkg_from}',
       description:
-        'A branded website for $79/month with $0 down: hosting, updates, and an owner admin included. Website + app plans too, or own it outright from {pkg_from}.',
+        'Starter, Multi-Page, and Website + App packages from {pkg_from}. First month of care included. Clear pricing before we start.',
       robots: INDEX
     },
     'business-systems': {
@@ -69,7 +68,7 @@
       image: 'hire-me.jpg',
       title: 'Start a Project | Hire CodeWithRuben',
       description:
-        'Tell us what you need — site, mobile app, or full operations system. Monthly plans with $0 down, or own it outright from {pkg_from}. Remote-friendly.',
+        'Tell us what you need — site, mobile app, or full operations system. Packages from {pkg_from}. Remote-friendly.',
       robots: INDEX
     },
     resume: {
