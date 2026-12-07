@@ -592,6 +592,7 @@
       firebaseProjectId: existing.firebaseProjectId || '',
       businessDocId: existing.businessDocId || '',
       portfolioProjectId: existing.portfolioProjectId || '',
+      linktreeSlug: existing.linktreeSlug || '',
       notes: existing.notes || '',
       milestones: Array.isArray(existing.milestones) ? existing.milestones : [],
       enabledModules: Array.isArray(existing.enabledModules) ? existing.enabledModules.slice() : [],
@@ -628,6 +629,7 @@
       firebaseProjectId: String(row.firebaseProjectId || '').slice(0, 120),
       businessDocId: String(row.businessDocId || '').slice(0, 80),
       portfolioProjectId: String(row.portfolioProjectId || '').slice(0, 80),
+      linktreeSlug: String(row.linktreeSlug || '').toLowerCase().slice(0, 60),
       demoBranch: String(row.demoBranch || '').slice(0, 120),
       deliveryStage: deliveryStageOf(row),
       clientRepoUrl: String(row.clientRepoUrl || '').slice(0, 500),
@@ -1228,6 +1230,8 @@
     if (demoBranchEl) demoBranchEl.value = p.demoBranch || '';
     var clientRepoEl = document.getElementById('hub-client-repo-url');
     if (clientRepoEl) clientRepoEl.value = p.clientRepoUrl || '';
+    var linktreeSlugEl = document.getElementById('hub-linktree-slug');
+    if (linktreeSlugEl) linktreeSlugEl.value = p.linktreeSlug || '';
     var stageEl = document.getElementById('hub-delivery-stage');
     if (stageEl) stageEl.value = deliveryStageOf(p);
     fillHubTemplateSelect(p.portfolioProjectId || '');
@@ -1307,6 +1311,19 @@
       console.warn('Install page projection not written (rules not deployed?)', e);
     }
 
+    // Link Tree slug → project index for the public linktreeShows function.
+    var oldSlug = existing ? existing.linktreeSlug || '' : '';
+    var newSlug = payload.linktreeSlug || '';
+    if (oldSlug !== newSlug) {
+      try {
+        if (oldSlug) await window.rtdbSet(window.rtdbRef(window.rtdb, 'linktreeSites/' + oldSlug), null);
+        if (newSlug) await window.rtdbSet(window.rtdbRef(window.rtdb, 'linktreeSites/' + newSlug), { projectId: savedId });
+      } catch (e) {
+        console.warn('Link Tree slug index not written (rules not deployed?)', e);
+        if (window.CwrUI) window.CwrUI.toast('Saved, but the Link Tree slug did not link up. Deploy the database rules, then save again.', { tone: 'danger' });
+      }
+    }
+
     await fetchAgencyProjectsOnce();
     if (closeModalAfter) closeModal('project-hub-editor-modal');
     return savedId;
@@ -1324,7 +1341,19 @@
         : '';
     var stageEl = document.getElementById('hub-delivery-stage');
     var deliveryStage = stageEl ? stageEl.value : 'demo';
+    // Link Tree slug turns on "My shows" in the portal (functions/linktree-shows.js).
+    var linktreeSlug = ((document.getElementById('hub-linktree-slug') || {}).value || '').trim().toLowerCase();
+    if (linktreeSlug && !/^[a-z0-9][a-z0-9-]{1,58}$/.test(linktreeSlug)) {
+      if (window.CwrUI) window.CwrUI.toast('Link Tree slug: lowercase letters, numbers and dashes only.', { tone: 'danger' });
+      return;
+    }
+    var slugOwner = linktreeSlug && agencyProjects.find(function (x) { return x.linktreeSlug === linktreeSlug && x.id !== id; });
+    if (slugOwner) {
+      if (window.CwrUI) window.CwrUI.toast('That Link Tree slug is already used by ' + (slugOwner.clientName || 'another project') + '.', { tone: 'danger' });
+      return;
+    }
     var payload = buildHubWritePayload(existing || {}, {
+      linktreeSlug: linktreeSlug,
       leadId: document.getElementById('hub-lead-id').value.trim(),
       clientName: document.getElementById('hub-client-name').value.trim(),
       clientEmail: (document.getElementById('hub-client-email') || {}).value.trim(),

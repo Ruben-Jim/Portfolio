@@ -33,6 +33,8 @@ const PUBLIC = [
   'link-in-bio.html',
   'kits',                // template kit sales pages (kits/courses.html)
   'testimonial.html',
+  'pay.html',            // in-person payment QRs (/pay), noindex, not linked
+  'pay.webmanifest',
   'admin.webmanifest',   // home-screen admin app (added on /admin only)
   'admin-sw.js',         // admin push notifications; must sit at the root
   'robots.txt',

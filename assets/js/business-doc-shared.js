@@ -22,13 +22,9 @@
 
   /**
    * Invoice payment destinations (portal Pay now + PDF footer).
-   * Keep handles in sync with PORTAL_PAYMENT_METHODS in client-portal.js.
+   * The list lives in payment-methods.js (load it before this file).
    */
-  var CWR_INVOICE_PAYMENT_METHODS = [
-    { id: 'zelle', label: 'Zelle', handle: 'ruben.jim.co@gmail.com or 559 653 7380' },
-    { id: 'paypal', label: 'PayPal', handle: 'jruben447@gmail.com' },
-    { id: 'venmo', label: 'Venmo', handle: '@RubenDEV' }
-  ];
+  var CWR_INVOICE_PAYMENT_METHODS = window.CwrPaymentMethods || [];
 
   function buildInvoicePaymentMethodsHtml() {
     return CWR_INVOICE_PAYMENT_METHODS.map(function (m) {

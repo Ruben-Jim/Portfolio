@@ -1,0 +1,14 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - group "Payment method" [ref=e3]:
+      - button "Zelle" [ref=e4] [cursor=pointer]
+      - button "PayPal" [ref=e5] [cursor=pointer]
+      - button "Venmo" [pressed] [ref=e6] [cursor=pointer]
+    - paragraph [ref=e7]: Venmo
+    - button "Show QR full screen" [active] [ref=e8]:
+      - img "Scan to pay with Venmo" [ref=e12]
+    - paragraph [ref=e10]: "@RubenDEV"
+    - paragraph [ref=e11]: Add your business name in the note.
+  - dialog "Payment QR, full screen" [ref=e13]:
+    - img "Scan to pay with Venmo" [ref=e14]
+    - paragraph [ref=e15]: Venmo · @RubenDEV

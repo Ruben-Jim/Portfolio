@@ -1223,14 +1223,48 @@ function jsonEndpoint(handler) {
 
 const PUBLIC_JSON = { region: "us-central1", cors: true, invoker: "public", memory: "256MiB", timeoutSeconds: 30 };
 
+// "My shows" helpers for portalApi. Geocoding: OpenStreetMap Nominatim with a
+// generic client name; any failure just means no map pin. Flyers: Storage
+// linktreeFlyers/<projectId>/, read through a download-token URL.
+const portalShowDeps = {
+  async geocode(address) {
+    try {
+      const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=" + encodeURIComponent(address);
+      const res = await fetch(url, { headers: { "User-Agent": "CWR-linktree/1.0" }, signal: AbortSignal.timeout(4000) });
+      if (!res.ok) return null;
+      const hit = (await res.json())[0];
+      return hit ? { lat: Number(hit.lat), lng: Number(hit.lon) } : null;
+    } catch (err) {
+      return null;
+    }
+  },
+  async saveFlyer(projectId, showId, dataUrl) {
+    const bucket = admin.storage().bucket();
+    const path = "linktreeFlyers/" + projectId + "/" + showId + "-" + Date.now() + ".jpg";
+    const token = require("crypto").randomUUID();
+    const buf = Buffer.from(String(dataUrl).split(",")[1] || "", "base64");
+    await bucket.file(path).save(buf, {
+      contentType: "image/jpeg",
+      metadata: { cacheControl: "public, max-age=31536000", metadata: { firebaseStorageDownloadTokens: token } },
+    });
+    return "https://firebasestorage.googleapis.com/v0/b/" + bucket.name + "/o/" + encodeURIComponent(path) + "?alt=media&token=" + token;
+  },
+};
+
 exports.portalApi = onRequest(PUBLIC_JSON, jsonEndpoint((body) =>
-  portalApi.handle(admin.database(), body, Date.now(), (ev) => pushToAdmin(adminPush.forPortal(ev)))));
+  portalApi.handle(admin.database(), body, Date.now(), (ev) => pushToAdmin(adminPush.forPortal(ev)), portalShowDeps)));
 
 // A prospect opened rubenjimenez.dev/preview/<slug>/ (functions/preview-opens.js):
 // counts registered previews only, one admin push per visit.
 const previewOpens = require("./preview-opens");
 exports.previewOpen = onRequest(PUBLIC_JSON, jsonEndpoint((body) =>
   previewOpens.handle(admin.database(), body, Date.now(), (ev) => pushToAdmin(adminPush.forPreviewOpen(ev)))));
+
+// A Link Tree page's upcoming/past shows (functions/linktree-shows.js). Private
+// addresses only after their unlock time.
+const linktreeShows = require("./linktree-shows");
+exports.linktreeShows = onRequest(PUBLIC_JSON, jsonEndpoint((body) =>
+  linktreeShows.handle(admin.database(), body, Date.now())));
 
 exports.dmSession = onRequest(PUBLIC_JSON, jsonEndpoint((body, req) =>
   dmSession.handle({ db: admin.database(), auth: admin.auth() }, body, clientIp(req), Date.now())));

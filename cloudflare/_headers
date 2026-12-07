@@ -37,6 +37,10 @@
   X-Robots-Tag: noindex
 /testimonial.html
   X-Robots-Tag: noindex
+/pay
+  X-Robots-Tag: noindex
+/pay.html
+  X-Robots-Tag: noindex
 /preview
   X-Robots-Tag: noindex
 /preview/*

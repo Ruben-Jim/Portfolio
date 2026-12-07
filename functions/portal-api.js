@@ -14,6 +14,9 @@
  *   submitTicket  { token, title, area, details }            → { ticket }
  *   replyTicket   { token, ref, verdict: 'ok'|'not-working', note } → { ticket }
  *   signContract  { token, docId, signedByName, agreedToTerms, userAgent }
+ *   listShows     { token }                                  → { shows }   (Link Tree "My shows",
+ *   saveShow      { token, show, flyer? }                    → { show }     only when the project
+ *   deleteShow    { token, id }                              → { deleted }  has a linktreeSlug)
  */
 
 // Internal hub fields the client never needs to see.
@@ -23,6 +26,11 @@ const PRIVATE_PROJECT_FIELDS = [
 ];
 
 const crypto = require("crypto");
+const linktreeShows = require("./linktree-shows");
+
+const MAX_SHOWS = 40;
+const MAX_FLYER_CHARS = 600000; // ~440 KB JPEG as a data URL
+const FLYER_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 
 const PLAN_TIERS = ["essential", "standard", "priority"];
 const PLAN_TITLES = { essential: "Essential Care", standard: "Standard Care", priority: "Priority Care" };
@@ -256,10 +264,69 @@ async function tellAdmin(notify, ctx, ev) {
   }
 }
 
-async function handle(db, body, now, notify) {
+// Link Tree "My shows". deps = { geocode(address) → {lat,lng}|null,
+// saveFlyer(projectId, showId, dataUrl) → url } (functions/index.js).
+async function handleShows(db, ctx, action, body, now, deps) {
+  if (!str(ctx.hub.linktreeSlug, 60)) throw new PortalError(403, "Shows aren't turned on for this project.");
+  const ref = db.ref("linktreeShows/" + ctx.projectId);
+  const all = (await ref.once("value")).val() || {};
+
+  if (action === "listShows") {
+    const shows = Object.values(all).filter((s) => s && s.date)
+      .sort((a, b) => linktreeShows.showStartMs(a) - linktreeShows.showStartMs(b));
+    return { shows };
+  }
+
+  if (action === "deleteShow") {
+    const id = str(body.id, 40);
+    if (!id || !all[id]) throw new PortalError(404, "We couldn't find that show.");
+    await db.ref("linktreeShows/" + ctx.projectId + "/" + id).set(null);
+    return { deleted: id };
+  }
+
+  // saveShow
+  const input = (body && body.show) || {};
+  const id = str(input.id, 40);
+  const existing = id ? all[id] : null;
+  if (id && !existing) throw new PortalError(404, "We couldn't find that show.");
+  if (!id && Object.keys(all).length >= MAX_SHOWS) throw new PortalError(400, "You have " + MAX_SHOWS + " shows saved. Delete an old one first.");
+  const flyer = body.flyer == null ? "" : String(body.flyer);
+  if (flyer && (flyer.length > MAX_FLYER_CHARS || !FLYER_RE.test(flyer))) throw new PortalError(400, "The flyer must be a JPEG under about 400 KB.");
+  if (flyer && !(deps && typeof deps.saveFlyer === "function")) throw new PortalError(400, "Flyer upload isn't available.");
+
+  let show;
+  try {
+    show = linktreeShows.cleanShow(Object.assign({}, input, {
+      createdAt: existing ? existing.createdAt : now,
+      flyerUrl: existing ? existing.flyerUrl : "",
+      lat: existing ? existing.lat : null,
+      lng: existing ? existing.lng : null,
+    }), now);
+  } catch (err) {
+    throw new PortalError(err.status || 400, err.message);
+  }
+  show.id = id || ref.push().key;
+  if (!existing || existing.address !== show.address) {
+    let pin = null;
+    if (show.address && deps && typeof deps.geocode === "function") {
+      try { pin = await deps.geocode(show.address); } catch (e) { pin = null; }
+    }
+    show.lat = pin && isFinite(pin.lat) ? Number(pin.lat) : null;
+    show.lng = pin && isFinite(pin.lng) ? Number(pin.lng) : null;
+  }
+  if (flyer) show.flyerUrl = await deps.saveFlyer(ctx.projectId, show.id, flyer);
+  await db.ref("linktreeShows/" + ctx.projectId + "/" + show.id).set(show);
+  return { show };
+}
+
+async function handle(db, body, now, notify, deps) {
   now = now || Date.now();
   const action = str(body && body.action, 40);
   const ctx = await resolveToken(db, body && body.token, now);
+
+  if (action === "listShows" || action === "saveShow" || action === "deleteShow") {
+    return handleShows(db, ctx, action, body, now, deps);
+  }
 
   if (action === "load") {
     const [docsSnap, delSnap, sigSnap, maintSnap] = await Promise.all([

@@ -33,29 +33,17 @@
 
   /**
    * How CWR receives portal payments — invoices and maintenance plans both use
-   * these (Zelle / PayPal / Venmo). Each method shows a cropped QR, not the
-   * original screenshot. Keep QR files in assets/images/payments/.
+   * these. The list lives in payment-methods.js (shared with /pay and the
+   * invoice PDF); each method shows a cropped QR, not the original screenshot.
    */
-  var PORTAL_PAYMENT_METHODS = [
-    {
-      id: 'zelle',
-      label: 'Zelle',
-      qr: '/assets/images/payments/zelle-qr.png',
-      hint: 'Open your bank or Zelle app and scan. Put the memo below in the note.'
-    },
-    {
-      id: 'paypal',
-      label: 'PayPal',
-      qr: '/assets/images/payments/paypal-qr.png?v=full-20260820',
-      hint: 'Open PayPal and scan. Put the memo below in the note.'
-    },
-    {
-      id: 'venmo',
-      label: 'Venmo',
-      qr: '/assets/images/payments/venmo-qr.png',
-      hint: 'Open Venmo and scan. Put the memo below in the note.'
-    }
-  ];
+  var PORTAL_PAYMENT_METHODS = (window.CwrPaymentMethods || []).map(function (m) {
+    return {
+      id: m.id,
+      label: m.label,
+      qr: m.qr,
+      hint: 'Open ' + m.app + ' and scan. Put the memo below in the note.'
+    };
+  });
 
   /** Keep in sync with business-doc-shared.js MAINTENANCE_PLANS + Services & Pricing. */
   var MAINTENANCE_PLANS = [
@@ -3780,11 +3768,14 @@
         ? renderMaintenanceSupportSection(maint, project)
         : '';
     var footer = renderStatusFooter(project);
+    // Link Tree clients: "My shows" (assets/js/portal-shows.js).
+    var showsSection = window.PortalShows ? window.PortalShows.renderSectionHtml(project) : '';
     inner.innerHTML =
       brand +
       showcaseHtml +
       guideHtml +
       '<div class="client-portal-grid">' +
+      showsSection +
       docsSection +
       supportSection +
       footer +
@@ -3808,6 +3799,7 @@
     bindPortalSignedViewButtons(inner);
     bindPortalPayButtons(inner);
     bindMaintenanceSupportSection(inner, portalCtx, project, maint);
+    if (showsSection) window.PortalShows.mount(inner, portalApi);
     mountPortalDmChrome(project, portalCtx);
   }
 

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pay — CodeWithRuben</title>
+  <!-- In-person payment QRs (docs/superpowers/specs/2026-12-07-pay-qr-page-design.md).
+       Its own shell: no style.css, no script.js, no Firebase. Not linked from the site.
+       Methods come from assets/js/payment-methods.js. -->
+  <meta name="theme-color" content="#050505">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pay">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="/pay.webmanifest">
+  <link rel="icon" href="/assets/images/logo/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/logo/logo.png">
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #141416;
+      --line: #2a2a2e;
+      --text: #f5f5f5;
+      --muted: #a3a3a8;
+      --accent: hsl(45, 100%, 72%);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 440px;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    }
+
+    .methods {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 6px;
+      width: 100%;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .method {
+      appearance: none;
+      min-height: 44px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .method[aria-pressed="true"] {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .qr-button {
+      appearance: none;
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 16px;
+      background: #fff;
+      cursor: zoom-in;
+    }
+
+    .qr-button img,
+    .full img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    .label {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .handle {
+      margin: -12px 0 0;
+      color: var(--text);
+      font-size: 16px;
+      text-align: center;
+      word-break: break-word;
+      user-select: all;
+    }
+
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .full {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      background: #fff;
+      color: #111;
+      cursor: zoom-out;
+    }
+
+    .full[hidden] { display: none; }
+
+    .full img { width: min(100%, 80vh); }
+
+    .full p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="methods" role="group" aria-label="Payment method" id="pay-methods"></div>
+    <p class="label" id="pay-label"></p>
+    <button type="button" class="qr-button" id="pay-qr-button" aria-label="Show QR full screen">
+      <img id="pay-qr" alt="" width="400" height="400">
+    </button>
+    <p class="handle" id="pay-handle"></p>
+    <p class="note">Add your business name in the note.</p>
+  </main>
+
+  <div class="full" id="pay-full" role="dialog" aria-label="Payment QR, full screen" hidden>
+    <img id="pay-full-qr" alt="">
+    <p id="pay-full-label"></p>
+  </div>
+
+  <script src="/assets/js/payment-methods.js?v=pay1-20261207"></script>
+  <script>
+    (function () {
+      'use strict';
+      var STORE_KEY = 'cwr_pay_method';
+      var methods = window.CwrPaymentMethods || [];
+      var bar = document.getElementById('pay-methods');
+      var label = document.getElementById('pay-label');
+      var qr = document.getElementById('pay-qr');
+      var qrButton = document.getElementById('pay-qr-button');
+      var handle = document.getElementById('pay-handle');
+      var full = document.getElementById('pay-full');
+      var fullQr = document.getElementById('pay-full-qr');
+      var fullLabel = document.getElementById('pay-full-label');
+
+      function saved() {
+        try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
+      }
+
+      function show(id) {
+        var m = methods.filter(function (x) { return x.id === id; })[0] || methods[0];
+        if (!m) return;
+        label.textContent = m.label;
+        qr.src = m.qr;
+        qr.alt = 'Scan to pay with ' + m.label;
+        fullQr.src = m.qr;
+        fullQr.alt = qr.alt;
+        fullLabel.textContent = m.label + ' · ' + m.handle;
+        handle.textContent = m.handle;
+        Array.prototype.forEach.call(bar.children, function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.id === m.id));
+        });
+        try { localStorage.setItem(STORE_KEY, m.id); } catch (e) { /* private mode */ }
+      }
+
+      methods.forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'method';
+        b.dataset.id = m.id;
+        b.textContent = m.label;
+        b.addEventListener('click', function () { show(m.id); });
+        bar.appendChild(b);
+        new Image().src = m.qr; // preload so switching is instant
+      });
+
+      qrButton.addEventListener('click', function () { full.hidden = false; });
+      full.addEventListener('click', function () { full.hidden = true; });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') full.hidden = true;
+      });
+
+      show(saved());
+    })();
+  </script>
+</body>
+
+</html>

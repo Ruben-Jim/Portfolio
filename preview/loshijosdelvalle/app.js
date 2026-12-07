@@ -37,8 +37,10 @@
   // ── Lightbox ──
   var lb = $('#lb');
   if (lb) {
-    $$('[data-zoom]').forEach(function (b) {
-      b.addEventListener('click', function () { $('img', lb).src = b.getAttribute('data-zoom'); lb.classList.add('on'); });
+    // Delegated, so flyers added later (live shows) open too.
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-zoom]');
+      if (b && b.getAttribute('data-zoom')) { $('img', lb).src = b.getAttribute('data-zoom'); lb.classList.add('on'); }
     });
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'BUTTON') lb.classList.remove('on'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('on'); });
@@ -169,4 +171,118 @@
   });
 
   setMode('public');
+
+  // ── Live shows ──
+  // The band's own shows (portal "My shows", or this preview's /shows/ demo)
+  // replace the example card. With none saved, the demo above stays as is.
+  function tx(es, en) { return document.documentElement.lang === 'en' ? en : es; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function whenText(s) {
+    var d = new Date(s.date + 'T12:00:00');
+    var loc = tx('es-MX', 'en-US');
+    var day = d.toLocaleDateString(loc, { weekday: 'short', month: 'short', day: 'numeric' });
+    var hm = s.start.split(':'), h = Number(hm[0]);
+    var time = (h % 12 || 12) + ':' + hm[1] + ' ' + (h < 12 ? 'AM' : 'PM');
+    var doors = '';
+    if (s.doors) { var dh = Number(s.doors.split(':')[0]); doors = ' · ' + tx('Puertas ', 'Doors ') + (dh % 12 || 12) + ':' + s.doors.split(':')[1] + ' ' + (dh < 12 ? 'AM' : 'PM'); }
+    return day + ' · ' + time + doors;
+  }
+  function span(secs) {
+    var d = Math.floor(secs / 86400);
+    var hms = pad(Math.floor(secs % 86400 / 3600)) + ':' + pad(Math.floor(secs % 3600 / 60)) + ':' + pad(secs % 60);
+    return d ? d + 'd ' + hms : hms;
+  }
+
+  var live = null;
+  function renderLive() {
+    var s = live.show;
+    clearInterval(timer);
+    var ex = $('.example', $('#next'));
+    if (ex) {
+      if (live.demo) { $('span', ex).removeAttribute('data-en'); $('span', ex).removeAttribute('data-es'); }
+      if (live.demo) $('span', ex).textContent = tx('Vista previa: este show lo agregaste tú, solo se ve en este teléfono', 'Preview: you added this show, only this phone sees it');
+      else ex.remove();
+    }
+    var inline = $('#modeInline'); if (inline) inline.remove();
+    $$('.lhv-seg').forEach(function (el) { el.remove(); });
+
+    var pub = $('[data-show="public"]'), priv = $('[data-show="private"]');
+    pub.hidden = false; priv.hidden = true;
+    var fly = $('.past', pub);
+    if (s.flyerUrl) { fly.hidden = false; fly.setAttribute('data-zoom', s.flyerUrl); $('img', fly).src = s.flyerUrl; $('img', fly).alt = 'Flyer ' + s.title; }
+    else fly.hidden = true;
+    fly.parentNode.classList.toggle('no-flyer', !s.flyerUrl);
+    var kind = $('.show-kind', pub); kind.textContent = s.venue || ''; kind.hidden = !s.venue; kind.removeAttribute('data-en');
+    var name = $('.show-name', pub); name.textContent = s.title;
+    var when = $('.show-when', pub); when.removeAttribute('data-en'); when.removeAttribute('data-es'); when.textContent = whenText(s);
+    var where = $('.show-where', pub);
+    where.textContent = s.locked || (s.isPrivate && !s.address) ? tx('Ubicación privada · dirección el día del evento', 'Private location · address on the day') : (s.address || '');
+    var chips = $('.chips', pub);
+    chips.innerHTML = (s.note ? '<span class="chip">' + esc(s.note) + '</span>' : '') +
+      (s.link ? '<a class="chip" href="' + esc(s.link) + '" target="_blank" rel="noopener">' + esc(tx('Boletos / info', 'Tickets / info')) + '</a>' : '');
+    chips.hidden = !chips.innerHTML;
+    var guests = $('.guests', pub); if (guests) guests.hidden = true;
+    reveal.classList.remove('on');
+
+    var mapbox = $('.mapbox');
+    if (s.locked) {
+      $('#cd').hidden = true;
+      mapbox.hidden = false;
+      lock.classList.remove('gone');
+      if (marker && map) { map.removeLayer(marker); marker = null; }
+      if (map) map.setView(FRESNO, 11, { animate: false });
+      dir.setAttribute('aria-disabled', 'true');
+      dir.removeAttribute('href');
+      var tick = function () {
+        var left = Math.max(0, Math.round((Number(s.unlockAt) - Date.now()) / 1000));
+        $('#lockT').textContent = span(left);
+        // The server decides when it unlocks. A phone clock that runs fast would
+        // otherwise ask every second, so ask at most every 15 s.
+        if (left === 0 && Date.now() - lastRefresh > 15000) { clearInterval(timer); setTimeout(refresh, 1500); }
+      };
+      tick(); timer = setInterval(tick, 1000);
+      return;
+    }
+    lock.classList.add('gone');
+    var hasPin = s.lat != null && s.lng != null;
+    mapbox.hidden = !hasPin;
+    if (hasPin) { placePin([Number(s.lat), Number(s.lng)], 15); if (map) setTimeout(function () { map.invalidateSize(); }, 0); }
+    if (s.mapsUrl) { dir.hidden = false; dir.removeAttribute('aria-disabled'); dir.href = s.mapsUrl; } else dir.hidden = true;
+    $('#cd').hidden = false;
+    var tickStart = function () { paint(Math.max(0, Math.round((Number(s.startMs) - Date.now()) / 1000))); };
+    tickStart(); timer = setInterval(tickStart, 1000);
+  }
+
+  function addPast(list) {
+    var rail = $('.rail');
+    if (!rail) return;
+    $$('[data-live-past]', rail).forEach(function (el) { el.remove(); });
+    list.slice().reverse().forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'past';
+      b.setAttribute('data-live-past', '');
+      var img = s.flyerUrl || '/img/portrait.jpg';
+      b.setAttribute('data-zoom', img);
+      var d = new Date(s.date + 'T12:00:00').toLocaleDateString(tx('es-MX', 'en-US'), { month: 'short', day: 'numeric' });
+      b.innerHTML = '<img src="' + esc(img) + '" alt="' + esc(s.title) + '" loading="lazy"><b>' + esc(s.title) + '</b><span>' + esc(d + (s.venue ? ' · ' + s.venue : '')) + '</span>';
+      rail.insertBefore(b, rail.firstChild);
+    });
+  }
+
+  var lastRefresh = 0;
+  function refresh() {
+    if (!window.LhvShows) return;
+    lastRefresh = Date.now();
+    window.LhvShows.load(document.body.getAttribute('data-shows-slug')).then(function (v) {
+      if (v.past.length) { live = live || {}; live.past = v.past; addPast(v.past); }
+      if (v.upcoming.length) { live = { show: v.upcoming[0], demo: !!v.demo, past: v.past }; renderLive(); }
+    });
+  }
+  document.addEventListener('lhv-lang', function () { if (live && live.show) renderLive(); if (live && live.past) addPast(live.past); });
+  refresh();
 })();

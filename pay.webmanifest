@@ -1,0 +1,14 @@
+{
+  "name": "CWR Pay",
+  "short_name": "Pay",
+  "description": "Payment QR codes to show in person",
+  "id": "/pay",
+  "start_url": "/pay",
+  "scope": "/pay",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    { "src": "/assets/images/logo/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

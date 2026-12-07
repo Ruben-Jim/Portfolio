@@ -230,3 +230,45 @@ ok(await fails(handle(db, { action: 'submitTicket', token: TA, title: '' }, NOW,
 reset();
 const still = await handle(db, { action: 'submitTicket', token: TA, title: 'Works anyway' }, NOW, async () => { throw new Error('push down'); });
 ok(still.ticket && still.ticket.title === 'Works anyway', "a failing alert never breaks the client's request");
+
+// ---- My shows (Link Tree): listShows / saveShow / deleteShow ----
+reset();
+data.agencyProjects.PA.linktreeSlug = 'banda';
+const show = { title: 'En La Sierrona', venue: 'La Sierrona', date: '2027-02-20', start: '18:30', address: '364 S Lind Ave, Fresno, CA' };
+const geoOk = { geocode: async () => ({ lat: 1, lng: 2 }), saveFlyer: async (p, id) => 'https://example.test/' + p + '/' + id + '.jpg' };
+const geoNone = { geocode: async () => null, saveFlyer: geoOk.saveFlyer };
+ok(await fails(handle(db, { action: 'listShows', token: TB }, NOW, null, geoOk), 403), 'showsOffWithoutSlug: a project without a Link Tree slug is refused');
+
+const saved = await handle(db, { action: 'saveShow', token: TA, show }, NOW, null, geoOk);
+const listed = await handle(db, { action: 'listShows', token: TA }, NOW, null, geoOk);
+ok(saved.show.id && listed.shows.length === 1 && listed.shows[0].lat === 1 && listed.shows[0].lng === 2, 'saveAndList: saved show is listed with its map pin');
+ok(getAt('linktreeShows/PA/' + saved.show.id + '/title') === 'En La Sierrona', 'saveAndList: stored under the token\'s project');
+
+const noGeo = await handle(db, { action: 'saveShow', token: TA, show: Object.assign({}, show, { address: 'somewhere odd' }) }, NOW, null, geoNone);
+ok(noGeo.show.lat === null && noGeo.show.address === 'somewhere odd', 'saveWithoutGeocode: saved without a pin');
+
+const edited = await handle(db, { action: 'saveShow', token: TA, show: Object.assign({}, saved.show, { title: 'Renamed' }) }, NOW, null, geoNone);
+ok(edited.show.id === saved.show.id && edited.show.lat === 1 && getAt('linktreeShows/PA/' + saved.show.id + '/title') === 'Renamed', 'edit keeps the id and the pin when the address is unchanged');
+
+setAt('linktreeShows/PB/theirs', Object.assign({ id: 'theirs' }, show, { title: 'B show' }));
+ok(await fails(handle(db, { action: 'saveShow', token: TA, show: Object.assign({}, show, { id: 'theirs', title: 'Hijacked' }) }, NOW, null, geoOk), 404)
+  && getAt('linktreeShows/PB/theirs/title') === 'B show' && !getAt('linktreeShows/PA/theirs'), 'cannotEditOtherProjectsShow: save refused, nothing written');
+ok(await fails(handle(db, { action: 'deleteShow', token: TA, id: 'theirs' }, NOW, null, geoOk), 404) && getAt('linktreeShows/PB/theirs'), 'cannotEditOtherProjectsShow: delete refused');
+
+const jpeg = 'data:image/jpeg;base64,' + 'A'.repeat(1000);
+ok(await fails(handle(db, { action: 'saveShow', token: TA, show, flyer: 'data:image/jpeg;base64,' + 'A'.repeat(700000) }, NOW, null, geoOk), 400), 'flyerChecks: too big refused');
+ok(await fails(handle(db, { action: 'saveShow', token: TA, show, flyer: 'data:image/png;base64,AAAA' }, NOW, null, geoOk), 400), 'flyerChecks: non-JPEG refused');
+const withFlyer = await handle(db, { action: 'saveShow', token: TA, show, flyer: jpeg }, NOW, null, geoOk);
+ok(withFlyer.show.flyerUrl === 'https://example.test/PA/' + withFlyer.show.id + '.jpg', 'flyerChecks: JPEG stored, URL saved on the show');
+ok(await fails(handle(db, { action: 'saveShow', token: TA, show, flyer: jpeg }, NOW, null, {}), 400), 'flyerChecks: no uploader → refused');
+
+const del = await handle(db, { action: 'deleteShow', token: TA, id: saved.show.id }, NOW, null, geoOk);
+ok(del.deleted === saved.show.id && !getAt('linktreeShows/PA/' + saved.show.id), 'deleteShow removes their show');
+
+reset();
+data.agencyProjects.PA.linktreeSlug = 'banda';
+data.linktreeShows = { PA: {} };
+for (let i = 0; i < 40; i++) data.linktreeShows.PA['s' + i] = Object.assign({ id: 's' + i }, show);
+ok(await fails(handle(db, { action: 'saveShow', token: TA, show }, NOW, null, geoOk), 400), 'fortyCap: 41st show refused');
+await handle(db, { action: 'saveShow', token: TA, show: Object.assign({}, show, { id: 's3', title: 'Edit ok' }) }, NOW, null, geoOk);
+ok(getAt('linktreeShows/PA/s3/title') === 'Edit ok', 'fortyCap: editing an existing show still works at 40');
