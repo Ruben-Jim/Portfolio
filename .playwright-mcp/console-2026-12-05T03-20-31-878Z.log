@@ -1153,3 +1153,11 @@
 [172616108ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/beautysalon-mobile-poster.webp?v=6:1
 [172645057ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/barbershop-desktop-poster.webp?v=6:1
 [172645057ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/barbershop-mobile-poster.webp?v=6:1
+[172675201ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/photographer-mobile-poster.webp?v=6:1
+[172675201ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/photographer-desktop-poster.webp?v=6:1
+[172712238ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/cocinaviva-desktop-poster.webp?v=6:1
+[172712239ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/cocinaviva-mobile-poster.webp?v=6:1
+[172743711ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/rizoajijic-mobile-poster.webp?v=6:1
+[172743711ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/rizoajijic-desktop-poster.webp?v=6:1
+[172782247ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/micheladas-desktop-poster.webp?v=6:1
+[172782250ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8787/assets/video/showcase/micheladas-mobile-poster.webp?v=6:1
