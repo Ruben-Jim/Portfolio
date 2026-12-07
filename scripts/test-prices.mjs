@@ -90,7 +90,7 @@ async function load(stored, opts = {}) {
   ok(PP.validatePricing(Object.assign({}, base, { starter: { price: 0 } }), {}).some((e) => /Website \+ App \(retired\)/.test(e)), 'price must be at least $1');
   ok(PP.validatePricing(Object.assign({}, base, { starter: { price: 12.5 } }), {}).some((e) => /whole/.test(e)), 'price must be whole dollars');
   ok(PP.validatePricing(Object.assign({}, base, { agency: { price: 7000, max: 7000 } }), {}).some((e) => /Business Platform/.test(e)), 'a range needs "to" above "from"');
-  ok(PP.validatePricing(base, { growth: { enabled: true, price: 4000 } }).some((e) => /Website \+ App Package/.test(e)), 'an offer above the regular price is refused');
+  ok(PP.validatePricing(base, { growth: { enabled: true, price: 4000 } }).some((e) => /Premium Package/.test(e)), 'an offer above the regular price is refused');
   ok(PP.validatePricing(base, { growth: { enabled: false, price: 4000 } }).length === 0, 'a switched-off offer is not checked');
 }
 

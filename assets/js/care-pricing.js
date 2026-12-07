@@ -266,12 +266,12 @@
     { id: 'linktree', name: 'Link Tree', price: 99, max: 199, projectType: 'web', offerable: true,
       summary: 'a branded link-in-bio page with your logo, links, and social icons' },
     { id: 'starter-page', name: 'Starter Package', price: 499, projectType: 'web', offerable: true,
-      summary: 'one page plus an owner admin for quotes, messages, and jobs, in English and Spanish' },
+      summary: 'one page plus an owner admin for quotes, messages, and jobs, in English and Spanish, and a branded Link Tree' },
     { id: 'website', name: 'Business Package', price: 999, projectType: 'web', offerable: true,
       summary: '1–3 pages, live chat, gallery, SEO, hosting, and a branded Link Tree' },
     { id: 'starter', name: 'Website + App (retired)', price: 1500, projectType: 'both', offerable: false,
       summary: 'everything in Business Package, plus iOS and Android apps for you and your team' },
-    { id: 'growth', name: 'Website + App Package', price: 3500, projectType: 'both', offerable: true,
+    { id: 'growth', name: 'Premium Package', price: 3500, projectType: 'both', offerable: true,
       summary: 'a website for customers, iOS and Android apps for you and your crew, and an admin for leads, jobs, and payments' },
     { id: 'agency', name: 'Business Platform', price: 6000, max: 12000, projectType: 'both', offerable: false,
       summary: 'a website plus a mobile app for your field crew, with owner and worker logins' },
@@ -462,7 +462,7 @@
     };
   }
 
-  /** "Website + App Package" stays as-is; "Link Tree" becomes "Link Tree package". */
+  /** "Premium Package" stays as-is; "Link Tree" becomes "Link Tree package". */
   function withPackageWord(name) {
     var n = String(name || '').trim();
     return /\bpackage$/i.test(n) ? n : n + ' package';

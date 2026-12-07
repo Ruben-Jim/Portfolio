@@ -35324,3 +35324,7 @@ html:not(.kits-entry-on):not(.kits-entry-guess) [data-kits-entry] { display: non
   white-space: nowrap;
 }
 .sp-store ion-icon { font-size: 12px; }
+
+/* Store badges are icon-only. */
+.sp-store { padding: 4px 10px; }
+.sp-store ion-icon { font-size: 15px; }

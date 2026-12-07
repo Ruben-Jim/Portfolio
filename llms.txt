@@ -21,9 +21,9 @@ a setup package, then a monthly care plan for hosting, updates and support.
 
 Every package is fixed-price and includes one month of a care plan.
 
-- **Starter Package — $499** (~1 week): one public page plus an owner admin at `/admin`. Quotes, inbox, simple job list, self-serve edits to services/photos/hours, reviews, English + Spanish. No phone app.
+- **Starter Package — $499** (~1 week): one public page plus an owner admin at `/admin`. Quotes, inbox, simple job list, self-serve edits to services/photos/hours, reviews, English + Spanish. Includes a branded Link Tree. No phone app.
 - **Business Package — $999** (~1–2 weeks): everything in Starter Package, expanded to 1–3 pages. Live chat, gallery, extra forms, SEO, hosting and a branded Link Tree.
-- **Website + App Package — $3,500** (3–4 weeks): everything in Business Package, plus iOS and Android apps for you and the crew, app store setup, alerts on new inquiries, and an admin that runs leads, jobs, money and team. Calendar, crew and job workflow, Stripe, PDFs, Tap to Pay, crew hours, before/after approval.
+- **Premium Package — $3,500** (3–4 weeks): everything in Business Package, plus iOS and Android apps for you and the crew, app store setup, alerts on new inquiries, and an admin that runs leads, jobs, money and team. Calendar, crew and job workflow, Stripe, PDFs, Tap to Pay, crew hours, before/after approval.
 - **Business Platform — $6,000–$12,000** (scoped after discovery): website plus mobile app for field crews. Role-based staff logins (owner vs. worker), one shared app for customers and crew, custom field-ops scope.
 - **Studio Build — $15,000–$40,000** (custom scope): full field-service operations platform. Quote → estimate → job → invoice pipeline, recurring billing, multi-location, tax regions, tips, promo codes, back-office automation.
 - **Link Tree — $99–$199** (~3–5 days, standalone): one branded link-in-bio page for Instagram/TikTok with avatar, bio, stacked action links and social icons. No full website required.

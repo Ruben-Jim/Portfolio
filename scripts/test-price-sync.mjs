@@ -74,7 +74,7 @@ const en = { 'services.starter_cta': 'Choose {pkg_starter} Package', 'home.price
   mkdirSync(join(root, 'assets/js'), { recursive: true });
   mkdirSync(join(root, 'examples'), { recursive: true });
   writeFileSync(join(root, 'index.html'), '<script src="/assets/js/script.js?v=1"></script>\n<p data-price-template="Growth {pkg_growth}">Growth $3,500</p>\n<p>Hand-typed Growth $3,500 here</p>\n<p>Under ~$1,500</p>\n');
-  writeFileSync(join(root, 'llms.txt'), '- **Website + App Package — $3,500** (3–4 weeks)\n');
+  writeFileSync(join(root, 'llms.txt'), '- **Premium Package — $3,500** (3–4 weeks)\n');
   writeFileSync(join(root, 'assets/js/x.js'), "var a = 'Agencies charge $15k–$40k'; var b = 'Growth is $3500 flat';\n");
   const hits = unmarkedPrices(files, en, [{ text: 'Under ~$1,500' }, { text: '$15k–$40k', file: 'assets/js/x.js' }], root);
   const where = hits.map((h) => h.file + ':' + h.line + ' ' + h.figure);

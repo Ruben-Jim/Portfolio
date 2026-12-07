@@ -49,7 +49,7 @@ const LEGACY_TEXT =
   '\n\nNot ready for a full site? I also build a custom link page for your Instagram bio (a branded Linktree), live in a few days from $99: rubenjimenez.dev/link-in-bio';
 
 let scripts = null;
-// Live offer on Business Package only; Website + App Package has none.
+// Live offer on Business Package only; Premium Package has none.
 const pricing = { packageOffers: { website: { enabled: true, price: 499, spots: 5, claimed: 2 } } };
 
 const sandbox = {
@@ -148,24 +148,24 @@ ok(body().includes('Link Tree — $99–$199: a branded link-in-bio page'), 'pac
 store['outreach-var-package'].value = 'growth';
 store['outreach-var-package'].change();
 ok(store['outreach-offer-lead'].disabled === false, 'Lead with the offer can be checked with no live offer');
-ok(body().includes('Website + App Package — $3,500: a website for customers'), 'regular price when no offer');
+ok(body().includes('Premium Package — $3,500: a website for customers'), 'regular price when no offer');
 store['outreach-offer-lead'].checked = true;
 store['outreach-offer-lead'].change();
 ok(store['outreach-offer-oneoff'].hidden === false, 'one-off offer fields appear when there is no live offer');
-ok(body().includes('Website + App Package — $3,500:'), 'no one-off price yet → regular line stays');
+ok(body().includes('Premium Package — $3,500:'), 'no one-off price yet → regular line stays');
 ok(/below \$3,500/.test(store['outreach-offer-oneoff-note'].textContent), 'note asks for a price below the regular one');
 store['outreach-offer-price'].value = '4000';
 store['outreach-offer-price'].input();
-ok(body().includes('Website + App Package — $3,500:'), 'a price above regular is ignored');
+ok(body().includes('Premium Package — $3,500:'), 'a price above regular is ignored');
 store['outreach-offer-price'].value = '3000';
 store['outreach-offer-spots'].value = '3';
 store['outreach-offer-ends'].value = '2026-11-30';
 store['outreach-offer-ends'].change();
-ok(body().includes('This month only: our Website + App Package is $3,000 (normally $3,500) until Nov 30 or for the next 3 clients, whichever comes first. First month of care included.'),
+ok(body().includes('This month only: our Premium Package is $3,000 (normally $3,500) until Nov 30 or for the next 3 clients, whichever comes first. First month of care included.'),
   'one-off offer line uses price, spots and end date');
 store['outreach-offer-lead'].checked = false;
 store['outreach-offer-lead'].change();
-ok(body().includes('Website + App Package — $3,500:'), 'unchecking drops the one-off offer');
+ok(body().includes('Premium Package — $3,500:'), 'unchecking drops the one-off offer');
 store['outreach-var-package'].value = 'website';
 store['outreach-var-package'].change();
 ok(store['outreach-offer-lead'].disabled === false, 'Lead with the offer enabled once an offer is live');
