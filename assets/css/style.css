@@ -35294,3 +35294,33 @@ html:not(.kits-entry-on):not(.kits-entry-guess) [data-kits-entry] { display: non
   .sp-compare-table thead .sp-compare-feature { width: 34%; padding-left: 20px; }
   .sp-compare-price { font-size: var(--fs-6); }
 }
+
+/* Starter + Business: a phone beside the laptop shows the site works on mobile. */
+.sp-laptop + .sp-phone-sm { position: relative; z-index: 1; margin-left: -22px; margin-bottom: -2px; }
+.sp-phone-sm .sp-btn { width: 70%; height: 8px; margin-top: 5px; }
+
+/* Website + App: laptop + app screen, with store badges in CWR colors. */
+.sp-dev.sp-dev-app { flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; height: auto; min-height: 104px; padding-top: 10px; }
+.sp-dev-row { display: flex; align-items: flex-end; justify-content: center; }
+.sp-dev-app .sp-laptop { width: 112px; }
+.sp-dev-app .sp-screen { height: 58px; padding-top: 7px; }
+.sp-dev-app .sp-phone-sm { height: 62px; }
+.sp-app-bar { height: 7px; margin-bottom: 5px; border-radius: 3px; background: var(--orange-yellow-crayola); opacity: 0.85; }
+.sp-app-row { height: 7px; margin-bottom: 4px; border-radius: 3px; background: hsla(0, 0%, 100%, 0.14); }
+.sp-app-tab { height: 5px; margin-top: 7px; border-radius: 3px; background: hsla(45, 100%, 72%, 0.35); }
+.sp-stores { display: flex; gap: 6px; }
+.sp-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid hsla(45, 100%, 72%, 0.35);
+  border-radius: 6px;
+  background: hsla(45, 100%, 72%, 0.06);
+  color: var(--orange-yellow-crayola);
+  font-size: 10px;
+  font-weight: var(--fw-500);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sp-store ion-icon { font-size: 12px; }
