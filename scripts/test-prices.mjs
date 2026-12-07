@@ -85,7 +85,7 @@ async function load(stored, opts = {}) {
   const { PP } = await load({ packageOffers: { website: { enabled: true, price: 899 } } });
   const base = PP.normalizePrices(null);
   ok(PP.validatePricing(base, PP.offers).length === 0, 'current prices + offers are valid');
-  ok(PP.validatePricing(Object.assign({}, base, { website: { price: 899 } }), PP.offers).some((e) => /Multi-Page Package/.test(e) && /offer/i.test(e)),
+  ok(PP.validatePricing(Object.assign({}, base, { website: { price: 899 } }), PP.offers).some((e) => /Business Package/.test(e) && /offer/i.test(e)),
     'a new price that is not above the live offer is refused, naming the package');
   ok(PP.validatePricing(Object.assign({}, base, { starter: { price: 0 } }), {}).some((e) => /Website \+ App Package/.test(e)), 'price must be at least $1');
   ok(PP.validatePricing(Object.assign({}, base, { starter: { price: 12.5 } }), {}).some((e) => /whole/.test(e)), 'price must be whole dollars');

@@ -59,7 +59,7 @@ ok(!examples([{ id: 'y', title: 'Yard', imageUrl: '/assets/images/projects/lawnc
   'a lawn-care image alone does not pick a package');
 
 const template = { id: 't', title: 'Chair & Studio Platform', isTemplate: true, packageDemos: { website: 'https://x--multi-page.expo.app' } };
-ok(examples([template], 'website').join() === 'Chair & Studio Platform', 'a project with a Multi-Page demo link is a Multi-Page example');
+ok(examples([template], 'website').join() === 'Chair & Studio Platform', 'a project with a Business demo link is a Business example');
 ok(!examples([template], 'growth').length, '…and only under that package');
 ok(examples([{ id: 'n', title: 'Shop', packageDemos: { growth: 'https://shop--growth.expo.app' } }], 'growth').join() === 'Shop',
   'any project can have package demos, not only starter templates');

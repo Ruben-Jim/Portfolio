@@ -46,7 +46,7 @@
       image: 'services.jpg',
       title: 'Services & Pricing | Web & Mobile Apps from {pkg_from}',
       description:
-        'Starter, Multi-Page, and Website + App packages from {pkg_from}. First month of care included. Clear pricing before we start.',
+        'Starter, Business, and Website + App packages from {pkg_from}. First month of care included. Clear pricing before we start.',
       robots: INDEX
     },
     'business-systems': {

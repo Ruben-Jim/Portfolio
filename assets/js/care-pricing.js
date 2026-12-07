@@ -267,10 +267,10 @@
       summary: 'a branded link-in-bio page with your logo, links, and social icons' },
     { id: 'starter-page', name: 'Starter Package', price: 499, projectType: 'web', offerable: true,
       summary: 'one page plus an owner admin for quotes, messages, and jobs, in English and Spanish' },
-    { id: 'website', name: 'Multi-Page Package', price: 999, projectType: 'web', offerable: true,
+    { id: 'website', name: 'Business Package', price: 999, projectType: 'web', offerable: true,
       summary: '1–3 pages, live chat, gallery, SEO, hosting, and a branded Link Tree' },
     { id: 'starter', name: 'Website + App Package', price: 1500, projectType: 'both', offerable: true,
-      summary: 'everything in Multi-Page Package, plus iOS and Android apps for you and your team' },
+      summary: 'everything in Business Package, plus iOS and Android apps for you and your team' },
     { id: 'growth', name: 'Growth Package', price: 3500, projectType: 'both', offerable: true,
       summary: 'a website for customers, iOS and Android for your crew, and an admin for leads, jobs, and payments' },
     { id: 'agency', name: 'Business Platform', price: 6000, max: 12000, projectType: 'both', offerable: false,
@@ -503,8 +503,8 @@
 
   /**
    * What [package] / {{package}} becomes in a message, e.g.
-   * "our Multi-Page Package is <price>" or
-   * "our Multi-Page Package is <offer> (normally <price>) until Oct 31".
+   * "our Business Package is <price>" or
+   * "our Business Package is <offer> (normally <price>) until Oct 31".
    */
   function packagePhrase(id) {
     var p = packageById(id);
@@ -517,7 +517,7 @@
     return 'our ' + withPackageWord(p.name) + ' ' + (p.max ? 'runs ' + regularLabel(p) : 'is ' + money(p.price));
   }
 
-  /** Dropdown label, e.g. "Multi-Page Package — <offer> offer (normally <price>)". */
+  /** Dropdown label, e.g. "Business Package — <offer> offer (normally <price>)". */
   function packageOptionLabel(id) {
     var p = packageById(id);
     if (!p) return '';

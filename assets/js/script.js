@@ -8104,7 +8104,7 @@ function sanitizePricingPackage(raw) {
 // Package names for the popup's "Growth Package demo" tag (names only: prices live in the Pricing tab).
 var PORTFOLIO_PACKAGE_NAMES = {
   'starter-page': 'Starter Package',
-  website: 'Multi-Page Package',
+  website: 'Business Package',
   starter: 'Website + App Package',
   growth: 'Growth Package'
 };
@@ -9283,7 +9283,7 @@ function initPackageExamplesSheet() {
   };
   var TITLE_FALLBACK = {
     'starter-page': 'Starter Package examples',
-    website: 'Multi-Page Package examples',
+    website: 'Business Package examples',
     starter: 'Website + App Package examples',
     growth: 'Growth Package examples',
     linktree: 'Link Tree examples'
@@ -9926,12 +9926,12 @@ var HIRE_ME_PACKAGES = {
   },
   website: {
     id: 'website',
-    pill: 'Multi-Page Package',
+    pill: 'Business Package',
     price: '{pkg_website} fixed',
     bannerNote: '1–3 pages + owner admin · ~1–2 weeks · 1 month maintenance included',
-    heroLabel: 'Multi-Page Package',
+    heroLabel: 'Business Package',
     heroTitle: 'Launch with a',
-    heroTitleAccent: 'Multi-Page Package',
+    heroTitleAccent: 'Business Package',
     heroSub:
       'A branded 1–3 page site plus an owner admin for quotes, messages, and jobs — more room than Starter Package, still no phone app.',
     timelineLabel: 'Your website path',
@@ -9942,12 +9942,12 @@ var HIRE_ME_PACKAGES = {
       { title: 'Go live', desc: 'Hosting, SEO basics, and you can edit pages from admin.' },
       { title: 'First month support', desc: 'Maintenance included for 30 days post-launch.' }
     ],
-    formTitle: 'Start Multi-Page Package',
+    formTitle: 'Start Business Package',
     formLead: 'Tell me about your business and what the site should do — I\'ll confirm fit for the {pkg_website} website + admin package.',
-    projectType: 'Multi-Page Package',
+    projectType: 'Business Package',
     budget: '{pkg_website}',
     message:
-      'Interested in the Multi-Page Package ({pkg_website}). I need a branded 1–3 page site plus owner admin (quotes, inbox, jobs) with gallery, bilingual copy, and hosting — no phone app.',
+      'Interested in the Business Package ({pkg_website}). I need a branded 1–3 page site plus owner admin (quotes, inbox, jobs) with gallery, bilingual copy, and hosting — no phone app.',
     messagePlaceholder: 'What does your business do, and what should customers do on the website?'
   },
   starter: {
@@ -14082,7 +14082,7 @@ window.addEventListener('load', function() {
     var pitch = getDemoPitch(demo);
     var companyName = isDemo ? nextRaw || 'your company' : 'your project';
     var siteUrl = displaySiteUrl(els.siteUrl && els.siteUrl.value);
-    // "our Multi-Page Package is <price>" (or the live offer wording).
+    // "our Business Package is <price>" (or the live offer wording).
     var packageId = isDemo && els.package ? String(els.package.value || '') : '';
     var packageText = packageId && window.PackagePricing ? window.PackagePricing.packagePhrase(packageId) : '';
     return {

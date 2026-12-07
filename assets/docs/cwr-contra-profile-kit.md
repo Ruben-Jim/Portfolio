@@ -32,7 +32,7 @@ What your current packages imply:
 
 | Package | Price | Marketing timeline | Rough implied rate |
 |---|---|---|---|
-| Multi-Page Package | $799 | 1–2 weeks | ~$40/hr |
+| Business Package | $799 | 1–2 weeks | ~$40/hr |
 | Growth Package | $3,500 | 3–4 weeks | ~$33/hr |
 
 That is well under market for React Native and Firebase work. Listing $33/hr on Contra signals "junior" and attracts the worst clients on the platform.
@@ -203,7 +203,7 @@ through software yet.
 - *What is the difference from the $3,500 package?* This one has no jobs, calendar, crew, or payments admin. It is quotes and chat. If you need to run jobs and take money in-app, start with Growth.
 - *Can I upgrade later?* Yes, this is built on the same foundation.
 
-### 4.3 Service — Multi-Page Package
+### 4.3 Service — Business Package
 
 **Title:** Bilingual Marketing Website for Local Service Businesses
 

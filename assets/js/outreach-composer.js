@@ -31,7 +31,7 @@
     { token: '[Company]', field: 'company' },
     { token: '[City]', field: 'city' },
     { token: '[demo link]', field: 'demo' },
-    // "our Multi-Page Package is <price>" — or the live offer wording.
+    // "our Business Package is <price>" — or the live offer wording.
     { token: '[package]', field: 'package' },
     // Whole paragraphs the composer writes from the Demo picker and the controls
     // under Package. Removed (with their blank line) when empty, so templates
@@ -361,9 +361,9 @@
   }
 
   /**
-   * "Multi-Page Package — <price>: 1–3 pages, … . First month of care included."
+   * "Business Package — <price>: 1–3 pages, … . First month of care included."
    * With "Lead with the offer" on and an offer live:
-   * "This month only: our Multi-Page Package is <offer> (normally <price>) for
+   * "This month only: our Business Package is <offer> (normally <price>) for
    *  the next 3 clients. First month of care included."
    */
   function packageLine() {
