@@ -62,10 +62,11 @@ WHAT TO FIX
 
 3. buyNowLabel / buyPremiumLabel are missing on several AND the existing ones
    are stale. Pro Cleaning says "Buy Now: $2,000", which matches no current
-   offer. Since 2026-12-06 /services-pricing sells monthly plans, not packages:
-     Monthly Website Plan $79/mo | Standard Plan $150/mo | Priority Plan $300/mo
-     (all $0 down) | Link Tree $99-199 one-time
-   Re-label every buyNowLabel to the plan that project actually represents, and
+   package. Current tiers on /services-pricing are:
+     Starter Package $499 | Multi-Page Package $999 | Website + App Package $1,500
+     Growth Package $3,500 | Business Platform $6k-12k | Studio Build $15k-40k
+     Link Tree $99-199
+   Re-price every buyNowLabel to the tier that project actually represents, and
    tell me each change you make so I can sanity-check it.
 
 4. Descriptions are uneven (105-257 chars). Bring the short ones up to the

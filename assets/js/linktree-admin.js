@@ -85,8 +85,7 @@
 
   function knownPackages() {
     var PP = global.PackagePricing;
-    // The three monthly plans, then Link Tree.
-    return PP && PP.products ? PP.products() : (PP && PP.PACKAGES ? PP.PACKAGES : []);
+    return PP && PP.PACKAGES ? PP.PACKAGES : [];
   }
 
   function money(n) {

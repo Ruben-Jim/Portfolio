@@ -61,8 +61,8 @@
   var MAINTENANCE_PLANS = [
     {
       id: 'essential',
-      badge: 'Website',
-      title: 'Monthly Website Plan',
+      badge: 'Essential',
+      title: 'Essential Care',
       monthly: '$79/mo',
       annual: '$522/yr',
       monthlyAmount: 79,
@@ -73,17 +73,17 @@
       hoursIncluded: 2,
       slaHours: 120,
       features: [
-        'One branded page plus an owner admin at /admin (quotes, inbox, simple job list)',
-        'Website stays hosted, secure, and online, with security and software updates',
+        'Website and app stay hosted, secure, and online',
+        'App Store and Play Store updates 4 times a year',
         'Questions answered in 5 business days',
-        'If your site is down, reply in 1 business day — weekdays only',
-        'Content changes and new features are quoted separately'
+        'If your app is down, reply in 1 business day — weekdays only',
+        'Website content changes and new features are quoted separately'
       ]
     },
     {
       id: 'standard',
       badge: 'Standard',
-      title: 'Standard Plan',
+      title: 'Standard Care',
       monthly: '$150/mo',
       annual: '$990/yr',
       monthlyAmount: 150,
@@ -95,7 +95,7 @@
       slaHours: 48,
       recommended: true,
       features: [
-        'Everything in the Monthly Website Plan'
+        'Everything in Essential Care'
       ],
       compareLead: 'The difference is $468 a year — about $39 a month. What that $39 buys:',
       compare: [
@@ -104,13 +104,13 @@
         'New features and improvements on request, plus one major update each year (like a page redesign, or new pages or tools) — no separate bill',
         '6× faster when your app is down — 4 hours instead of 1 business day, nights and weekends included',
         '3 days faster on regular questions — 2 business days instead of 5',
-        'Your requests move ahead of Website Plan clients'
+        'Your requests move ahead of Essential clients'
       ]
     },
     {
       id: 'priority',
       badge: 'Priority',
-      title: 'Priority Plan',
+      title: 'Priority Care',
       monthly: '$300/mo',
       annual: '$1,980/yr',
       monthlyAmount: 300,
@@ -121,7 +121,7 @@
       hoursIncluded: 10,
       slaHours: 3,
       features: [
-        'Everything in the Standard Plan'
+        'Everything in Standard Care'
       ],
       compareLead: '$990 a year more than Standard — about $83 a month. What it buys:',
       compare: [
@@ -672,7 +672,7 @@
         '<div class="client-portal-maint-block' +
         (maint.paymentStatus === 'awaiting' ? ' is-awaiting-payment' : '') +
         '">' +
-        '<h3 class="client-portal-support-subhead">Your plan</h3>' +
+        '<h3 class="client-portal-support-subhead">Your maintenance plan</h3>' +
         '<p class="client-portal-maint-active">' +
         '<strong>' +
         esc(planTierLabel(maint.planTier)) +
@@ -693,7 +693,7 @@
     if (status === 'pending' && maint) {
       return (
         '<div class="client-portal-maint-block">' +
-        '<h3 class="client-portal-support-subhead">Plan request</h3>' +
+        '<h3 class="client-portal-support-subhead">Maintenance plan request</h3>' +
         '<p class="client-portal-maint-pending" role="status">' +
         'We received your request for <strong>' +
         esc(planTierLabel(maint.planTier)) +
@@ -707,8 +707,8 @@
 
     return (
       '<div class="client-portal-maint-block" id="portal-maint-picker">' +
-      '<h3 class="client-portal-support-subhead">Choose a plan</h3>' +
-      '<p class="client-portal-maint-lead">Annual pricing: Website ' +
+      '<h3 class="client-portal-support-subhead">Choose a maintenance plan</h3>' +
+      '<p class="client-portal-maint-lead">Annual pricing: Essential ' +
       esc(maintenancePlanById('essential').annual.replace('/yr', '/year')) +
       ' · Standard ' +
       esc(maintenancePlanById('standard').annual.replace('/yr', '/year')) +

@@ -22,10 +22,10 @@ export const FORMATS = {
 /** Tile names, left → right. */
 export const TILE_NAMES = ['left', 'middle', 'right'];
 
-/** A new price text starts at the live Monthly Website Plan price (care-pricing.js). */
+/** A new price text starts at the live Starter Package price (care-pricing.js). */
 function defaultPriceText() {
   var PP = typeof globalThis !== 'undefined' ? globalThis.PackagePricing : null;
-  return PP ? PP.fill('{pkg_plan_essential}') : 'Price';
+  return PP ? PP.fill('{pkg_starter_page}') : 'Price';
 }
 
 export function tileCount(format) {

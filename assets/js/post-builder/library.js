@@ -2,13 +2,13 @@
  * Post builder — library (lives in the admin tab): your designs, plus the
  * "New design" dialog: start from the services posts, a blank canvas, or a copy.
  */
-import { FORMATS, createDesign, duplicateDesign, normalizeDesign } from './model.js?v=pb6';
-import { esc } from './render.js?v=pb6';
-import { uiIcon } from './icons.js?v=pb6';
-import { openEditor } from './editor.js?v=pb6';
-import { renderThumb } from './export.js?v=pb6';
+import { FORMATS, createDesign, duplicateDesign, normalizeDesign } from './model.js?v=pb5';
+import { esc } from './render.js?v=pb5';
+import { uiIcon } from './icons.js?v=pb5';
+import { openEditor } from './editor.js?v=pb5';
+import { renderThumb } from './export.js?v=pb5';
 
-var STARTERS_URL = '/assets/js/post-builder/starters.json?v=pb6';
+var STARTERS_URL = '/assets/js/post-builder/starters.json?v=pb5';
 var startersPromise = null;
 
 function loadStarters() {

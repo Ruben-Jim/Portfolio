@@ -4,8 +4,9 @@
 > native iOS/Android apps for local service businesses — cleaning, lawn care,
 > trades, barbers, pet care and similar field-service operators. Founded and
 > run by Ruben Jimenez. The main offer is a monthly plan with $0 down: the
-> Monthly Website Plan is $79/month, and Website + App plans start at
-> $150/month. Every build includes an owner admin dashboard.
+> Monthly Website Plan is $79/month. Businesses that would rather own their site
+> can buy an ownership package, fixed-price from $499. Every build includes an
+> owner admin dashboard.
 
 The studio's angle: platforms like Housecall Pro, Jobber and GoDaddy rent you a
 generic template on their rules. CodeWithRuben builds a branded website (and
@@ -22,23 +23,36 @@ down — one monthly plan covers the build, hosting, updates and support.
 
 12-month minimum, then month-to-month (cancel anytime with 30 days' notice).
 Paying yearly saves 35%. CodeWithRuben owns and hosts plan sites; the client
-owns their domain and content. A client who wants to own the site outright can
-ask about a buyout; it is quoted separately. Billing starts when the site goes
-live. Ending a plan in the first 12 months means the rest of those 12 months is
-still due.
+owns their domain and content, and can buy the site later.
 
 - **Monthly Website Plan — $79/mo or $617/yr** (live in about a week): one branded page for customers plus an owner admin at `/admin` with quotes, inbox and a simple job list. Self-serve edits to services/photos/hours, reviews, English + Spanish, hosting, updates and maintenance.
 - **Standard Plan — $150/mo or $1,170/yr** (about 2–3 weeks): everything in the Monthly Website Plan, plus 1–3 pages, live chat, gallery, SEO, native iOS and Android apps for the owner and team with app store setup, monthly published content, and new features on request. 2-business-day replies; 4 hours if down.
 - **Priority Plan — $300/mo or $2,340/yr** (about 2–3 weeks): everything in the Standard Plan, plus weekly content, a major update every 6 months, replies within 3 business hours, 2-hour response if down (nights and weekends included), and first position ahead of other clients.
 
-## Standalone
+## Own it outright (ownership packages)
 
-- **Link Tree — $99–$199** (~3–5 days, one-time): one branded link-in-bio page for Instagram/TikTok with avatar, bio, stacked action links and social icons. No full website required.
+For businesses that would rather pay once and own the site. Every package is fixed-price and includes one month of a care plan.
+
+- **Starter Package — $499** (~1 week): one public page plus an owner admin at `/admin`. Quotes, inbox, simple job list, self-serve edits to services/photos/hours, reviews, English + Spanish. No phone app.
+- **Multi-Page Package — $999** (~1–2 weeks): everything in Starter Package, expanded to 1–3 pages. Live chat, gallery, extra forms, SEO, hosting and a branded Link Tree.
+- **Website + App Package — $1,500** (~2–3 weeks): everything in Multi-Page Package, plus native iOS and Android for the owner and team, app store setup, and alerts on new inquiries. Customers stay on the website.
+- **Growth Package — $3,500** (3–4 weeks, most popular): branded website for customers, iOS and Android for the crew, and an admin that runs leads, jobs, money and team. Calendar, crew and job workflow, Stripe, PDFs, Tap to Pay, crew hours, before/after approval.
+- **Business Platform — $6,000–$12,000** (scoped after discovery): website plus mobile app for field crews. Role-based staff logins (owner vs. worker), one shared app for customers and crew, custom field-ops scope.
+- **Studio Build — $15,000–$40,000** (custom scope): full field-service operations platform. Quote → estimate → job → invoice pipeline, recurring billing, multi-location, tax regions, tips, promo codes, back-office automation.
+- **Link Tree — $99–$199** (~3–5 days, standalone): one branded link-in-bio page for Instagram/TikTok with avatar, bio, stacked action links and social icons. No full website required.
+
+## Care plans for sites the client owns (billed after the included first month)
+
+Annual billing saves 35% versus month-to-month. Essential covers a website; Standard and Priority cover a website and app.
+
+- **Essential Care — $79/mo or $617/yr:** website hosting, security, uptime, security and software updates. Questions answered in 5 business days; 1 business day if the site is down (weekdays). Content changes quoted separately.
+- **Standard Care — $150/mo or $1,170/yr:** website and app. Everything in Essential, plus monthly published content, monthly app updates, new features and improvements on request, plus one major update each year (like a page redesign, or new pages or tools). 2-business-day replies; 4 hours if down, including nights and weekends.
+- **Priority Care — $300/mo or $2,340/yr:** everything in Standard, plus weekly content, a major update every 6 months, replies within 3 business hours, 2-hour response if down (nights and weekends included), and first position ahead of other clients.
 
 ## Pages
 
 - [Home](https://rubenjimenez.dev/): what the studio builds and who it is for.
-- [Services & Pricing](https://rubenjimenez.dev/services-pricing/): the three monthly plans, a side-by-side comparison of what each includes, and the Link Tree.
+- [Services & Pricing](https://rubenjimenez.dev/services-pricing/): monthly plans, ownership packages and care plans.
 - [What We Build](https://rubenjimenez.dev/business-systems/): booking, payments, staff dashboards and customer apps that replace spreadsheets and DMs.
 - [Work](https://rubenjimenez.dev/portfolio/): shipped client builds — booking, ordering, cleaning operations, mobile apps.
 - [Start a Project](https://rubenjimenez.dev/hire-me/): project intake.

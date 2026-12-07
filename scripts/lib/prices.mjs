@@ -7,7 +7,7 @@
  * script runs. Every typed copy is generated from the prices by this module, so
  * nothing is found by guessing:
  *
- *   data-price-template="Website Plan — {pkg_plan_essential}"      text, or
+ *   data-price-template="Starter Package ({pkg_starter_page}) demo"   text, or
  *     the attribute named by data-price-attr (meta tags)
  *   data-package-price="starter"                                    the regular label
  *   data-i18n="services.starter_cta"   when the English string has {pkg_*} tokens

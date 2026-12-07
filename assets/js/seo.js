@@ -44,10 +44,10 @@
     'services-pricing': {
       path: '/services-pricing/',
       image: 'services.jpg',
-      // $79 / $150 are the plan monthly prices, fixed in care-pricing.js MONTHLY (not admin-editable).
+      // $79 is the Essential monthly price, fixed in care-pricing.js (not admin-editable).
       title: 'Services & Pricing | Websites from $79/mo, $0 Down',
       description:
-        'A branded website for $79/month with $0 down: hosting, updates, and an owner admin included. Website + app plans from $150/mo. Hosting, updates, and support included.',
+        'A branded website for $79/month with $0 down: hosting, updates, and an owner admin included. Website + app plans too, or own it outright from {pkg_from}.',
       robots: INDEX
     },
     'business-systems': {
@@ -69,7 +69,7 @@
       image: 'hire-me.jpg',
       title: 'Start a Project | Hire CodeWithRuben',
       description:
-        'Tell us what you need — site, mobile app, or full operations system. Monthly plans from {pkg_from} with $0 down. Remote-friendly.',
+        'Tell us what you need — site, mobile app, or full operations system. Monthly plans with $0 down, or own it outright from {pkg_from}. Remote-friendly.',
       robots: INDEX
     },
     resume: {
@@ -127,7 +127,7 @@
       path: '/refund/',
       title: 'Refund & Cancellation Policy | CodeWithRuben',
       description:
-        'Refunds and cancellations for CodeWithRuben monthly plans, mockups, and one-time work.',
+        'Refunds and cancellations for CodeWithRuben packages, mockups, and care plans.',
       robots: INDEX
     },
     'acceptable-use': {

@@ -2,9 +2,9 @@
  * Post builder — "Layers" pane: stacking order (top first), select, hide, lock, reorder.
  * Up/down buttons instead of drag so it works the same on a phone.
  */
-import { ELEMENT_TYPES } from './model.js?v=pb6';
-import { esc } from './render.js?v=pb6';
-import { uiIcon } from './icons.js?v=pb6';
+import { ELEMENT_TYPES } from './model.js?v=pb5';
+import { esc } from './render.js?v=pb5';
+import { uiIcon } from './icons.js?v=pb5';
 
 function describe(el) {
   var p = el.props;

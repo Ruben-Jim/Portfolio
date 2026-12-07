@@ -17,19 +17,19 @@
  */
 const M = require("./lead-match");
 
-// What a Hire Me inquiry can pick: the three monthly plans (fixed monthly
-// prices, care-pricing.js MONTHLY; a lead's value is the monthly price) and
-// the Link Tree (one-time). Mirrors PLANS + PACKAGES in assets/js/care-pricing.js:
-// scripts/test-inbound-leads.mjs fails if they drift, and scripts/sync-prices.mjs
-// rewrites the Link Tree price. These are the fallback: a live price edited in
-// the admin Pricing tab is read from /agencyPricing/packagePrices per inquiry.
-// Older leads may still carry retired package ids (starter, growth …); they are
-// left as they are.
+// Regular package prices + project types. Mirrors PACKAGES in
+// assets/js/care-pricing.js — scripts/test-inbound-leads.mjs fails if they drift,
+// and scripts/sync-prices.mjs rewrites the prices. These are the fallback: the
+// live price, edited in the admin Pricing tab, is read from
+// /agencyPricing/packagePrices for each inquiry.
 const PACKAGES = {
-  essential: { name: "Monthly Website Plan", price: 79, projectType: "web", monthly: true },
-  standard: { name: "Standard Plan", price: 150, projectType: "both", monthly: true },
-  priority: { name: "Priority Plan", price: 300, projectType: "both", monthly: true },
   linktree: { name: "Link Tree", price: 99, projectType: "web" },
+  "starter-page": { name: "Starter Package", price: 499, projectType: "web" },
+  website: { name: "Multi-Page Package", price: 999, projectType: "web" },
+  starter: { name: "Website + App Package", price: 1500, projectType: "both" },
+  growth: { name: "Growth Package", price: 3500, projectType: "both" },
+  agency: { name: "Business Platform", price: 6000, projectType: "both" },
+  studio: { name: "Studio Build", price: 15000, projectType: "both" },
 };
 
 function dateKey(d) {
@@ -45,7 +45,6 @@ function pacificDateKey(ms) {
 
 /** The live regular price from the Pricing tab, or the table above. */
 function regularPrice(pkgId, raw) {
-  if (PACKAGES[pkgId].monthly) return PACKAGES[pkgId].price;
   const n = Math.round(Number(raw && raw.price));
   return n >= 1 ? n : PACKAGES[pkgId].price;
 }
@@ -54,7 +53,7 @@ function regularPrice(pkgId, raw) {
 function activeOffer(pkgId, raw, now, regular) {
   const p = PACKAGES[pkgId];
   const o = raw || {};
-  if (!p || p.monthly || o.enabled !== true) return null;
+  if (!p || o.enabled !== true) return null;
   const price = Math.round(Number(o.price) || 0);
   if (!(price > 0 && price < (regular || p.price))) return null;
   if (o.endsAt && pacificDateKey(now) > o.endsAt) return null;

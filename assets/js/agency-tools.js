@@ -1910,7 +1910,7 @@
     initCarePricingSettings();
   }
 
-  // ——— Monthly plan pricing (site-wide yearly discount + new-client promo) ———
+  // ——— Care plan pricing (site-wide yearly discount + new-client promo) ———
   function readCarePricingForm() {
     function num(id) { return (document.getElementById(id) || {}).value; }
     return {
@@ -5835,7 +5835,7 @@
       return '<span class="cp-summary-card-sub">' + esc(text) + '</span>';
     }
 
-    var hoursBody = sub('No plan');
+    var hoursBody = sub('No care plan');
     var hoursTone = '';
     if (maint) {
       var hrs = maintHoursState(maint);
@@ -5849,7 +5849,7 @@
     var ticketsBody = maint
       ? '<span class="cp-summary-card-big">' + counts.open + '</span>' +
         sub('open' + (counts.check ? ' · ' + counts.check + ' to check' : ''))
-      : sub('No plan');
+      : sub('No care plan');
 
     var milestones = hub.milestones || [];
     var nextMilestone = milestones.filter(function (m) { return !m.done; })[0];
@@ -5894,7 +5894,7 @@
     bar.innerHTML =
       '<span class="cp-client-page-pills">' +
       '<span class="cp-client-page-pill' + (maint ? '' : ' is-muted') + '">' +
-      esc(maint ? planTierLabel(maint.planTier) : 'No plan') +
+      esc(maint ? planTierLabel(maint.planTier) : 'No care plan') +
       '</span>' +
       '<span class="cp-client-page-pill is-muted">' + esc(deliveryStageLabel(deliveryStageOf(hub))) + '</span>' +
       '</span>' +
@@ -6427,7 +6427,7 @@
     if (cpPageMode) {
       var ticketsBody = maint
         ? maintTicketsHtml(maint)
-        : '<div class="cp-section-empty"><p>No plan for this client, so there are no tickets yet.</p>' +
+        : '<div class="cp-section-empty"><p>No care plan for this client, so there are no tickets yet.</p>' +
           '<button type="button" class="btn btn-secondary btn-sm" data-cp-action="mobile-tab" data-cp-tab="maintenance">Set up a plan in Maintenance →</button></div>';
       ticketsSection = buildCpCollapsibleSection('tickets', 'Tickets', null, ticketsBody, '', true);
     }

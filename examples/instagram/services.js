@@ -1,5 +1,5 @@
 /**
- * Services kit — "What the Website, Standard and Priority monthly plans get you".
+ * Services kit — "What the Starter, Website + App and Growth packages get you".
  * Prices are {pkg_*} tokens, filled from the live prices (care-pricing.js) when
  * the kit renders. services-dump.js turns them back into tokens in its output,
  * so starters.json (the Post builder starters) follows the live prices too.
@@ -30,54 +30,54 @@
   // Each tier: price, which capture to show, and copy per language.
   var TIERS = [
     {
-      key: 't499', price: '{pkg_plan_essential}', capture: 'barbershop', layout: 'phone', popular: true,
+      key: 't499', price: '{pkg_starter_page}', capture: 'barbershop', layout: 'phone',
       en: {
-        name: 'Monthly Website Plan', time: '$0 down', short: 'Website',
+        name: 'Starter Package', time: '~1 week', short: 'Website',
         title: 'A website you update <em>from your phone</em>',
-        checks: ['1-page website + owner admin', 'Edit it yourself', 'Quotes + inbox', 'Reviews + English/Spanish'],
+        checks: ['1-page website', 'Edit it yourself', 'Quotes + inbox', 'Reviews + English/Spanish'],
         chips: [['edit', 'Hours updated'], ['chat', 'New quote request']],
         fit: 'I need people to find me'
       },
       es: {
-        name: 'Plan Mensual de Sitio Web', time: '$0 de enganche', short: 'Sitio web',
+        name: 'Paquete Inicial', time: '~1 semana', short: 'Sitio web',
         title: 'Un sitio web que cambias <em>desde tu teléfono</em>',
-        checks: ['Sitio de 1 página + panel', 'Lo editas tú mismo', 'Cotizaciones + bandeja', 'Reseñas + inglés/español'],
+        checks: ['Sitio de 1 página', 'Lo editas tú mismo', 'Cotizaciones + bandeja', 'Reseñas + inglés/español'],
         chips: [['edit', 'Horario actualizado'], ['chat', 'Nueva cotización']],
         fit: 'Necesito que me encuentren'
       }
     },
     {
-      key: 't1500', price: '{pkg_plan_standard}', capture: 'rizo', layout: 'laptop',
+      key: 't1500', price: '{pkg_starter}', capture: 'rizo', layout: 'laptop',
       en: {
-        name: 'Standard Plan', time: '$0 down', short: 'Website + app',
+        name: 'Website + App Package', time: '~2–3 weeks', short: 'Website + app',
         title: 'Your website + <em>your own app</em>',
-        checks: ['1–3 page website', 'iOS + Android app', 'Monthly updates', 'New features on request'],
+        checks: ['Everything in {pkg_starter_page}', '1–3 pages + SEO', 'iOS + Android app', 'Alerts on every inquiry'],
         chips: [['bell', 'New inquiry']],
         fit: 'I want my own app'
       },
       es: {
-        name: 'Plan Estándar', time: '$0 de enganche', short: 'Sitio + app',
+        name: 'Paquete Sitio + App', time: '~2–3 semanas', short: 'Sitio + app',
         title: 'Tu sitio web + <em>tu propia app</em>',
-        checks: ['Sitio de 1–3 páginas', 'App iOS + Android', 'Actualizaciones mensuales', 'Funciones nuevas a pedido'],
+        checks: ['Todo lo de {pkg_starter_page}', '1–3 páginas + SEO', 'App iOS + Android', 'Alertas de cada consulta'],
         chips: [['bell', 'Nueva consulta']],
         fit: 'Quiero mi propia app'
       }
     },
     {
-      key: 't3500', price: '{pkg_plan_priority}', capture: 'tradeservice', layout: 'laptop',
+      key: 't3500', price: '{pkg_growth}', capture: 'tradeservice', layout: 'laptop', popular: true,
       en: {
-        name: 'Priority Plan', time: '$0 down', short: 'Priority',
-        title: 'First in line, <em>every week</em>',
-        checks: ['Everything in Standard', 'Weekly updates', 'Major update every 6 months', 'Fastest replies'],
-        chips: [['calendar', 'Weekly update · Mon'], ['bell', 'New inquiry'], ['team', 'Job assigned · Crew 2']],
-        fit: 'My business changes every week'
+        name: 'Growth Package', time: '3–4 weeks', short: 'Full platform',
+        title: 'Run the whole business <em>from your phone</em>',
+        checks: ['Everything in {pkg_starter}', 'Booking calendar + jobs', 'Stripe + Tap to Pay', 'Crew hours + photos'],
+        chips: [['calendar', 'New booking · Sat 10 AM'], ['card', 'Deposit received · $50'], ['team', 'Job assigned · Crew 2']],
+        fit: 'I take bookings + payments daily'
       },
       es: {
-        name: 'Plan Prioritario', time: '$0 de enganche', short: 'Prioritario',
-        title: 'Primero en la fila, <em>cada semana</em>',
-        checks: ['Todo lo del Estándar', 'Actualizaciones semanales', 'Gran actualización cada 6 meses', 'Respuestas más rápidas'],
-        chips: [['calendar', 'Actualización semanal · lun'], ['bell', 'Nueva consulta'], ['team', 'Trabajo asignado · Equipo 2']],
-        fit: 'Mi negocio cambia cada semana'
+        name: 'Paquete Crecimiento', time: '3–4 semanas', short: 'Plataforma completa',
+        title: 'Administra todo tu negocio <em>desde tu teléfono</em>',
+        checks: ['Todo lo de {pkg_starter}', 'Agenda + trabajos', 'Stripe + Tap to Pay', 'Horas + fotos del equipo'],
+        chips: [['calendar', 'Nueva reserva · sáb 10 AM'], ['card', 'Depósito recibido · $50'], ['team', 'Trabajo asignado · Equipo 2']],
+        fit: 'Recibo reservas y pagos a diario'
       }
     }
   ];
@@ -87,46 +87,46 @@
       brandSub: 'Web &amp; Mobile Dev Studio',
       swipe: 'Swipe',
       popular: 'Most popular',
-      care: 'Hosting + updates included',
+      care: '1st month of care included',
       cover: {
-        title: 'What <em>{pkg_plan_essential}</em>, <em>{pkg_plan_standard}</em> + <em>{pkg_plan_priority}</em> actually get you',
+        title: 'What <em>{pkg_starter_page}</em>, <em>{pkg_starter}</em> + <em>{pkg_growth}</em> actually get you',
         sub: 'Websites + apps for any business, team or creator'
       },
       compare: {
         kicker: 'Which one is you?',
         title: 'Pick by how <em>you work</em>',
-        note: '$0 down on every plan. 12-month minimum.'
+        note: 'Bigger team or fully custom? Builds from {pkg_agency_k}.'
       },
       cta: {
         title: 'Not sure which one <em>fits?</em>',
         dm: 'DM me <b>“' + DM_KEYWORD + '”</b>',
         reply: 'Reply <b>“' + DM_KEYWORD + '”</b>',
-        sub: 'I’ll point you to the right plan.',
+        sub: 'I’ll point you to the right package.',
         start: 'Start a project',
-        note: '$0 down. Billing starts when your site goes live.'
+        note: 'Every package includes your 1st month of care.'
       }
     },
     es: {
       brandSub: 'Estudio de desarrollo web y móvil',
       swipe: 'Desliza',
       popular: 'Más popular',
-      care: 'Hosting y actualizaciones incluidos',
+      care: '1er mes de mantenimiento incluido',
       cover: {
-        title: 'Lo que realmente recibes por <em>{pkg_plan_essential}</em>, <em>{pkg_plan_standard}</em> y <em>{pkg_plan_priority}</em>',
+        title: 'Lo que realmente recibes por <em>{pkg_starter_page}</em>, <em>{pkg_starter}</em> y <em>{pkg_growth}</em>',
         sub: 'Sitios web + apps para cualquier negocio, equipo o creador'
       },
       compare: {
         kicker: '¿Cuál eres tú?',
         title: 'Elige según <em>cómo trabajas</em>',
-        note: '$0 de enganche en cada plan. Mínimo de 12 meses.'
+        note: '¿Equipo grande o algo a la medida? Desde {pkg_agency_k}.'
       },
       cta: {
         title: '¿No sabes cuál <em>te conviene?</em>',
         dm: 'Mándame <b>“' + DM_KEYWORD + '”</b>',
         reply: 'Responde <b>“' + DM_KEYWORD + '”</b>',
-        sub: 'Te digo qué plan te conviene.',
+        sub: 'Te digo qué paquete te conviene.',
         start: 'Iniciar un proyecto',
-        note: '$0 de enganche. El cobro empieza cuando tu sitio está en línea.'
+        note: 'Cada paquete incluye tu 1er mes de mantenimiento.'
       }
     }
   };
@@ -269,15 +269,15 @@
 
   var boards = [
     { id: 'post-1-cover', kind: 'feed', label: 'Carousel 1/6 · Cover', html: coverBoard(1, 6) },
-    { id: 'post-2-499', kind: 'feed', label: 'Carousel 2/6 · {pkg_plan_essential}', html: tierBoard(TIERS[0], 2, 6, feedFoot(TIERS[0])) },
-    { id: 'post-3-1500', kind: 'feed', label: 'Carousel 3/6 · {pkg_plan_standard}', html: tierBoard(TIERS[1], 3, 6, feedFoot(TIERS[1])) },
-    { id: 'post-4-3500', kind: 'feed', label: 'Carousel 4/6 · {pkg_plan_priority}', html: tierBoard(TIERS[2], 4, 6, feedFoot(TIERS[2])) },
+    { id: 'post-2-499', kind: 'feed', label: 'Carousel 2/6 · {pkg_starter_page}', html: tierBoard(TIERS[0], 2, 6, feedFoot(TIERS[0])) },
+    { id: 'post-3-1500', kind: 'feed', label: 'Carousel 3/6 · {pkg_starter}', html: tierBoard(TIERS[1], 3, 6, feedFoot(TIERS[1])) },
+    { id: 'post-4-3500', kind: 'feed', label: 'Carousel 4/6 · {pkg_growth}', html: tierBoard(TIERS[2], 4, 6, feedFoot(TIERS[2])) },
     { id: 'post-5-compare', kind: 'feed', label: 'Carousel 5/6 · Which one is you?', html: compareBoard(5, 6) },
     { id: 'post-6-cta', kind: 'feed', label: 'Carousel 6/6 · Call to action', html: ctaBoard(6, 6) },
     { id: 'story-cover', kind: 'story', label: 'Story / reel cover', html: coverBoard() },
-    { id: 'story-1-499', kind: 'story', label: 'Story 1/3 · {pkg_plan_essential}', html: tierBoard(TIERS[0], 1, 3, storyFoot()) },
-    { id: 'story-2-1500', kind: 'story', label: 'Story 2/3 · {pkg_plan_standard}', html: tierBoard(TIERS[1], 2, 3, storyFoot()) },
-    { id: 'story-3-3500', kind: 'story', label: 'Story 3/3 · {pkg_plan_priority}', html: tierBoard(TIERS[2], 3, 3, storyFoot(true)) }
+    { id: 'story-1-499', kind: 'story', label: 'Story 1/3 · {pkg_starter_page}', html: tierBoard(TIERS[0], 1, 3, storyFoot()) },
+    { id: 'story-2-1500', kind: 'story', label: 'Story 2/3 · {pkg_starter}', html: tierBoard(TIERS[1], 2, 3, storyFoot()) },
+    { id: 'story-3-3500', kind: 'story', label: 'Story 3/3 · {pkg_growth}', html: tierBoard(TIERS[2], 3, 3, storyFoot(true)) }
   ];
 
   document.documentElement.lang = lang;

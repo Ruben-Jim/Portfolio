@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Outreach composer — plan/package line + Link Tree line. Run from the repo root:
+ * Outreach composer — package line + Link Tree line. Run from the repo root:
  *   node scripts/test-outreach-pricing-blocks.mjs
  *
  * Guards: legacy saved scripts get the block tokens, the package line follows
@@ -38,7 +38,7 @@ const ids = ['outreach-composer', 'outreach-script-select', 'outreach-steps', 'o
   'outreach-offer-lead-custom', 'outreach-linktree-wrap', 'outreach-linktree', 'outreach-offer-oneoff',
   'outreach-offer-oneoff-note', 'outreach-offer-price', 'outreach-offer-spots', 'outreach-offer-ends', 'outreach-var-demo-select'];
 const store = Object.fromEntries(ids.map(i => [i, mkEl(i, i === 'outreach-preview' ? 'textarea' : 'div')]));
-store['outreach-var-package'].value = 'essential';
+store['outreach-var-package'].value = 'website';
 
 const seedSrc = fs.readFileSync('assets/js/outreach-scripts-seed.js', 'utf8');
 
@@ -49,8 +49,8 @@ const LEGACY_TEXT =
   '\n\nNot ready for a full site? I also build a custom link page for your Instagram bio (a branded Linktree), live in a few days from $99: rubenjimenez.dev/link-in-bio';
 
 let scripts = null;
-// Live offer on the Link Tree; monthly plans never have one.
-const pricing = { packageOffers: { linktree: { enabled: true, price: 79, spots: 5, claimed: 2 } } };
+// Live offer on Multi-Page Package only; Website + App Package has none.
+const pricing = { packageOffers: { website: { enabled: true, price: 499, spots: 5, claimed: 2 } } };
 
 const sandbox = {
   console,
@@ -107,17 +107,14 @@ await sandbox.window.CWR_OUTREACH.open();
 store['outreach-var-company'].value = 'Shack In The Back Grooming';
 store['outreach-var-company'].input();
 
-const PLAN_LINE = 'Monthly Website Plan — $79/mo, $0 down: one branded page plus an owner admin for quotes, messages, and jobs, in English and Spanish, with hosting and updates. 12-month minimum, billing starts when the site goes live.';
-
 pick('no-site-ig');
 ok(!body().includes('For reference,'), 'legacy package sentence replaced by the package line');
-ok(body().includes(PLAN_LINE), 'plan line shows the monthly price, $0 down and what is included');
-ok(!body().includes('care included'), 'no care-plan wording left');
-ok(store['outreach-offer-wrap'].hidden === true, 'no offer controls for a monthly plan');
+ok(body().includes('Multi-Page Package — $499 (normally $999): 1–3 pages, live chat, gallery, SEO, hosting, and a branded Link Tree. First month of care included.'),
+  'package line shows price + what is included (with the live offer price)');
 ok(store['outreach-linktree'].checked === true && store['outreach-linktree-wrap'].hidden === false,
   'Link Tree checkbox shown and checked on a no-website script');
-ok(body().includes('Not ready for a full site? Our Link Tree package is $79 (normally $99–$199) for the next 3 clients. Example: rubenjimenez.dev/link-in-bio'),
-  'Link Tree line uses the live offer + example link');
+ok(body().includes('Not ready for a full site? Our Link Tree package runs $99–$199, with your first month of care included. Example: rubenjimenez.dev/link-in-bio'),
+  'Link Tree line uses the agreed wording + example link');
 ok(!/\[(package line|link tree line)\]/.test(body()), 'no block tokens left in the message');
 
 // Demo picker → Live example line, right after the mockup ask.
@@ -125,7 +122,7 @@ ok(!body().includes('Live example'), 'no-website script starts on No demo (no Li
 ok(store['outreach-var-demo-select'].value === '', 'demo picker shows No demo');
 store['outreach-var-demo-select'].value = 'https://pawshine.expo.app';
 store['outreach-var-demo-select'].change();
-ok(/mockup!\n\nLive example: https:\/\/pawshine\.expo\.app\n\nMonthly Website Plan/.test(body()),
+ok(/mockup!\n\nLive example: https:\/\/pawshine\.expo\.app\n\nMulti-Page Package/.test(body()),
   'Live example line sits after the mockup ask, before the package line');
 store['outreach-var-demo-select'].value = '__custom';
 store['outreach-var-demo-select'].change();
@@ -139,71 +136,65 @@ ok(!body().includes('Live example') && !/\n{3,}/.test(body()), 'No demo removes 
 
 store['outreach-linktree'].checked = false;
 store['outreach-linktree'].change();
-ok(!body().includes('Link Tree package is'), 'unchecking removes the Link Tree line');
+ok(!body().includes('Link Tree package runs'), 'unchecking removes the Link Tree line');
 ok(!/\n{3,}/.test(body()) && !/\s$/.test(body()), 'no leftover blank lines when a block is removed');
 
-store['outreach-var-package'].value = 'standard';
-store['outreach-var-package'].change();
-ok(body().includes('Standard Plan — $150/mo, $0 down: a 1–3 page site plus iOS and Android apps'), 'package line follows the picker');
-
-// Link Tree as the package: live offer, offer-first, custom lead-in.
 store['outreach-var-package'].value = 'linktree';
 store['outreach-var-package'].change();
 ok(store['outreach-linktree-wrap'].hidden === true, 'Link Tree checkbox hidden when Link Tree is the package');
-ok(store['outreach-offer-wrap'].hidden === false, 'offer controls shown for Link Tree');
-ok(body().includes('Link Tree — $79 (normally $99–$199): a branded link-in-bio page with your logo, links, and social icons.'), 'summary line shows the offer price');
+ok(body().includes('Link Tree — $99–$199: a branded link-in-bio page'), 'package line follows the picker');
+
+// Offer-first: unavailable without an offer, then live once one exists.
+store['outreach-var-package'].value = 'starter';
+store['outreach-var-package'].change();
+ok(store['outreach-offer-lead'].disabled === false, 'Lead with the offer can be checked with no live offer');
+ok(body().includes('Website + App Package — $1,500: everything in Multi-Page Package'), 'regular price when no offer');
+store['outreach-offer-lead'].checked = true;
+store['outreach-offer-lead'].change();
+ok(store['outreach-offer-oneoff'].hidden === false, 'one-off offer fields appear when there is no live offer');
+ok(body().includes('Website + App Package — $1,500:'), 'no one-off price yet → regular line stays');
+ok(/below \$1,500/.test(store['outreach-offer-oneoff-note'].textContent), 'note asks for a price below the regular one');
+store['outreach-offer-price'].value = '1800';
+store['outreach-offer-price'].input();
+ok(body().includes('Website + App Package — $1,500:'), 'a price above regular is ignored');
+store['outreach-offer-price'].value = '1200';
+store['outreach-offer-spots'].value = '3';
+store['outreach-offer-ends'].value = '2026-11-30';
+store['outreach-offer-ends'].change();
+ok(body().includes('This month only: our Website + App Package is $1,200 (normally $1,500) until Nov 30 or for the next 3 clients, whichever comes first. First month of care included.'),
+  'one-off offer line uses price, spots and end date');
+store['outreach-offer-lead'].checked = false;
+store['outreach-offer-lead'].change();
+ok(body().includes('Website + App Package — $1,500:'), 'unchecking drops the one-off offer');
+store['outreach-var-package'].value = 'website';
+store['outreach-var-package'].change();
+ok(store['outreach-offer-lead'].disabled === false, 'Lead with the offer enabled once an offer is live');
+ok(body().includes('Multi-Page Package — $499 (normally $999): 1–3 pages'), 'summary line shows the offer price');
 store['outreach-offer-lead'].checked = true;
 store['outreach-offer-lead'].change();
 ok(store['outreach-offer-lead-row'].hidden === false, 'lead-in dropdown appears');
 ok(store['outreach-offer-oneoff'].hidden === true, 'one-off fields hidden when a live offer exists');
-ok(body().includes('This month only: our Link Tree package is $79 (normally $99–$199) for the next 3 clients.'), 'offer-first line with default lead-in');
+ok(body().includes('This month only: our Multi-Page Package is $499 (normally $999) for the next 3 clients. First month of care included.'),
+  'offer-first line with default lead-in');
 store['outreach-offer-lead-select'].value = '__custom';
 store['outreach-offer-lead-select'].change();
 store['outreach-offer-lead-custom'].value = 'For my first Hesperia clients';
 store['outreach-offer-lead-custom'].input();
-ok(body().includes('For my first Hesperia clients: our Link Tree package is $79'), 'custom lead-in used');
-store['outreach-offer-lead-select'].value = 'This month only';
-store['outreach-offer-lead-select'].change();
-
-// No live offer → one-off offer for this message only.
-sandbox.PackagePricing.offers.linktree.enabled = false;
-store['outreach-offer-lead'].checked = false;
-store['outreach-offer-lead'].change();
-ok(body().includes('Link Tree — $99–$199:'), 'regular price when no offer');
-store['outreach-offer-lead'].checked = true;
-store['outreach-offer-lead'].change();
-ok(store['outreach-offer-oneoff'].hidden === false, 'one-off offer fields appear when there is no live offer');
-ok(body().includes('Link Tree — $99–$199:'), 'no one-off price yet → regular line stays');
-ok(/below \$99/.test(store['outreach-offer-oneoff-note'].textContent), 'note asks for a price below the regular one');
-store['outreach-offer-price'].value = '129';
-store['outreach-offer-price'].input();
-ok(body().includes('Link Tree — $99–$199:'), 'a price above regular is ignored');
-store['outreach-offer-price'].value = '69';
-store['outreach-offer-spots'].value = '3';
-store['outreach-offer-ends'].value = '2026-11-30';
-store['outreach-offer-ends'].change();
-ok(body().includes('This month only: our Link Tree package is $69 (normally $99–$199) until Nov 30 or for the next 3 clients, whichever comes first.'),
-  'one-off offer line uses price, spots and end date');
-store['outreach-offer-lead'].checked = false;
-store['outreach-offer-lead'].change();
-ok(body().includes('Link Tree — $99–$199:'), 'unchecking drops the one-off offer');
-sandbox.PackagePricing.offers.linktree.enabled = true;
+ok(body().includes('For my first Hesperia clients: our Multi-Page Package is $499'), 'custom lead-in used');
 
 // Hand edit survives a control change; only the generated line swaps.
-store['outreach-var-package'].value = 'essential';
-store['outreach-var-package'].change();
 store['outreach-preview'].value = body().replace('Hey!', 'Hey there!');
 store['outreach-preview'].input();
-store['outreach-var-package'].value = 'standard';
-store['outreach-var-package'].change();
+store['outreach-offer-lead'].checked = false;
+store['outreach-offer-lead'].change();
 ok(body().startsWith('Hey there!'), 'hand edit kept when a pricing control changes');
 store['outreach-var-demo-select'].value = 'https://pizza.expo.app';
 store['outreach-var-demo-select'].change();
-ok(body().startsWith('Hey there!') && /Live example: https:\/\/pizza\.expo\.app\n\nStandard Plan/.test(body()),
+ok(body().startsWith('Hey there!') && /Live example: https:\/\/pizza\.expo\.app\n\nMulti-Page Package/.test(body()),
   'picking a demo in an edited message inserts it before the package line');
 store['outreach-var-demo-select'].value = '';
 store['outreach-var-demo-select'].change();
-ok(body().includes('Standard Plan — $150/mo, $0 down:') && !body().includes('Monthly Website Plan —'), 'generated line swapped inside the edited message');
+ok(body().includes('Multi-Page Package — $499 (normally $999): 1–3 pages'), 'generated line swapped inside the edited message');
 
 // Saving that edit with Link Tree off keeps both tokens in the template.
 const ask = sandbox.document.getElementById('outreach-ask-actions');
@@ -217,12 +208,12 @@ const saved = scripts['no-site-ig'].text;
 ok(saved.startsWith('Hey there!'), 'edit saved to the script');
 ok(saved.includes('[package line]') && saved.includes('[link tree line]'), 'saved template keeps both block tokens');
 ok(/\[demo line\]\n\n\[package line\]/.test(saved), 'saved template keeps the demo line, in order, even with No demo picked');
-ok(!saved.includes('$150') && !saved.includes('Link Tree package is'), 'no hard-coded prices saved into the template');
+ok(!saved.includes('$499') && !saved.includes('Link Tree package runs'), 'no hard-coded prices saved into the template');
 
 // Call step keeps its spoken [package] phrase; vertical scripts stay untouched.
 pick('no-site-ig');
 store['outreach-steps'].children[3].click();
-ok(body().includes('"For reference, our Standard Plan is $150/mo with $0 down. Nothing is billed until your site goes live."'), 'call step still uses the spoken [package] phrase');
+ok(body().includes('"For reference, our Multi-Page Package is $499 (normally $999)'), 'call step still uses the spoken [package] phrase');
 ok(store['outreach-pricing-blocks'].hidden === true, 'pricing controls hidden on the call step');
 store['outreach-steps'].children[0].click();
 pick('restaurant');

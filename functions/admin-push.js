@@ -124,7 +124,7 @@ function forPortal(ev) {
     return { type: "portal", title: "Contract signed · " + client, body: "Signed by " + clip(ev.signedByName || "the client", 60), url, tag };
   }
   if (ev.action === "requestPlan") {
-    return { type: "portal", title: "Plan requested · " + client, body: cap(ev.tier) + " · " + (ev.billing === "annual" ? "yearly" : "monthly"), url, tag };
+    return { type: "portal", title: "Care plan requested · " + client, body: cap(ev.tier) + " · " + (ev.billing === "annual" ? "yearly" : "monthly"), url, tag };
   }
   return null;
 }

@@ -25,7 +25,7 @@ const PRIVATE_PROJECT_FIELDS = [
 const crypto = require("crypto");
 
 const PLAN_TIERS = ["essential", "standard", "priority"];
-const PLAN_TITLES = { essential: "Monthly Website Plan", standard: "Standard Plan", priority: "Priority Plan" };
+const PLAN_TITLES = { essential: "Essential Care", standard: "Standard Care", priority: "Priority Care" };
 
 // Care plan prices. Keep in sync with assets/js/care-pricing.js — the browser
 // shows prices with that file, the server bills with this one, and
@@ -223,8 +223,8 @@ function carePlanInvoice({ tier, billing, total, maintId, hub, now }) {
   const title = PLAN_TITLES[tier];
   const billingLabel = billing === "annual" ? "Annual" : "Monthly";
   const description = billing === "annual"
-    ? title + ", " + longDay(start) + " – " + longDay(ymdPlus(today, 1, -1))
-    : title + ", first month (starts " + longDay(start) + ")";
+    ? "Care plan, " + longDay(start) + " – " + longDay(ymdPlus(today, 1, -1))
+    : "Care plan, first month (starts " + longDay(start) + ")";
   const period = billing === "annual" ? today[0] + "-annual" : today[0] + "-" + String(today[1]).padStart(2, "0");
   return {
     type: "invoice",
@@ -284,7 +284,7 @@ async function handle(db, body, now, notify) {
 
   if (action === "requestPlan") {
     const tier = str(body.planTier, 20).toLowerCase();
-    if (PLAN_TIERS.indexOf(tier) < 0) throw new PortalError(400, "Pick a plan.");
+    if (PLAN_TIERS.indexOf(tier) < 0) throw new PortalError(400, "Pick a care plan.");
     const billing = str(body.billingPreference, 20) === "annual" ? "annual" : "monthly";
     const num = (v, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || 0));
     const [maintSnap, docsSnap, delSnap, pricingSnap] = await Promise.all([
@@ -343,7 +343,7 @@ async function handle(db, body, now, notify) {
     if (!title) throw new PortalError(400, "Add a subject for your request.");
     const ref = db.ref("agencyMaintenance");
     const maint = maintenanceForHub((await ref.once("value")).val(), ctx.projectId, ctx.hub);
-    if (!maint) throw new PortalError(400, "Start a plan before opening a request.");
+    if (!maint) throw new PortalError(400, "Start a care plan before opening a request.");
     let ticket = null;
     // Transaction so two submits can't claim the same reference number.
     await db.ref("agencyMaintenance/" + maint.id + "/tickets").transaction((cur) => {

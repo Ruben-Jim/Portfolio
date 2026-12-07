@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T01:45:13.609Z",
+ "generatedAt": "2026-10-30T01:31:31.989Z",
  "sets": [
   {
    "id": "services-carousel-en",
@@ -83,7 +83,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "What *{pkg_plan_essential}*, *{pkg_plan_standard}* + *{pkg_plan_priority}* actually get you",
+        "text": "What *{pkg_starter_page}*, *{pkg_starter}* + *{pkg_growth}* actually get you",
         "preset": "headline",
         "size": 76,
         "weight": 800,
@@ -119,15 +119,15 @@
       {
        "id": "x4",
        "type": "text",
-       "x": 103.5,
+       "x": 135.4,
        "y": 685.2,
-       "w": 192,
+       "w": 128.2,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -141,9 +141,9 @@
       {
        "id": "x5",
        "type": "text",
-       "x": 103.5,
+       "x": 135.4,
        "y": 743.2,
-       "w": 192,
+       "w": 128.2,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -181,15 +181,15 @@
       {
        "id": "x7",
        "type": "text",
-       "x": 399.8,
+       "x": 427.3,
        "y": 613.4,
-       "w": 218.5,
+       "w": 163.4,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -203,9 +203,9 @@
       {
        "id": "x8",
        "type": "text",
-       "x": 399.8,
+       "x": 427.3,
        "y": 671.4,
-       "w": 218.5,
+       "w": 163.4,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -243,15 +243,15 @@
       {
        "id": "x10",
        "type": "text",
-       "x": 738.6,
+       "x": 766.6,
        "y": 505.5,
-       "w": 229.7,
+       "w": 173.7,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -265,15 +265,15 @@
       {
        "id": "x11",
        "type": "text",
-       "x": 738.6,
+       "x": 766.6,
        "y": 563.5,
-       "w": 229.7,
+       "w": 173.7,
        "h": 27,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Priority",
+        "text": "Full platform",
         "preset": "body",
         "size": 18,
         "weight": 700,
@@ -307,13 +307,13 @@
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 311.4,
+       "w": 298.1,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Hosting + updates included",
+        "text": "1st month of care included",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -391,13 +391,13 @@
        "type": "text",
        "x": 60,
        "y": 160,
-       "w": 433.9,
-       "h": 33,
+       "w": 350.6,
+       "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Monthly Website Plan · $0 down",
+        "text": "Starter Package · ~1 week",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -410,32 +410,16 @@
       },
       {
        "id": "x18",
-       "type": "button",
-       "x": 501.9,
-       "y": 160,
-       "w": 154.3,
-       "h": 33,
-       "rotate": 0,
-       "locked": false,
-       "hidden": false,
-       "props": {
-        "variant": "tag",
-        "text": "Most popular",
-        "scale": 1
-       }
-      },
-      {
-       "id": "x19",
        "type": "text",
        "x": 60,
-       "y": 199,
+       "y": 196,
        "w": 968,
        "h": 142.5,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "price",
         "size": 150,
         "weight": 800,
@@ -447,10 +431,10 @@
        }
       },
       {
-       "id": "x20",
+       "id": "x19",
        "type": "text",
        "x": 60,
-       "y": 355.5,
+       "y": 352.5,
        "w": 964,
        "h": 116.6,
        "rotate": 0,
@@ -469,10 +453,10 @@
        }
       },
       {
-       "id": "x21",
+       "id": "x20",
        "type": "device",
        "x": 620,
-       "y": 519.6,
+       "y": 518.1,
        "w": 330,
        "h": 655.9,
        "rotate": 0,
@@ -487,10 +471,10 @@
        }
       },
       {
-       "id": "x22",
+       "id": "x21",
        "type": "chip",
        "x": 409.6,
-       "y": 679.8,
+       "y": 677.6,
        "w": 270.4,
        "h": 70,
        "rotate": 0,
@@ -503,10 +487,10 @@
        }
       },
       {
-       "id": "x23",
+       "id": "x22",
        "type": "chip",
        "x": 414,
-       "y": 875.5,
+       "y": 874.1,
        "w": 316,
        "h": 70,
        "rotate": 0,
@@ -519,7 +503,7 @@
        }
       },
       {
-       "id": "x24",
+       "id": "x23",
        "type": "checklist",
        "x": 60,
        "y": 1227,
@@ -530,7 +514,7 @@
        "hidden": false,
        "props": {
         "items": [
-         "1-page website + owner admin",
+         "1-page website",
          "Edit it yourself",
          "Quotes + inbox",
          "Reviews + English/Spanish"
@@ -542,17 +526,17 @@
        }
       },
       {
-       "id": "x25",
+       "id": "x24",
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 311.4,
+       "w": 298.1,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Hosting + updates included",
+        "text": "1st month of care included",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -564,7 +548,7 @@
        }
       },
       {
-       "id": "x26",
+       "id": "x25",
        "type": "text",
        "x": 916.4,
        "y": 1351,
@@ -595,7 +579,7 @@
      },
      "elements": [
       {
-       "id": "x27",
+       "id": "x26",
        "type": "logoHeader",
        "x": 60,
        "y": 60,
@@ -610,7 +594,7 @@
        }
       },
       {
-       "id": "x28",
+       "id": "x27",
        "type": "counter",
        "x": 940.1,
        "y": 62.5,
@@ -626,17 +610,17 @@
        }
       },
       {
-       "id": "x29",
+       "id": "x28",
        "type": "text",
        "x": 60,
        "y": 160,
-       "w": 339.3,
+       "w": 473.4,
        "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Standard Plan · $0 down",
+        "text": "Website + App Package · ~2–3 weeks",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -648,7 +632,7 @@
        }
       },
       {
-       "id": "x30",
+       "id": "x29",
        "type": "text",
        "x": 60,
        "y": 196,
@@ -658,7 +642,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "price",
         "size": 150,
         "weight": 800,
@@ -670,7 +654,7 @@
        }
       },
       {
-       "id": "x31",
+       "id": "x30",
        "type": "text",
        "x": 60,
        "y": 352.5,
@@ -692,7 +676,7 @@
        }
       },
       {
-       "id": "x32",
+       "id": "x31",
        "type": "device",
        "x": 60,
        "y": 516.7,
@@ -710,7 +694,7 @@
        }
       },
       {
-       "id": "x33",
+       "id": "x32",
        "type": "chip",
        "x": 666,
        "y": 526.2,
@@ -726,7 +710,7 @@
        }
       },
       {
-       "id": "x34",
+       "id": "x33",
        "type": "checklist",
        "x": 60,
        "y": 1212,
@@ -737,10 +721,10 @@
        "hidden": false,
        "props": {
         "items": [
-         "1–3 page website",
+         "Everything in {pkg_starter_page}",
+         "1–3 pages + SEO",
          "iOS + Android app",
-         "Monthly updates",
-         "New features on request"
+         "Alerts on every inquiry"
         ],
         "columns": 2,
         "size": 26,
@@ -749,7 +733,7 @@
        }
       },
       {
-       "id": "x35",
+       "id": "x34",
        "type": "badges",
        "x": 60,
        "y": 1336,
@@ -764,7 +748,7 @@
        }
       },
       {
-       "id": "x36",
+       "id": "x35",
        "type": "text",
        "x": 916.4,
        "y": 1343.5,
@@ -795,7 +779,7 @@
      },
      "elements": [
       {
-       "id": "x37",
+       "id": "x36",
        "type": "logoHeader",
        "x": 60,
        "y": 60,
@@ -810,7 +794,7 @@
        }
       },
       {
-       "id": "x38",
+       "id": "x37",
        "type": "counter",
        "x": 938.7,
        "y": 62.5,
@@ -826,17 +810,17 @@
        }
       },
       {
-       "id": "x39",
+       "id": "x38",
        "type": "text",
        "x": 60,
        "y": 160,
-       "w": 319.8,
-       "h": 30,
+       "w": 388.5,
+       "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Priority Plan · $0 down",
+        "text": "Growth Package · 3–4 weeks",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -848,17 +832,33 @@
        }
       },
       {
+       "id": "x39",
+       "type": "button",
+       "x": 456.5,
+       "y": 160,
+       "w": 154.3,
+       "h": 33,
+       "rotate": 0,
+       "locked": false,
+       "hidden": false,
+       "props": {
+        "variant": "tag",
+        "text": "Most popular",
+        "scale": 1
+       }
+      },
+      {
        "id": "x40",
        "type": "text",
        "x": 60,
-       "y": 196,
+       "y": 199,
        "w": 968,
        "h": 142.5,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "price",
         "size": 150,
         "weight": 800,
@@ -873,14 +873,14 @@
        "id": "x41",
        "type": "text",
        "x": 60,
-       "y": 352.5,
+       "y": 355.5,
        "w": 964,
-       "h": 58.3,
+       "h": 116.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "First in line, *every week*",
+        "text": "Run the whole business *from your phone*",
         "preset": "headline",
         "size": 54,
         "weight": 800,
@@ -895,7 +895,7 @@
        "id": "x42",
        "type": "device",
        "x": 60,
-       "y": 524.2,
+       "y": 554.8,
        "w": 960,
        "h": 585.5,
        "rotate": 0,
@@ -913,15 +913,15 @@
        "id": "x43",
        "type": "chip",
        "x": 100,
-       "y": 528,
-       "w": 340,
+       "y": 582,
+       "w": 374.5,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
         "icon": "calendar",
-        "text": "Weekly update · Mon",
+        "text": "New booking · Sat 10 AM",
         "scale": 1
        }
       },
@@ -929,15 +929,15 @@
        "id": "x44",
        "type": "chip",
        "x": 60,
-       "y": 626.9,
-       "w": 234,
+       "y": 672.8,
+       "w": 353.6,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "icon": "bell",
-        "text": "New inquiry",
+        "icon": "card",
+        "text": "Deposit received · $50",
         "scale": 1
        }
       },
@@ -945,7 +945,7 @@
        "id": "x45",
        "type": "chip",
        "x": 671.1,
-       "y": 1020.6,
+       "y": 1029.2,
        "w": 348.9,
        "h": 70,
        "rotate": 0,
@@ -969,10 +969,10 @@
        "hidden": false,
        "props": {
         "items": [
-         "Everything in Standard",
-         "Weekly updates",
-         "Major update every 6 months",
-         "Fastest replies"
+         "Everything in {pkg_starter}",
+         "Booking calendar + jobs",
+         "Stripe + Tap to Pay",
+         "Crew hours + photos"
         ],
         "columns": 2,
         "size": 26,
@@ -985,13 +985,13 @@
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 311.4,
+       "w": 298.1,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Hosting + updates included",
+        "text": "1st month of care included",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -1153,13 +1153,13 @@
        "type": "text",
        "x": 226,
        "y": 500.4,
-       "w": 238.4,
+       "w": 181.4,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Monthly Website Plan",
+        "text": "Starter Package",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -1172,32 +1172,16 @@
       },
       {
        "id": "x56",
-       "type": "button",
-       "x": 472.4,
-       "y": 500.4,
-       "w": 154.3,
-       "h": 33,
-       "rotate": 0,
-       "locked": false,
-       "hidden": false,
-       "props": {
-        "variant": "tag",
-        "text": "Most popular",
-        "scale": 1
-       }
-      },
-      {
-       "id": "x57",
        "type": "text",
-       "x": 799.3,
+       "x": 875.8,
        "y": 445.5,
-       "w": 228.8,
+       "w": 152.3,
        "h": 90,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "body",
         "size": 60,
         "weight": 800,
@@ -1209,7 +1193,7 @@
        }
       },
       {
-       "id": "x58",
+       "id": "x57",
        "type": "device",
        "x": 60,
        "y": 671.6,
@@ -1227,7 +1211,7 @@
        }
       },
       {
-       "id": "x59",
+       "id": "x58",
        "type": "text",
        "x": 226,
        "y": 760.9,
@@ -1249,17 +1233,17 @@
        }
       },
       {
-       "id": "x60",
+       "id": "x59",
        "type": "text",
        "x": 226,
        "y": 813.7,
-       "w": 161.7,
+       "w": 267.4,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Standard Plan",
+        "text": "Website + App Package",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -1271,17 +1255,17 @@
        }
       },
       {
-       "id": "x61",
+       "id": "x60",
        "type": "text",
-       "x": 767.5,
+       "x": 834.5,
        "y": 758.8,
-       "w": 260.5,
+       "w": 193.5,
        "h": 90,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "body",
         "size": 60,
         "weight": 800,
@@ -1293,7 +1277,7 @@
        }
       },
       {
-       "id": "x62",
+       "id": "x61",
        "type": "device",
        "x": 60,
        "y": 984.9,
@@ -1311,17 +1295,17 @@
        }
       },
       {
-       "id": "x63",
+       "id": "x62",
        "type": "text",
        "x": 226,
        "y": 1060.6,
-       "w": 506,
+       "w": 573.2,
        "h": 81.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "“My business changes every week”",
+        "text": "“I take bookings + payments daily”",
         "preset": "body",
         "size": 34,
         "weight": 700,
@@ -1333,17 +1317,17 @@
        }
       },
       {
-       "id": "x64",
+       "id": "x63",
        "type": "text",
        "x": 226,
        "y": 1154.2,
-       "w": 133.4,
+       "w": 185.1,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Priority Plan",
+        "text": "Growth Package",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -1355,17 +1339,33 @@
        }
       },
       {
+       "id": "x64",
+       "type": "button",
+       "x": 419.1,
+       "y": 1154.2,
+       "w": 154.3,
+       "h": 33,
+       "rotate": 0,
+       "locked": false,
+       "hidden": false,
+       "props": {
+        "variant": "tag",
+        "text": "Most popular",
+        "scale": 1
+       }
+      },
+      {
        "id": "x65",
        "type": "text",
-       "x": 754,
+       "x": 821.2,
        "y": 1078.9,
-       "w": 274,
+       "w": 206.8,
        "h": 90,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "body",
         "size": 60,
         "weight": 800,
@@ -1381,13 +1381,13 @@
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 490.4,
+       "w": 501.3,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "$0 down on every plan. 12-month minimum.",
+        "text": "Bigger team or fully custom? Builds from {pkg_agency_k}.",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -1515,7 +1515,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "I’ll point you to the right plan.",
+        "text": "I’ll point you to the right package.",
         "preset": "body",
         "size": 28,
         "weight": 500,
@@ -1584,13 +1584,13 @@
        "type": "text",
        "x": 395.6,
        "y": 567.6,
-       "w": 517,
+       "w": 521.3,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "$0 down. Billing starts when your site goes live.",
+        "text": "Every package includes your 1st month of care.",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -1711,12 +1711,12 @@
        "x": 60,
        "y": 402,
        "w": 964,
-       "h": 262.1,
+       "h": 174.7,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "What *{pkg_plan_essential}*, *{pkg_plan_standard}* + *{pkg_plan_priority}* actually get you",
+        "text": "What *{pkg_starter_page}*, *{pkg_starter}* + *{pkg_growth}* actually get you",
         "preset": "headline",
         "size": 84,
         "weight": 800,
@@ -1731,7 +1731,7 @@
        "id": "x82",
        "type": "text",
        "x": 60,
-       "y": 682.1,
+       "y": 594.7,
        "w": 964,
        "h": 42,
        "rotate": 0,
@@ -1752,15 +1752,15 @@
       {
        "id": "x83",
        "type": "text",
-       "x": 103,
+       "x": 134.9,
        "y": 1040.1,
-       "w": 192,
+       "w": 128.2,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -1774,9 +1774,9 @@
       {
        "id": "x84",
        "type": "text",
-       "x": 103,
+       "x": 134.9,
        "y": 1098.1,
-       "w": 192,
+       "w": 128.2,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -1814,15 +1814,15 @@
       {
        "id": "x86",
        "type": "text",
-       "x": 400.8,
+       "x": 428.3,
        "y": 970.3,
-       "w": 218.5,
+       "w": 163.4,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -1836,9 +1836,9 @@
       {
        "id": "x87",
        "type": "text",
-       "x": 400.8,
+       "x": 428.3,
        "y": 1028.3,
-       "w": 218.5,
+       "w": 163.4,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -1876,15 +1876,15 @@
       {
        "id": "x89",
        "type": "text",
-       "x": 740.1,
+       "x": 768.1,
        "y": 864.5,
-       "w": 229.7,
+       "w": 173.7,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -1898,15 +1898,15 @@
       {
        "id": "x90",
        "type": "text",
-       "x": 740.1,
+       "x": 768.1,
        "y": 922.5,
-       "w": 229.7,
+       "w": 173.7,
        "h": 27,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Priority",
+        "text": "Full platform",
         "preset": "body",
         "size": 18,
         "weight": 700,
@@ -1980,13 +1980,13 @@
        "type": "text",
        "x": 60,
        "y": 350,
-       "w": 433.9,
-       "h": 33,
+       "w": 350.6,
+       "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Monthly Website Plan · $0 down",
+        "text": "Starter Package · ~1 week",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -1999,32 +1999,16 @@
       },
       {
        "id": "x95",
-       "type": "button",
-       "x": 501.9,
-       "y": 350,
-       "w": 154.3,
-       "h": 33,
-       "rotate": 0,
-       "locked": false,
-       "hidden": false,
-       "props": {
-        "variant": "tag",
-        "text": "Most popular",
-        "scale": 1
-       }
-      },
-      {
-       "id": "x96",
        "type": "text",
        "x": 60,
-       "y": 389,
+       "y": 386,
        "w": 968,
        "h": 159.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "price",
         "size": 168,
         "weight": 800,
@@ -2036,10 +2020,10 @@
        }
       },
       {
-       "id": "x97",
+       "id": "x96",
        "type": "text",
        "x": 60,
-       "y": 562.6,
+       "y": 559.6,
        "w": 964,
        "h": 129.6,
        "rotate": 0,
@@ -2058,10 +2042,10 @@
        }
       },
       {
-       "id": "x98",
+       "id": "x97",
        "type": "device",
        "x": 610,
-       "y": 745.9,
+       "y": 744.4,
        "w": 340,
        "h": 676.4,
        "rotate": 0,
@@ -2076,10 +2060,10 @@
        }
       },
       {
-       "id": "x99",
+       "id": "x98",
        "type": "chip",
        "x": 409.6,
-       "y": 908.5,
+       "y": 906.2,
        "w": 270.4,
        "h": 70,
        "rotate": 0,
@@ -2092,10 +2076,10 @@
        }
       },
       {
-       "id": "x100",
+       "id": "x99",
        "type": "chip",
        "x": 414,
-       "y": 1113.4,
+       "y": 1112,
        "w": 316,
        "h": 70,
        "rotate": 0,
@@ -2108,7 +2092,7 @@
        }
       },
       {
-       "id": "x101",
+       "id": "x100",
        "type": "checklist",
        "x": 60,
        "y": 1480,
@@ -2119,7 +2103,7 @@
        "hidden": false,
        "props": {
         "items": [
-         "1-page website + owner admin",
+         "1-page website",
          "Edit it yourself",
          "Quotes + inbox",
          "Reviews + English/Spanish"
@@ -2131,7 +2115,7 @@
        }
       },
       {
-       "id": "x102",
+       "id": "x101",
        "type": "replyPill",
        "x": 60,
        "y": 1604,
@@ -2146,7 +2130,7 @@
        }
       },
       {
-       "id": "x103",
+       "id": "x102",
        "type": "text",
        "x": 916.4,
        "y": 1625.5,
@@ -2177,7 +2161,7 @@
      },
      "elements": [
       {
-       "id": "x104",
+       "id": "x103",
        "type": "logoHeader",
        "x": 60,
        "y": 250,
@@ -2192,7 +2176,7 @@
        }
       },
       {
-       "id": "x105",
+       "id": "x104",
        "type": "counter",
        "x": 941.5,
        "y": 252.5,
@@ -2208,17 +2192,17 @@
        }
       },
       {
-       "id": "x106",
+       "id": "x105",
        "type": "text",
        "x": 60,
        "y": 350,
-       "w": 339.3,
+       "w": 473.4,
        "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Standard Plan · $0 down",
+        "text": "Website + App Package · ~2–3 weeks",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -2230,7 +2214,7 @@
        }
       },
       {
-       "id": "x107",
+       "id": "x106",
        "type": "text",
        "x": 60,
        "y": 386,
@@ -2240,7 +2224,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "price",
         "size": 168,
         "weight": 800,
@@ -2252,7 +2236,7 @@
        }
       },
       {
-       "id": "x108",
+       "id": "x107",
        "type": "text",
        "x": 60,
        "y": 559.6,
@@ -2274,7 +2258,7 @@
        }
       },
       {
-       "id": "x109",
+       "id": "x108",
        "type": "device",
        "x": 60,
        "y": 742.4,
@@ -2292,7 +2276,7 @@
        }
       },
       {
-       "id": "x110",
+       "id": "x109",
        "type": "chip",
        "x": 666,
        "y": 746.3,
@@ -2308,7 +2292,7 @@
        }
       },
       {
-       "id": "x111",
+       "id": "x110",
        "type": "checklist",
        "x": 60,
        "y": 1480,
@@ -2319,10 +2303,10 @@
        "hidden": false,
        "props": {
         "items": [
-         "1–3 page website",
+         "Everything in {pkg_starter_page}",
+         "1–3 pages + SEO",
          "iOS + Android app",
-         "Monthly updates",
-         "New features on request"
+         "Alerts on every inquiry"
         ],
         "columns": 2,
         "size": 26,
@@ -2331,7 +2315,7 @@
        }
       },
       {
-       "id": "x112",
+       "id": "x111",
        "type": "replyPill",
        "x": 60,
        "y": 1604,
@@ -2346,7 +2330,7 @@
        }
       },
       {
-       "id": "x113",
+       "id": "x112",
        "type": "text",
        "x": 916.4,
        "y": 1625.5,
@@ -2377,7 +2361,7 @@
      },
      "elements": [
       {
-       "id": "x114",
+       "id": "x113",
        "type": "logoHeader",
        "x": 60,
        "y": 250,
@@ -2392,7 +2376,7 @@
        }
       },
       {
-       "id": "x115",
+       "id": "x114",
        "type": "counter",
        "x": 941,
        "y": 252.5,
@@ -2408,17 +2392,17 @@
        }
       },
       {
-       "id": "x116",
+       "id": "x115",
        "type": "text",
        "x": 60,
        "y": 350,
-       "w": 319.8,
-       "h": 30,
+       "w": 388.5,
+       "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Priority Plan · $0 down",
+        "text": "Growth Package · 3–4 weeks",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -2430,17 +2414,33 @@
        }
       },
       {
+       "id": "x116",
+       "type": "button",
+       "x": 456.5,
+       "y": 350,
+       "w": 154.3,
+       "h": 33,
+       "rotate": 0,
+       "locked": false,
+       "hidden": false,
+       "props": {
+        "variant": "tag",
+        "text": "Most popular",
+        "scale": 1
+       }
+      },
+      {
        "id": "x117",
        "type": "text",
        "x": 60,
-       "y": 386,
+       "y": 389,
        "w": 968,
        "h": 159.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "price",
         "size": 168,
         "weight": 800,
@@ -2455,14 +2455,14 @@
        "id": "x118",
        "type": "text",
        "x": 60,
-       "y": 559.6,
+       "y": 562.6,
        "w": 964,
-       "h": 64.8,
+       "h": 129.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "First in line, *every week*",
+        "text": "Run the whole business *from your phone*",
         "preset": "headline",
         "size": 60,
         "weight": 800,
@@ -2477,7 +2477,7 @@
        "id": "x119",
        "type": "device",
        "x": 60,
-       "y": 742.4,
+       "y": 776.3,
        "w": 960,
        "h": 615.5,
        "rotate": 0,
@@ -2495,15 +2495,15 @@
        "id": "x120",
        "type": "chip",
        "x": 100,
-       "y": 746.3,
-       "w": 340,
+       "y": 806,
+       "w": 374.5,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
         "icon": "calendar",
-        "text": "Weekly update · Mon",
+        "text": "New booking · Sat 10 AM",
         "scale": 1
        }
       },
@@ -2511,15 +2511,15 @@
        "id": "x121",
        "type": "chip",
        "x": 60,
-       "y": 850.3,
-       "w": 234,
+       "y": 901.1,
+       "w": 353.6,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "icon": "bell",
-        "text": "New inquiry",
+        "icon": "card",
+        "text": "Deposit received · $50",
         "scale": 1
        }
       },
@@ -2527,7 +2527,7 @@
        "id": "x122",
        "type": "chip",
        "x": 671.1,
-       "y": 1268.1,
+       "y": 1277.5,
        "w": 348.9,
        "h": 70,
        "rotate": 0,
@@ -2551,10 +2551,10 @@
        "hidden": false,
        "props": {
         "items": [
-         "Everything in Standard",
-         "Weekly updates",
-         "Major update every 6 months",
-         "Fastest replies"
+         "Everything in {pkg_starter}",
+         "Booking calendar + jobs",
+         "Stripe + Tap to Pay",
+         "Crew hours + photos"
         ],
         "columns": 2,
         "size": 26,
@@ -2679,12 +2679,12 @@
        "x": 60,
        "y": 168,
        "w": 964,
-       "h": 237.1,
+       "h": 158.1,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Lo que realmente recibes por *{pkg_plan_essential}*, *{pkg_plan_standard}* y *{pkg_plan_priority}*",
+        "text": "Lo que realmente recibes por *{pkg_starter_page}*, *{pkg_starter}* y *{pkg_growth}*",
         "preset": "headline",
         "size": 76,
         "weight": 800,
@@ -2699,7 +2699,7 @@
        "id": "x3",
        "type": "text",
        "x": 60,
-       "y": 423.1,
+       "y": 344.1,
        "w": 964,
        "h": 42,
        "rotate": 0,
@@ -2720,15 +2720,15 @@
       {
        "id": "x4",
        "type": "text",
-       "x": 103.5,
+       "x": 135.4,
        "y": 685.2,
-       "w": 192,
+       "w": 128.2,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -2742,9 +2742,9 @@
       {
        "id": "x5",
        "type": "text",
-       "x": 103.5,
+       "x": 135.4,
        "y": 743.2,
-       "w": 192,
+       "w": 128.2,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -2782,15 +2782,15 @@
       {
        "id": "x7",
        "type": "text",
-       "x": 399.8,
+       "x": 427.7,
        "y": 613.4,
-       "w": 218.5,
+       "w": 162.6,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -2804,9 +2804,9 @@
       {
        "id": "x8",
        "type": "text",
-       "x": 399.8,
+       "x": 427.7,
        "y": 671.4,
-       "w": 218.5,
+       "w": 162.6,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -2844,15 +2844,15 @@
       {
        "id": "x10",
        "type": "text",
-       "x": 738.6,
+       "x": 720.3,
        "y": 505.5,
-       "w": 229.7,
+       "w": 266.4,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -2866,15 +2866,15 @@
       {
        "id": "x11",
        "type": "text",
-       "x": 738.6,
+       "x": 720.3,
        "y": 563.5,
-       "w": 229.7,
+       "w": 266.4,
        "h": 27,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Prioritario",
+        "text": "Plataforma completa",
         "preset": "body",
         "size": 18,
         "weight": 700,
@@ -2908,13 +2908,13 @@
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 392.3,
+       "w": 394,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Hosting y actualizaciones incluidos",
+        "text": "1er mes de mantenimiento incluido",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -2992,13 +2992,13 @@
        "type": "text",
        "x": 60,
        "y": 160,
-       "w": 578.6,
-       "h": 33,
+       "w": 362.8,
+       "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Mensual de Sitio Web · $0 de enganche",
+        "text": "Paquete Inicial · ~1 semana",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -3011,32 +3011,16 @@
       },
       {
        "id": "x18",
-       "type": "button",
-       "x": 646.6,
-       "y": 160,
-       "w": 143.5,
-       "h": 33,
-       "rotate": 0,
-       "locked": false,
-       "hidden": false,
-       "props": {
-        "variant": "tag",
-        "text": "Más popular",
-        "scale": 1
-       }
-      },
-      {
-       "id": "x19",
        "type": "text",
        "x": 60,
-       "y": 199,
+       "y": 196,
        "w": 968,
        "h": 142.5,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "price",
         "size": 150,
         "weight": 800,
@@ -3048,10 +3032,10 @@
        }
       },
       {
-       "id": "x20",
+       "id": "x19",
        "type": "text",
        "x": 60,
-       "y": 355.5,
+       "y": 352.5,
        "w": 964,
        "h": 116.6,
        "rotate": 0,
@@ -3070,10 +3054,10 @@
        }
       },
       {
-       "id": "x21",
+       "id": "x20",
        "type": "device",
        "x": 620,
-       "y": 519.6,
+       "y": 518.1,
        "w": 330,
        "h": 655.9,
        "rotate": 0,
@@ -3088,10 +3072,10 @@
        }
       },
       {
-       "id": "x22",
+       "id": "x21",
        "type": "chip",
        "x": 353.2,
-       "y": 679.8,
+       "y": 677.6,
        "w": 326.8,
        "h": 70,
        "rotate": 0,
@@ -3104,10 +3088,10 @@
        }
       },
       {
-       "id": "x23",
+       "id": "x22",
        "type": "chip",
        "x": 432.2,
-       "y": 875.5,
+       "y": 874.1,
        "w": 297.8,
        "h": 70,
        "rotate": 0,
@@ -3120,7 +3104,7 @@
        }
       },
       {
-       "id": "x24",
+       "id": "x23",
        "type": "checklist",
        "x": 60,
        "y": 1227,
@@ -3131,7 +3115,7 @@
        "hidden": false,
        "props": {
         "items": [
-         "Sitio de 1 página + panel",
+         "Sitio de 1 página",
          "Lo editas tú mismo",
          "Cotizaciones + bandeja",
          "Reseñas + inglés/español"
@@ -3143,17 +3127,17 @@
        }
       },
       {
-       "id": "x25",
+       "id": "x24",
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 392.3,
+       "w": 394,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Hosting y actualizaciones incluidos",
+        "text": "1er mes de mantenimiento incluido",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -3165,7 +3149,7 @@
        }
       },
       {
-       "id": "x26",
+       "id": "x25",
        "type": "text",
        "x": 903.3,
        "y": 1351,
@@ -3196,7 +3180,7 @@
      },
      "elements": [
       {
-       "id": "x27",
+       "id": "x26",
        "type": "logoHeader",
        "x": 60,
        "y": 60,
@@ -3211,7 +3195,7 @@
        }
       },
       {
-       "id": "x28",
+       "id": "x27",
        "type": "counter",
        "x": 940.1,
        "y": 62.5,
@@ -3227,17 +3211,17 @@
        }
       },
       {
-       "id": "x29",
+       "id": "x28",
        "type": "text",
        "x": 60,
        "y": 160,
-       "w": 427.1,
+       "w": 461.9,
        "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Estándar · $0 de enganche",
+        "text": "Paquete Sitio + App · ~2–3 semanas",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -3249,7 +3233,7 @@
        }
       },
       {
-       "id": "x30",
+       "id": "x29",
        "type": "text",
        "x": 60,
        "y": 196,
@@ -3259,7 +3243,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "price",
         "size": 150,
         "weight": 800,
@@ -3271,7 +3255,7 @@
        }
       },
       {
-       "id": "x31",
+       "id": "x30",
        "type": "text",
        "x": 60,
        "y": 352.5,
@@ -3293,7 +3277,7 @@
        }
       },
       {
-       "id": "x32",
+       "id": "x31",
        "type": "device",
        "x": 60,
        "y": 516.7,
@@ -3311,7 +3295,7 @@
        }
       },
       {
-       "id": "x33",
+       "id": "x32",
        "type": "chip",
        "x": 620.5,
        "y": 526.2,
@@ -3327,7 +3311,7 @@
        }
       },
       {
-       "id": "x34",
+       "id": "x33",
        "type": "checklist",
        "x": 60,
        "y": 1212,
@@ -3338,10 +3322,10 @@
        "hidden": false,
        "props": {
         "items": [
-         "Sitio de 1–3 páginas",
+         "Todo lo de {pkg_starter_page}",
+         "1–3 páginas + SEO",
          "App iOS + Android",
-         "Actualizaciones mensuales",
-         "Funciones nuevas a pedido"
+         "Alertas de cada consulta"
         ],
         "columns": 2,
         "size": 26,
@@ -3350,7 +3334,7 @@
        }
       },
       {
-       "id": "x35",
+       "id": "x34",
        "type": "badges",
        "x": 60,
        "y": 1336,
@@ -3365,7 +3349,7 @@
        }
       },
       {
-       "id": "x36",
+       "id": "x35",
        "type": "text",
        "x": 903.3,
        "y": 1343.5,
@@ -3396,7 +3380,7 @@
      },
      "elements": [
       {
-       "id": "x37",
+       "id": "x36",
        "type": "logoHeader",
        "x": 60,
        "y": 60,
@@ -3411,7 +3395,7 @@
        }
       },
       {
-       "id": "x38",
+       "id": "x37",
        "type": "counter",
        "x": 938.7,
        "y": 62.5,
@@ -3427,17 +3411,17 @@
        }
       },
       {
-       "id": "x39",
+       "id": "x38",
        "type": "text",
        "x": 60,
        "y": 160,
-       "w": 454.6,
-       "h": 30,
+       "w": 474.4,
+       "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Prioritario · $0 de enganche",
+        "text": "Paquete Crecimiento · 3–4 semanas",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -3449,17 +3433,33 @@
        }
       },
       {
+       "id": "x39",
+       "type": "button",
+       "x": 542.4,
+       "y": 160,
+       "w": 143.5,
+       "h": 33,
+       "rotate": 0,
+       "locked": false,
+       "hidden": false,
+       "props": {
+        "variant": "tag",
+        "text": "Más popular",
+        "scale": 1
+       }
+      },
+      {
        "id": "x40",
        "type": "text",
        "x": 60,
-       "y": 196,
+       "y": 199,
        "w": 968,
        "h": 142.5,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "price",
         "size": 150,
         "weight": 800,
@@ -3474,14 +3474,14 @@
        "id": "x41",
        "type": "text",
        "x": 60,
-       "y": 352.5,
+       "y": 355.5,
        "w": 964,
-       "h": 58.3,
+       "h": 116.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Primero en la fila, *cada semana*",
+        "text": "Administra todo tu negocio *desde tu teléfono*",
         "preset": "headline",
         "size": 54,
         "weight": 800,
@@ -3496,7 +3496,7 @@
        "id": "x42",
        "type": "device",
        "x": 60,
-       "y": 504.7,
+       "y": 554.8,
        "w": 960,
        "h": 585.5,
        "rotate": 0,
@@ -3514,15 +3514,15 @@
        "id": "x43",
        "type": "chip",
        "x": 100,
-       "y": 523.3,
-       "w": 418.7,
+       "y": 582,
+       "w": 398.2,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
         "icon": "calendar",
-        "text": "Actualización semanal · lun",
+        "text": "Nueva reserva · sáb 10 AM",
         "scale": 1
        }
       },
@@ -3530,15 +3530,15 @@
        "id": "x44",
        "type": "chip",
        "x": 60,
-       "y": 617.1,
-       "w": 279.5,
+       "y": 672.8,
+       "w": 362.8,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "icon": "bell",
-        "text": "Nueva consulta",
+        "icon": "card",
+        "text": "Depósito recibido · $50",
         "scale": 1
        }
       },
@@ -3546,7 +3546,7 @@
        "id": "x45",
        "type": "chip",
        "x": 601.4,
-       "y": 987,
+       "y": 1029.2,
        "w": 418.6,
        "h": 70,
        "rotate": 0,
@@ -3562,18 +3562,18 @@
        "id": "x46",
        "type": "checklist",
        "x": 60,
-       "y": 1188,
+       "y": 1227,
        "w": 960,
-       "h": 133,
+       "h": 94,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
         "items": [
-         "Todo lo del Estándar",
-         "Actualizaciones semanales",
-         "Gran actualización cada 6 meses",
-         "Respuestas más rápidas"
+         "Todo lo de {pkg_starter}",
+         "Agenda + trabajos",
+         "Stripe + Tap to Pay",
+         "Horas + fotos del equipo"
         ],
         "columns": 2,
         "size": 26,
@@ -3586,13 +3586,13 @@
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 392.3,
+       "w": 394,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Hosting y actualizaciones incluidos",
+        "text": "1er mes de mantenimiento incluido",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -3754,13 +3754,13 @@
        "type": "text",
        "x": 226,
        "y": 500.4,
-       "w": 291.4,
+       "w": 167.7,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Mensual de Sitio Web",
+        "text": "Paquete Inicial",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -3773,32 +3773,16 @@
       },
       {
        "id": "x56",
-       "type": "button",
-       "x": 525.4,
-       "y": 500.4,
-       "w": 143.5,
-       "h": 33,
-       "rotate": 0,
-       "locked": false,
-       "hidden": false,
-       "props": {
-        "variant": "tag",
-        "text": "Más popular",
-        "scale": 1
-       }
-      },
-      {
-       "id": "x57",
        "type": "text",
-       "x": 799.3,
+       "x": 875.8,
        "y": 445.5,
-       "w": 228.8,
+       "w": 152.3,
        "h": 90,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "body",
         "size": 60,
         "weight": 800,
@@ -3810,7 +3794,7 @@
        }
       },
       {
-       "id": "x58",
+       "id": "x57",
        "type": "device",
        "x": 60,
        "y": 671.6,
@@ -3828,7 +3812,7 @@
        }
       },
       {
-       "id": "x59",
+       "id": "x58",
        "type": "text",
        "x": 226,
        "y": 760.9,
@@ -3850,17 +3834,17 @@
        }
       },
       {
-       "id": "x60",
+       "id": "x59",
        "type": "text",
        "x": 226,
        "y": 813.7,
-       "w": 156.7,
+       "w": 220.9,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Estándar",
+        "text": "Paquete Sitio + App",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -3872,17 +3856,17 @@
        }
       },
       {
-       "id": "x61",
+       "id": "x60",
        "type": "text",
-       "x": 767.5,
+       "x": 834.5,
        "y": 758.8,
-       "w": 260.5,
+       "w": 193.5,
        "h": 90,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "body",
         "size": 60,
         "weight": 800,
@@ -3894,7 +3878,7 @@
        }
       },
       {
-       "id": "x62",
+       "id": "x61",
        "type": "device",
        "x": 60,
        "y": 984.9,
@@ -3912,17 +3896,17 @@
        }
       },
       {
-       "id": "x63",
+       "id": "x62",
        "type": "text",
        "x": 226,
        "y": 1060.6,
-       "w": 506,
+       "w": 573.2,
        "h": 81.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "“Mi negocio cambia cada semana”",
+        "text": "“Recibo reservas y pagos a diario”",
         "preset": "body",
         "size": 34,
         "weight": 700,
@@ -3934,17 +3918,17 @@
        }
       },
       {
-       "id": "x64",
+       "id": "x63",
        "type": "text",
        "x": 226,
        "y": 1154.2,
-       "w": 163.6,
+       "w": 237.2,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Prioritario",
+        "text": "Paquete Crecimiento",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -3956,17 +3940,33 @@
        }
       },
       {
+       "id": "x64",
+       "type": "button",
+       "x": 471.2,
+       "y": 1154.2,
+       "w": 143.5,
+       "h": 33,
+       "rotate": 0,
+       "locked": false,
+       "hidden": false,
+       "props": {
+        "variant": "tag",
+        "text": "Más popular",
+        "scale": 1
+       }
+      },
+      {
        "id": "x65",
        "type": "text",
-       "x": 754,
+       "x": 821.2,
        "y": 1078.9,
-       "w": 274,
+       "w": 206.8,
        "h": 90,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "body",
         "size": 60,
         "weight": 800,
@@ -3982,13 +3982,13 @@
        "type": "text",
        "x": 60,
        "y": 1351,
-       "w": 575.4,
+       "w": 530.7,
        "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "$0 de enganche en cada plan. Mínimo de 12 meses.",
+        "text": "¿Equipo grande o algo a la medida? Desde {pkg_agency_k}.",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -4116,7 +4116,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Te digo qué plan te conviene.",
+        "text": "Te digo qué paquete te conviene.",
         "preset": "body",
         "size": 28,
         "weight": 500,
@@ -4169,7 +4169,7 @@
        "id": "x75",
        "type": "badges",
        "x": 60,
-       "y": 569.1,
+       "y": 560.1,
        "w": 311.6,
        "h": 48,
        "rotate": 0,
@@ -4184,14 +4184,14 @@
        "id": "x76",
        "type": "text",
        "x": 395.6,
-       "y": 560.1,
-       "w": 632.4,
-       "h": 66,
+       "y": 567.6,
+       "w": 585.6,
+       "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "$0 de enganche. El cobro empieza cuando tu sitio está en línea.",
+        "text": "Cada paquete incluye tu 1er mes de mantenimiento.",
         "preset": "body",
         "size": 22,
         "weight": 400,
@@ -4206,7 +4206,7 @@
        "id": "x77",
        "type": "device",
        "x": 38,
-       "y": 816.1,
+       "y": 798.1,
        "w": 290,
        "h": 573.8,
        "rotate": 0,
@@ -4224,7 +4224,7 @@
        "id": "x78",
        "type": "device",
        "x": 350,
-       "y": 741.1,
+       "y": 723.1,
        "w": 320,
        "h": 635.4,
        "rotate": 0,
@@ -4242,7 +4242,7 @@
        "id": "x79",
        "type": "device",
        "x": 692,
-       "y": 666.1,
+       "y": 648.1,
        "w": 350,
        "h": 734.1,
        "rotate": 0,
@@ -4317,7 +4317,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Lo que realmente recibes por *{pkg_plan_essential}*, *{pkg_plan_standard}* y *{pkg_plan_priority}*",
+        "text": "Lo que realmente recibes por *{pkg_starter_page}*, *{pkg_starter}* y *{pkg_growth}*",
         "preset": "headline",
         "size": 84,
         "weight": 800,
@@ -4353,15 +4353,15 @@
       {
        "id": "x83",
        "type": "text",
-       "x": 103,
+       "x": 134.9,
        "y": 1040.1,
-       "w": 192,
+       "w": 128.2,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -4375,9 +4375,9 @@
       {
        "id": "x84",
        "type": "text",
-       "x": 103,
+       "x": 134.9,
        "y": 1098.1,
-       "w": 192,
+       "w": 128.2,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -4415,15 +4415,15 @@
       {
        "id": "x86",
        "type": "text",
-       "x": 400.8,
+       "x": 428.7,
        "y": 970.3,
-       "w": 218.5,
+       "w": 162.6,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -4437,9 +4437,9 @@
       {
        "id": "x87",
        "type": "text",
-       "x": 400.8,
+       "x": 428.7,
        "y": 1028.3,
-       "w": 218.5,
+       "w": 162.6,
        "h": 27,
        "rotate": 0,
        "locked": false,
@@ -4477,15 +4477,15 @@
       {
        "id": "x89",
        "type": "text",
-       "x": 740.1,
+       "x": 721.8,
        "y": 864.5,
-       "w": 229.7,
+       "w": 266.4,
        "h": 50,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "body",
         "size": 50,
         "weight": 800,
@@ -4499,15 +4499,15 @@
       {
        "id": "x90",
        "type": "text",
-       "x": 740.1,
+       "x": 721.8,
        "y": 922.5,
-       "w": 229.7,
+       "w": 266.4,
        "h": 27,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Prioritario",
+        "text": "Plataforma completa",
         "preset": "body",
         "size": 18,
         "weight": 700,
@@ -4581,13 +4581,13 @@
        "type": "text",
        "x": 60,
        "y": 350,
-       "w": 578.6,
-       "h": 33,
+       "w": 362.8,
+       "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Mensual de Sitio Web · $0 de enganche",
+        "text": "Paquete Inicial · ~1 semana",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -4600,32 +4600,16 @@
       },
       {
        "id": "x95",
-       "type": "button",
-       "x": 646.6,
-       "y": 350,
-       "w": 143.5,
-       "h": 33,
-       "rotate": 0,
-       "locked": false,
-       "hidden": false,
-       "props": {
-        "variant": "tag",
-        "text": "Más popular",
-        "scale": 1
-       }
-      },
-      {
-       "id": "x96",
        "type": "text",
        "x": 60,
-       "y": 389,
+       "y": 386,
        "w": 968,
        "h": 159.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_essential}",
+        "text": "{pkg_starter_page}",
         "preset": "price",
         "size": 168,
         "weight": 800,
@@ -4637,10 +4621,10 @@
        }
       },
       {
-       "id": "x97",
+       "id": "x96",
        "type": "text",
        "x": 60,
-       "y": 562.6,
+       "y": 559.6,
        "w": 964,
        "h": 129.6,
        "rotate": 0,
@@ -4659,10 +4643,10 @@
        }
       },
       {
-       "id": "x98",
+       "id": "x97",
        "type": "device",
        "x": 610,
-       "y": 745.9,
+       "y": 744.4,
        "w": 340,
        "h": 676.4,
        "rotate": 0,
@@ -4677,10 +4661,10 @@
        }
       },
       {
-       "id": "x99",
+       "id": "x98",
        "type": "chip",
        "x": 353.2,
-       "y": 908.5,
+       "y": 906.2,
        "w": 326.8,
        "h": 70,
        "rotate": 0,
@@ -4693,10 +4677,10 @@
        }
       },
       {
-       "id": "x100",
+       "id": "x99",
        "type": "chip",
        "x": 432.2,
-       "y": 1113.4,
+       "y": 1112,
        "w": 297.8,
        "h": 70,
        "rotate": 0,
@@ -4709,7 +4693,7 @@
        }
       },
       {
-       "id": "x101",
+       "id": "x100",
        "type": "checklist",
        "x": 60,
        "y": 1480,
@@ -4720,7 +4704,7 @@
        "hidden": false,
        "props": {
         "items": [
-         "Sitio de 1 página + panel",
+         "Sitio de 1 página",
          "Lo editas tú mismo",
          "Cotizaciones + bandeja",
          "Reseñas + inglés/español"
@@ -4732,7 +4716,7 @@
        }
       },
       {
-       "id": "x102",
+       "id": "x101",
        "type": "replyPill",
        "x": 60,
        "y": 1604,
@@ -4747,7 +4731,7 @@
        }
       },
       {
-       "id": "x103",
+       "id": "x102",
        "type": "text",
        "x": 903.3,
        "y": 1625.5,
@@ -4778,7 +4762,7 @@
      },
      "elements": [
       {
-       "id": "x104",
+       "id": "x103",
        "type": "logoHeader",
        "x": 60,
        "y": 250,
@@ -4793,7 +4777,7 @@
        }
       },
       {
-       "id": "x105",
+       "id": "x104",
        "type": "counter",
        "x": 941.5,
        "y": 252.5,
@@ -4809,17 +4793,17 @@
        }
       },
       {
-       "id": "x106",
+       "id": "x105",
        "type": "text",
        "x": 60,
        "y": 350,
-       "w": 427.1,
+       "w": 461.9,
        "h": 30,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Estándar · $0 de enganche",
+        "text": "Paquete Sitio + App · ~2–3 semanas",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -4831,7 +4815,7 @@
        }
       },
       {
-       "id": "x107",
+       "id": "x106",
        "type": "text",
        "x": 60,
        "y": 386,
@@ -4841,7 +4825,7 @@
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_standard}",
+        "text": "{pkg_starter}",
         "preset": "price",
         "size": 168,
         "weight": 800,
@@ -4853,7 +4837,7 @@
        }
       },
       {
-       "id": "x108",
+       "id": "x107",
        "type": "text",
        "x": 60,
        "y": 559.6,
@@ -4875,7 +4859,7 @@
        }
       },
       {
-       "id": "x109",
+       "id": "x108",
        "type": "device",
        "x": 60,
        "y": 742.4,
@@ -4893,7 +4877,7 @@
        }
       },
       {
-       "id": "x110",
+       "id": "x109",
        "type": "chip",
        "x": 620.5,
        "y": 746.3,
@@ -4909,7 +4893,7 @@
        }
       },
       {
-       "id": "x111",
+       "id": "x110",
        "type": "checklist",
        "x": 60,
        "y": 1480,
@@ -4920,10 +4904,10 @@
        "hidden": false,
        "props": {
         "items": [
-         "Sitio de 1–3 páginas",
+         "Todo lo de {pkg_starter_page}",
+         "1–3 páginas + SEO",
          "App iOS + Android",
-         "Actualizaciones mensuales",
-         "Funciones nuevas a pedido"
+         "Alertas de cada consulta"
         ],
         "columns": 2,
         "size": 26,
@@ -4932,7 +4916,7 @@
        }
       },
       {
-       "id": "x112",
+       "id": "x111",
        "type": "replyPill",
        "x": 60,
        "y": 1604,
@@ -4947,7 +4931,7 @@
        }
       },
       {
-       "id": "x113",
+       "id": "x112",
        "type": "text",
        "x": 903.3,
        "y": 1625.5,
@@ -4978,7 +4962,7 @@
      },
      "elements": [
       {
-       "id": "x114",
+       "id": "x113",
        "type": "logoHeader",
        "x": 60,
        "y": 250,
@@ -4993,7 +4977,7 @@
        }
       },
       {
-       "id": "x115",
+       "id": "x114",
        "type": "counter",
        "x": 941,
        "y": 252.5,
@@ -5009,17 +4993,17 @@
        }
       },
       {
-       "id": "x116",
+       "id": "x115",
        "type": "text",
        "x": 60,
        "y": 350,
-       "w": 454.6,
-       "h": 30,
+       "w": 474.4,
+       "h": 33,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Plan Prioritario · $0 de enganche",
+        "text": "Paquete Crecimiento · 3–4 semanas",
         "preset": "body",
         "size": 20,
         "weight": 700,
@@ -5031,17 +5015,33 @@
        }
       },
       {
+       "id": "x116",
+       "type": "button",
+       "x": 542.4,
+       "y": 350,
+       "w": 143.5,
+       "h": 33,
+       "rotate": 0,
+       "locked": false,
+       "hidden": false,
+       "props": {
+        "variant": "tag",
+        "text": "Más popular",
+        "scale": 1
+       }
+      },
+      {
        "id": "x117",
        "type": "text",
        "x": 60,
-       "y": 386,
+       "y": 389,
        "w": 968,
        "h": 159.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "{pkg_plan_priority}",
+        "text": "{pkg_growth}",
         "preset": "price",
         "size": 168,
         "weight": 800,
@@ -5056,14 +5056,14 @@
        "id": "x118",
        "type": "text",
        "x": 60,
-       "y": 559.6,
+       "y": 562.6,
        "w": 964,
-       "h": 64.8,
+       "h": 129.6,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "text": "Primero en la fila, *cada semana*",
+        "text": "Administra todo tu negocio *desde tu teléfono*",
         "preset": "headline",
         "size": 60,
         "weight": 800,
@@ -5078,7 +5078,7 @@
        "id": "x119",
        "type": "device",
        "x": 60,
-       "y": 722.9,
+       "y": 776.3,
        "w": 960,
        "h": 615.5,
        "rotate": 0,
@@ -5096,15 +5096,15 @@
        "id": "x120",
        "type": "chip",
        "x": 100,
-       "y": 741.7,
-       "w": 418.7,
+       "y": 806,
+       "w": 398.2,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
         "icon": "calendar",
-        "text": "Actualización semanal · lun",
+        "text": "Nueva reserva · sáb 10 AM",
         "scale": 1
        }
       },
@@ -5112,15 +5112,15 @@
        "id": "x121",
        "type": "chip",
        "x": 60,
-       "y": 840.5,
-       "w": 279.5,
+       "y": 901.1,
+       "w": 362.8,
        "h": 70,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
-        "icon": "bell",
-        "text": "Nueva consulta",
+        "icon": "card",
+        "text": "Depósito recibido · $50",
         "scale": 1
        }
       },
@@ -5128,7 +5128,7 @@
        "id": "x122",
        "type": "chip",
        "x": 601.4,
-       "y": 1234.5,
+       "y": 1277.5,
        "w": 418.6,
        "h": 70,
        "rotate": 0,
@@ -5144,18 +5144,18 @@
        "id": "x123",
        "type": "checklist",
        "x": 60,
-       "y": 1441,
+       "y": 1480,
        "w": 960,
-       "h": 133,
+       "h": 94,
        "rotate": 0,
        "locked": false,
        "hidden": false,
        "props": {
         "items": [
-         "Todo lo del Estándar",
-         "Actualizaciones semanales",
-         "Gran actualización cada 6 meses",
-         "Respuestas más rápidas"
+         "Todo lo de {pkg_starter}",
+         "Agenda + trabajos",
+         "Stripe + Tap to Pay",
+         "Horas + fotos del equipo"
         ],
         "columns": 2,
         "size": 26,

@@ -157,8 +157,8 @@
   var MAINTENANCE_PLANS = [
     {
       id: 'essential',
-      badge: 'Website',
-      title: 'Monthly Website Plan',
+      badge: 'Essential',
+      title: 'Essential Care',
       monthly: '$79/mo',
       annual: '$522/yr',
       monthlyAmount: 79,
@@ -170,17 +170,17 @@
       hoursIncluded: 2,
       slaHours: 120,
       features: [
-        'One branded page plus an owner admin at /admin (quotes, inbox, simple job list)',
-        'Website stays hosted, secure, and online, with security and software updates',
+        'Website and app stay hosted, secure, and online',
+        'App Store and Play Store updates 4 times a year',
         'Questions answered in 5 business days',
-        'If your site is down, reply in 1 business day — weekdays only',
-        'Content changes and new features are quoted separately'
+        'If your app is down, reply in 1 business day — weekdays only',
+        'Website content changes and new features are quoted separately'
       ]
     },
     {
       id: 'standard',
       badge: 'Standard',
-      title: 'Standard Plan',
+      title: 'Standard Care',
       monthly: '$150/mo',
       annual: '$990/yr',
       monthlyAmount: 150,
@@ -193,7 +193,7 @@
       slaHours: 48,
       recommended: true,
       features: [
-        'Everything in the Monthly Website Plan',
+        'Everything in Essential Care',
         'Send photos and videos any time — published every month',
         'App Store updates every month if needed',
         'New features and improvements on request, plus one major update each year (like a page redesign, or new pages or tools) — no separate bill',
@@ -203,7 +203,7 @@
     {
       id: 'priority',
       badge: 'Priority',
-      title: 'Priority Plan',
+      title: 'Priority Care',
       monthly: '$300/mo',
       annual: '$1,980/yr',
       monthlyAmount: 300,
@@ -215,7 +215,7 @@
       hoursIncluded: 10,
       slaHours: 3,
       features: [
-        'Everything in the Standard Plan',
+        'Everything in Standard Care',
         'Content published weekly',
         'One major update every 6 months',
         'Questions in 3 business hours · if your app is down, reply in 2 hours, nights and weekends included',
@@ -410,10 +410,10 @@
       var typeNoun = type === 'contract' ? 'agreement' : type;
       intro =
         priceMode === 'annual'
-          ? 'Selected plan for this ' +
+          ? 'Selected maintenance plan for this ' +
             typeNoun +
             ' (annual billing).'
-          : 'Selected plan for this ' +
+          : 'Selected maintenance plan for this ' +
             typeNoun +
             '. Annual pricing is shown so you can see the savings vs monthly.';
       cards.push(buildMaintenancePlanCardHtml(plan, priceMode));
@@ -424,7 +424,7 @@
     if (!cards.length) return '';
     return (
       '    <hr class="divider">\n' +
-      '    <div class="section-title">Your plan</div>\n' +
+      '    <div class="section-title">Maintenance plans</div>\n' +
       '    <p class="addons-section-intro">' +
       escapeHtml(intro) +
       '</p>\n' +
@@ -1381,75 +1381,6 @@
     );
   }
 
-  /**
-   * Monthly plan agreement (ipTransferMode 'plan', every new contract since 2026-12):
-   * $0 down, billing from the Launch Date, 12-month initial term then month-to-month,
-   * 30 days' notice, the rest of the initial term due on early cancellation, CWR owns
-   * the product, Client owns content + domain, buyout by separate written agreement.
-   * Returns clauses 2–7 (clause 1 scope and 8+ are shared with the old agreements).
-   * Old 'license' / 'buyout' contracts never reach this function, so they keep the
-   * terms they were signed under.
-   */
-  function buildPlanContractClausesHtml(doc, timelineHtml) {
-    var plan = findMaintenancePlan(doc && doc.maintenancePlanId);
-    var annual = String((doc && doc.maintenanceBilling) || '').toLowerCase() === 'annual';
-    var planLine = plan
-      ? '<strong>' + escapeHtml(plan.title) + '</strong> at <strong>' +
-        escapeHtml(annual ? plan.annual : plan.monthly) + '</strong>' + (annual ? ', billed yearly' : ', billed monthly')
-      : 'the monthly plan shown above';
-    var payRows =
-      '<tr><td>Setup fee / deposit</td><td class="amt">$0</td></tr>' +
-      (plan
-        ? '<tr><td>' + escapeHtml(plan.title) + (annual ? ' &mdash; each year' : ' &mdash; each month') +
-          ', starting on the Launch Date</td><td class="amt">' + escapeHtml(annual ? plan.annual : plan.monthly) + '</td></tr>'
-        : '');
-    return (
-      '    <div class="contract-clause"><h3>2 &middot; Plan &amp; fees</h3>' +
-      '<p>Client subscribes to ' + planLine + '. There is no setup fee and no deposit.</p>' +
-      '<table class="contract-pay-table"><thead><tr><th>Item</th><th class="amt">Amount</th></tr></thead><tbody>' +
-      payRows + '</tbody></table>' +
-      '<div class="contract-callout">Billing begins on the day the product goes live (the &ldquo;Launch Date&rdquo;). ' +
-      'The first payment is due on the Launch Date and then on the same day each ' + (annual ? 'year' : 'month') + '.' +
-      (doc && doc.paymentMethods ? ' Accepted payment methods: ' + escapeHtml(doc.paymentMethods) + '.' : '') +
-      '</div>' +
-      '<p>Third-party fees are paid by Client directly and are not part of the plan: payment processing (for ' +
-      'example, Stripe&rsquo;s per-payment fee), domain renewal, video-conferencing accounts, and any usage-based ' +
-      'storage beyond what Clause 1 or the plan includes.</p></div>\n' +
-      '    <div class="contract-clause"><h3>3 &middot; Term &amp; cancellation</h3>' +
-      '<p>The initial term is 12 months from the Launch Date. After the initial term, the plan continues month to ' +
-      'month until either party cancels with 30 days&rsquo; written notice.</p>' +
-      '<p>If Client cancels before the end of the initial term, the payments remaining for the rest of the initial ' +
-      'term become due. A month or year that has already started is not refunded.</p>' +
-      '<p>If Client ends the project before the Launch Date, nothing is owed and neither party has further ' +
-      'obligations under this Agreement.</p></div>\n' +
-      '    <div class="contract-clause"><h3>4 &middot; Timeline &amp; revisions</h3>' + timelineHtml +
-      '<p>Two structured revision rounds are included before launch. After launch, changes and support follow the ' +
-      'plan above; work outside the plan is quoted separately before it starts.</p></div>\n' +
-      '    <div class="contract-clause"><h3>5 &middot; Ownership &amp; intellectual property</h3>' +
-      '<p>CWR owns and hosts the delivered website and application, including source code, design system, reusable ' +
-      'components, hosting, and store accounts (Apple App Store and Google Play, where applicable). Client&rsquo;s ' +
-      'Stripe account remains Client&rsquo;s.</p>' +
-      '<p>While the plan is active and paid, Client has a non-exclusive, non-transferable right to use the product for ' +
-      'Client&rsquo;s business, as hosted and operated by CWR. This is not a sale and does not include source code, ' +
-      'store listings, account credentials, or any right to copy, self-host, sublicense, or transfer the product.</p>' +
-      '<p>Client may buy the product outright at any time under a separate written agreement, at a price CWR quotes ' +
-      'on request. No ownership interest transfers until that price is paid in full and handoff is complete.</p>' +
-      CONTRACT_CLIENT_CONTENT_HTML + '</div>\n' +
-      '    <div class="contract-clause"><h3>6 &middot; Late payment</h3>' +
-      '<p>If a payment is not received by its due date, the following schedule applies:</p>' +
-      '<ul class="scope-feature-list">' +
-      '<li><span class="bullet-li-text"><strong>Days 1&ndash;14 (grace period):</strong> CWR notifies Client by email. Hosting and support continue uninterrupted.</span></li>' +
-      '<li><span class="bullet-li-text"><strong>Day 15:</strong> Support response times and scheduled work under the plan are paused until payment is received. The product remains live.</span></li>' +
-      '<li><span class="bullet-li-text"><strong>Day 30:</strong> Hosting is suspended and the product is taken offline until payment is received in full.</span></li>' +
-      '<li><span class="bullet-li-text"><strong>Day 60:</strong> If payment still has not been received, CWR may end the plan under Clause 3, archive Client&rsquo;s data, and remove the product from CWR&rsquo;s hosting.</span></li>' +
-      '</ul></div>\n' +
-      '    <div class="contract-clause"><h3>7 &middot; When the plan ends</h3>' +
-      '<p>When the plan ends, CWR may take the product offline. Client keeps Client&rsquo;s domain and content under ' +
-      'Clause 5. Taking the product offline does not entitle Client to source code or a copy of the application; ' +
-      'that requires a buyout under Clause 5.</p></div>\n'
-    );
-  }
-
   function buildContractSignatureBlockHtml(signature) {
     var clientLineHtml, clientSubHtml, clientProvHtml;
     if (signature && signature.signedByName) {
@@ -1509,7 +1440,6 @@
       ? '    <div class="contract-clause"><h3>11 &middot; Special terms</h3><p>The terms below were agreed for this project. ' +
         'If one conflicts with a clause above, the term below applies.</p><ul class="contract-special-list">' + specialLis + '</ul></div>\n'
       : '';
-    var isPlanAgreement = String((doc && doc.ipTransferMode) || '').toLowerCase() === 'plan';
     var sigBlockHtml = buildContractSignatureBlockHtml(signature);
     var maintenanceBlockHtml = buildMaintenancePdfHtml(doc);
     var maintenanceLapseHtml = buildMaintenanceLapseClauseHtml(doc);
@@ -1600,21 +1530,7 @@
       '      <div class="contract-party"><div class="contract-party-label">Client</div><div class="contract-party-name">' + escapeHtml(clientName) + '</div>' + (clientEmail ? '<div class="contract-party-detail">' + escapeHtml(clientEmail) + '</div>' : '') + '</div>\n' +
       '    </div>\n' +
       '    <div class="contract-clause"><h3>1 &middot; Scope of work</h3>' + scopeHtml + '<p>Work not described above is out of scope and subject to a separate change order under Clause 4.</p></div>\n' +
-      (isPlanAgreement
-        ? maintenanceBlockHtml + buildPlanContractClausesHtml(doc, timelineHtml)
-        : buildLegacyContractClausesHtml()) +
-      '    <div class="contract-clause"><h3>8 &middot; Confidentiality</h3><p>Each party will keep the other’s non-public business, technical, and financial information confidential, and use it only to perform this Agreement.</p></div>\n' +
-      '    <div class="contract-clause"><h3>9 &middot; Warranty &amp; liability</h3><p>CWR warrants the delivered work will substantially match the agreed scope and will correct material defects reported within 14 days of launch at no charge. Beyond that window, the work is provided as-is' + (isPlanAgreement ? ', apart from the support included in the plan' : '') + '. CWR’s total liability under this Agreement is capped at the total fees paid by Client' + (isPlanAgreement ? ' in the 12 months before the claim' : '') + ', and CWR is not liable for indirect or consequential damages.</p></div>\n' +
-      '    <div class="contract-clause"><h3>10 &middot; Governing law</h3><p>This Agreement is governed by the laws of the State of California. Any dispute will be resolved in the state or federal courts of Fresno County, California.</p></div>\n' +
-      specialTermsHtml +
-      sigBlockHtml + '\n' +
-      '    <div class="footer-meta">CWR-' + contractId + (doc && doc.sourceProposalId ? ' &middot; Generated from Proposal ' + escapeHtml(doc.sourceProposalId) : '') + '</div>\n' +
-      '  </div>\n</body>\n</html>';
-
-    // Clauses 2–7 of the old package agreements ('license' / 'buyout'), unchanged so
-    // contracts signed under them render exactly as signed.
-    function buildLegacyContractClausesHtml() {
-      return '    <div class="contract-clause"><h3>2 &middot; Fees &amp; payment schedule</h3>' +
+      '    <div class="contract-clause"><h3>2 &middot; Fees &amp; payment schedule</h3>' +
       breakdownHtml +
       buildContractPaymentTableHtml(total, doc && doc.paymentStages) +
       '<div class="contract-callout">Work begins once the first payment above clears; each later payment is due per this schedule regardless of delays caused by Client.' +
@@ -1628,8 +1544,14 @@
       maintenanceBlockHtml +
       '    <div class="contract-clause"><h3>5 &middot; Ownership &amp; intellectual property</h3>' + ownershipHtml + '</div>\n' +
       '    <div class="contract-clause"><h3>6 &middot; Termination</h3><p>Either party may terminate this Agreement in writing. If Client terminates before completion, the deposit is non-refundable, and Client owes for any milestone work completed beyond the deposit, pro-rated to work actually delivered.</p></div>\n' +
-      '    <div class="contract-clause"><h3>7 &middot; Maintenance &amp; hosting continuity</h3>' + maintenanceLapseHtml + '</div>\n';
-    }
+      '    <div class="contract-clause"><h3>7 &middot; Maintenance &amp; hosting continuity</h3>' + maintenanceLapseHtml + '</div>\n' +
+      '    <div class="contract-clause"><h3>8 &middot; Confidentiality</h3><p>Each party will keep the other’s non-public business, technical, and financial information confidential, and use it only to perform this Agreement.</p></div>\n' +
+      '    <div class="contract-clause"><h3>9 &middot; Warranty &amp; liability</h3><p>CWR warrants the delivered work will substantially match the agreed scope and will correct material defects reported within 14 days of launch at no charge. Beyond that window, the work is provided as-is. CWR’s total liability under this Agreement is capped at the total fees paid by Client, and CWR is not liable for indirect or consequential damages.</p></div>\n' +
+      '    <div class="contract-clause"><h3>10 &middot; Governing law</h3><p>This Agreement is governed by the laws of the State of California. Any dispute will be resolved in the state or federal courts of Fresno County, California.</p></div>\n' +
+      specialTermsHtml +
+      sigBlockHtml + '\n' +
+      '    <div class="footer-meta">CWR-' + contractId + (doc && doc.sourceProposalId ? ' &middot; Generated from Proposal ' + escapeHtml(doc.sourceProposalId) : '') + '</div>\n' +
+      '  </div>\n</body>\n</html>';
   }
 
   /**
@@ -1771,7 +1693,7 @@
     }
     return (
       '<div class="inv-plan-summary">' +
-      '<div class="inv-section-title">Your plan</div>' +
+      '<div class="inv-section-title">Care plan</div>' +
       '<div class="inv-plan-summary-card">' +
       '<div class="inv-plan-summary-head">' +
       '<div class="inv-plan-summary-title">' +

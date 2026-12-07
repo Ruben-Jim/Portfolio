@@ -72,15 +72,15 @@ ok(W.togglePatch([{ order: null }, { order: null }], true).linktreeOrder === 30,
 ok(JSON.stringify(W.movePatches(rows.shown, 1, -1)) === JSON.stringify({ b1: 10, s1: 20 }), 'move up swaps and renumbers');
 ok(JSON.stringify(W.movePatches(rows.shown, 0, -1)) === '{}', 'moving past the top does nothing');
 
-// ── Plan settings ──
-const KNOWN = ['essential', 'standard', 'priority', 'linktree'];
+// ── Package settings ──
+const KNOWN = ['linktree', 'starter-page', 'website', 'starter', 'growth'];
 const def = W.normalizeSettings(null, KNOWN);
-ok(def.packages.join() === 'essential,standard,priority' && def.popular === 'essential', 'nothing saved → the 3 plans, Website popular');
-ok(W.normalizeSettings({ packages: ['standard', 'priority', 'linktree'], popular: 'linktree' }, KNOWN).popular === 'linktree', 'saved picks are kept');
-ok(W.normalizeSettings({ packages: { 0: 'standard', 1: 'priority', 2: 'linktree' } }, KNOWN).popular === '', 'RTDB object arrays work; no popular saved → none');
-ok(W.normalizeSettings({ packages: ['standard', 'standard', 'linktree'] }, KNOWN).packages.join() === def.packages.join(), 'duplicates → defaults');
-ok(W.normalizeSettings({ packages: ['starter-page', 'website', 'starter'], popular: 'starter' }, KNOWN).packages.join() === def.packages.join(), 'old saved package ids → the plan defaults');
-ok(W.normalizeSettings({ packages: ['standard', 'priority', 'linktree'], popular: 'essential' }, KNOWN).popular === '', 'popular must be one of the 3');
+ok(def.packages.join() === 'starter-page,website,starter' && def.popular === 'starter', 'nothing saved → defaults with Website + app popular');
+ok(W.normalizeSettings({ packages: ['website', 'starter', 'growth'], popular: 'growth' }, KNOWN).popular === 'growth', 'saved picks are kept');
+ok(W.normalizeSettings({ packages: { 0: 'website', 1: 'starter', 2: 'growth' } }, KNOWN).popular === '', 'RTDB object arrays work; no popular saved → none');
+ok(W.normalizeSettings({ packages: ['website', 'website', 'growth'] }, KNOWN).packages.join() === def.packages.join(), 'duplicates → defaults');
+ok(W.normalizeSettings({ packages: ['website', 'gone', 'growth'] }, KNOWN).packages.join() === def.packages.join(), 'an unknown package → defaults');
+ok(W.normalizeSettings({ packages: ['website', 'starter', 'growth'], popular: 'linktree' }, KNOWN).popular === '', 'popular must be one of the 3');
 
 // ── Reviews ──
 const rv = (id, t, extra) => ({ id, data: Object.assign({ createdAt: { seconds: t } }, extra) });

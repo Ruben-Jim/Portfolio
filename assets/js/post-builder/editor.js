@@ -8,15 +8,15 @@
  *
  * Panels (add, style, layers, slides) talk to the editor through `ctx` only.
  */
-import { FORMATS, TILE_NAMES, MAX_SLIDES, createElement, createSlide, duplicateElement, duplicateSlide, sizingOf, clone, slugify } from './model.js?v=pb6';
-import { createHistory } from './history.js?v=pb6';
-import { renderSlide, layoutSlide, layoutElement, applyBox, renderElement, ensureFonts } from './render.js?v=pb6';
-import { uiIcon } from './icons.js?v=pb6';
-import { renderAddPane } from './panel-add.js?v=pb6';
-import { renderStylePane, syncStyleBox } from './panel-props.js?v=pb6';
-import { renderLayersPane } from './panel-layers.js?v=pb6';
-import { renderSlidesPane } from './panel-slides.js?v=pb6';
-import * as exporter from './export.js?v=pb6';
+import { FORMATS, TILE_NAMES, MAX_SLIDES, createElement, createSlide, duplicateElement, duplicateSlide, sizingOf, clone, slugify } from './model.js?v=pb5';
+import { createHistory } from './history.js?v=pb5';
+import { renderSlide, layoutSlide, layoutElement, applyBox, renderElement, ensureFonts } from './render.js?v=pb5';
+import { uiIcon } from './icons.js?v=pb5';
+import { renderAddPane } from './panel-add.js?v=pb5';
+import { renderStylePane, syncStyleBox } from './panel-props.js?v=pb5';
+import { renderLayersPane } from './panel-layers.js?v=pb5';
+import { renderSlidesPane } from './panel-slides.js?v=pb5';
+import * as exporter from './export.js?v=pb5';
 
 var moveablePromise = null;
 var PHONE_MQ = '(max-width: 900px)';
