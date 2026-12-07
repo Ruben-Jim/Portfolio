@@ -140,7 +140,7 @@
     - custom css link
   -->
   <link rel="preload" as="image" href="/assets/images/hero/brand-r.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=compare-20261207">
+  <link rel="stylesheet" href="/assets/css/style.css?v=cards-20261207">
   <link rel="stylesheet" href="/assets/css/customer-chat.css?v=cc-20261123">
   <link rel="stylesheet" href="/assets/css/portfolio-markdown.css?v=guide-lang-20261109">
   <style id="admin-auth-critical">
@@ -2100,28 +2100,40 @@
 
           <div class="pricing-content">
             <div class="enterprise-grid standard-bundles-grid sp-packages-grid" id="sp-setup">
-
               <div class="enterprise-card">
+                <div class="enterprise-card-tags">
+                  <span class="enterprise-card-platform" data-i18n="services.platform_link">Link page</span>
+                </div>
+                <div class="sp-dev" aria-hidden="true"><div class="sp-phone"><i class="sp-av"></i><i class="sp-ln w60"></i><i class="sp-pill"></i><i class="sp-pill"></i><i class="sp-pill"></i></div></div>
+                <div class="enterprise-card-title" data-i18n="services.linktree_title">Link Tree</div>
+                <div class="enterprise-card-sub" data-i18n="services.linktree_sub">One branded link-in-bio page for Instagram and TikTok, with your links and social icons.</div>
+                <div class="enterprise-price" data-package-price="linktree">$99–$199</div>
+                <div class="enterprise-price-note" data-i18n="services.linktree_note">One-time · ~3–5 days · Design + setup</div>
+                <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('linktree'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
+                      <ion-icon name="link-outline"></ion-icon>
+                      <span data-i18n="services.linktree_cta" data-package-cta="linktree">Start from $99</span>
+                    </a>
+                <a href="#sp-compare" class="sp-included-link" data-i18n="services.see_included" onclick="var t=document.getElementById('sp-compare'); if(t){ t.scrollIntoView({behavior:'smooth', block:'start'}); } return false;">See what's included ↓</a>
+                <button type="button" class="enterprise-examples-btn" data-package-examples="linktree" hidden>
+                      <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
+                      <span data-i18n="services.examples_btn">See examples</span>
+                    </button>
+              </div>
+
+              <div class="enterprise-card featured-card">
                 <div class="enterprise-card-tags">
                   <span class="enterprise-card-platform" data-i18n="services.platform_web_admin">Website + Admin</span>
                 </div>
+                <div class="sp-dev" aria-hidden="true"><div class="sp-laptop"><div class="sp-screen"><i class="sp-ln gold w50"></i><i class="sp-ln w80"></i><i class="sp-ln w65"></i><i class="sp-btn"></i></div><i class="sp-base"></i></div></div>
                 <div class="enterprise-card-title" data-i18n="services.page_title">Starter Package</div>
-                <div class="enterprise-card-sub" data-i18n="services.page_sub">
-                  One public page for customers, plus an owner admin — like a lawn-care site with quotes, jobs, and messages. No phone app.
-                </div>
+                <div class="enterprise-card-sub" data-i18n="services.page_sub">One page for customers plus an owner admin for quotes, jobs, and messages.</div>
                 <div class="enterprise-price" data-package-price="starter-page">$499</div>
                 <div class="enterprise-price-note" data-i18n="services.page_note">Fixed price · ~1 week · First month of care included</div>
-                <ul class="enterprise-feature-list">
-                  <li data-i18n="services.page_f1">One branded page (home) for customers</li>
-                  <li data-i18n="services.page_f2">Owner admin at /admin</li>
-                  <li data-i18n="services.page_f3">Quotes, inbox, and a simple job list</li>
-                  <li data-i18n="services.page_f4">Change services, photos, and hours yourself</li>
-                  <li data-i18n="services.page_f5">Reviews + English and Spanish</li>
-                </ul>
                 <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('starter-page'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
                   <ion-icon name="document-outline"></ion-icon>
                   <span data-i18n="services.page_cta" data-package-cta="starter-page">Choose $499 Package</span>
                 </a>
+                <a href="#sp-compare" class="sp-included-link" data-i18n="services.see_included" onclick="var t=document.getElementById('sp-compare'); if(t){ t.scrollIntoView({behavior:'smooth', block:'start'}); } return false;">See what's included ↓</a>
                 <button type="button" class="enterprise-examples-btn" data-package-examples="starter-page" hidden>
                   <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
                   <span data-i18n="services.examples_btn">See examples</span>
@@ -2132,62 +2144,46 @@
                 <div class="enterprise-card-tags">
                   <span class="enterprise-card-platform" data-i18n="services.platform_web_admin">Website + Admin</span>
                 </div>
+                <div class="sp-dev" aria-hidden="true"><div class="sp-laptop sp-multi"><i class="sp-back b2"></i><i class="sp-back b1"></i><div class="sp-screen"><i class="sp-tabs"><b></b><b></b><b></b></i><i class="sp-ln gold w50"></i><i class="sp-ln w80"></i><i class="sp-btn"></i></div><i class="sp-base"></i></div></div>
                 <div class="enterprise-card-title" data-i18n="services.web_title">Business Package</div>
-                <div class="enterprise-card-sub" data-i18n="services.web_sub">
-                  A 1–3 page branded site plus the same owner admin — more room than Starter Package, still no phone app.
-                </div>
+                <div class="enterprise-card-sub" data-i18n="services.web_sub">A 1–3 page site with the same owner admin, plus chat, gallery, and local SEO.</div>
                 <div class="enterprise-price" data-package-price="website">$999</div>
                 <div class="enterprise-price-note" data-i18n="services.web_note">Fixed price · ~1–2 weeks · First month of care included</div>
-                <ul class="enterprise-feature-list">
-                  <li data-i18n="services.web_f1">Everything in Starter Package</li>
-                  <li data-i18n="services.web_f2">1–3 pages instead of one</li>
-                  <li data-i18n="services.web_f3">Live chat, gallery, and extra forms</li>
-                  <li data-i18n="services.web_f4">SEO, hosting, and a branded Link Tree</li>
-                </ul>
                 <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('website'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
                   <ion-icon name="globe-outline"></ion-icon>
                   <span data-i18n="services.web_cta" data-package-cta="website">Choose $999 Package</span>
                 </a>
+                <a href="#sp-compare" class="sp-included-link" data-i18n="services.see_included" onclick="var t=document.getElementById('sp-compare'); if(t){ t.scrollIntoView({behavior:'smooth', block:'start'}); } return false;">See what's included ↓</a>
                 <button type="button" class="enterprise-examples-btn" data-package-examples="website" hidden>
                   <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
                   <span data-i18n="services.examples_btn">See examples</span>
                 </button>
               </div>
 
-
-              <div class="enterprise-card featured-card">
+              <div class="enterprise-card">
                 <div class="enterprise-card-tags">
                   <span class="enterprise-card-platform" data-i18n="services.platform_web_app">Website + App</span>
                 </div>
+                <div class="sp-dev" aria-hidden="true"><div class="sp-laptop"><div class="sp-screen"><i class="sp-ln gold w50"></i><i class="sp-ln w80"></i><i class="sp-ln w65"></i><i class="sp-btn"></i></div><i class="sp-base"></i></div><div class="sp-phone sp-phone-sm"><i class="sp-ln gold w60"></i><i class="sp-pill"></i><i class="sp-pill"></i></div></div>
                 <div class="enterprise-card-title" data-i18n="services.growth_title">Website + App Package</div>
-                <div class="enterprise-card-sub" data-i18n="services.growth_sub">
-                  One branded website for customers, iOS &amp; Android apps for you and the crew, and an admin to run leads, jobs, money, and the team.
-                </div>
+                <div class="enterprise-card-sub" data-i18n="services.growth_sub">Your website plus iOS and Android apps for you and the crew, with payments and job workflow.</div>
                 <div class="enterprise-price" data-package-price="growth">$3,500</div>
                 <div class="enterprise-price-note" data-i18n="services.growth_note">Fixed price · 3–4 weeks · First month of care included</div>
-                <ul class="enterprise-feature-list">
-                  <li data-i18n="services.growth_f1">Everything in Business Package</li>
-                  <li data-i18n="services.growth_f2">iOS &amp; Android apps for you and the crew</li>
-                  <li data-i18n="services.growth_f3">App store setup + alerts on new inquiries</li>
-                  <li data-i18n="services.growth_f4">Admin: calendar, crew, and job workflow</li>
-                  <li data-i18n="services.growth_f5">Stripe, PDFs, and Tap to Pay</li>
-                  <li data-i18n="services.growth_f6">Crew hours + before/after you approve</li>
-                </ul>
                 <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('growth'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
                   <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
                   <span data-i18n="services.growth_cta" data-package-cta="growth">Choose $3,500 Package</span>
                 </a>
+                <a href="#sp-compare" class="sp-included-link" data-i18n="services.see_included" onclick="var t=document.getElementById('sp-compare'); if(t){ t.scrollIntoView({behavior:'smooth', block:'start'}); } return false;">See what's included ↓</a>
                 <button type="button" class="enterprise-examples-btn" data-package-examples="growth" hidden>
                   <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
                   <span data-i18n="services.examples_btn">See examples</span>
                 </button>
               </div>
-
             </div>
             <div class="sp-swipe-dots" id="sp-packages-dots" aria-hidden="true"></div>
 
-            <!-- Plan comparison: Starter, Business, Website + App (the old Website + App package is retired). Strings: services.cmp_* / r_* / c_* in i18n.js. Prices fill from the admin Pricing tab. -->
-            <section class="sp-compare" aria-labelledby="sp-compare-title">
+            <!-- Plan comparison: Link Tree, Starter, Business, Website + App, grouped by section. Strings: services.cmp_* / r_* / c_* in i18n.js. Prices fill from the admin Pricing tab. -->
+            <section class="sp-compare" id="sp-compare" aria-labelledby="sp-compare-title">
               <p class="sp-compare-eyebrow" data-i18n="services.cmp_eyebrow">Compare plans</p>
               <h3 class="h3 service-title sp-compare-title" id="sp-compare-title" data-i18n="services.cmp_title">What each package includes</h3>
               <div class="sp-compare-scroll">
@@ -2195,26 +2191,39 @@
                   <thead>
                     <tr>
                       <th scope="col" class="sp-compare-feature"><span data-i18n="services.cmp_feature">What you get</span></th>
-                      <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_starter">Starter</span><span class="sp-compare-price" data-price-template="{pkg_starter_page}">$499</span></th>
+                      <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_linktree">Link Tree</span><span class="sp-compare-price" data-price-template="{pkg_linktree}+">$99+</span></th>
+                      <th scope="col" class="is-featured"><span class="sp-compare-plan" data-i18n="services.cmp_col_starter">Starter</span><span class="sp-compare-price" data-price-template="{pkg_starter_page}">$499</span></th>
                       <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_business">Business</span><span class="sp-compare-price" data-price-template="{pkg_website}">$999</span></th>
-                      <th scope="col" class="is-featured"><span class="sp-compare-plan" data-i18n="services.cmp_col_growth">Website + App</span><span class="sp-compare-price" data-price-template="{pkg_growth}">$3,500</span></th>
+                      <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_growth">Website + App</span><span class="sp-compare-price" data-price-template="{pkg_growth}">$3,500</span></th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><th scope="row" data-i18n="services.r_site">Branded website</th><td><span class="sp-compare-text" data-i18n="services.c_site_1">1 page</span></td><td><span class="sp-compare-text" data-i18n="services.c_site_3">1–3 pages</span></td><td class="is-featured"><span class="sp-compare-text" data-i18n="services.c_site_full">Full site</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_admin">Owner admin: quotes, inbox, and job list</th><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_edit">Change services, photos, and hours yourself</th><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_reviews">Reviews + English and Spanish</th><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_chat">Live chat, gallery, and extra forms</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_seo">SEO, hosting, and a branded Link Tree</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_apps">iOS &amp; Android apps for you and the crew</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_store">App store setup</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_alerts">Alerts on new inquiries</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_workflow">Calendar, crew, and job workflow</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_pay">Stripe, PDFs, and Tap to Pay</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_crew">Crew hours + before/after photos you approve</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_care">First month of care included</th><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
-                    <tr><th scope="row" data-i18n="services.r_live">Live in</th><td><span class="sp-compare-text" data-i18n="services.c_1w">~1 week</span></td><td><span class="sp-compare-text" data-i18n="services.c_12w">~1–2 weeks</span></td><td class="is-featured"><span class="sp-compare-text" data-i18n="services.c_34w">3–4 weeks</span></td></tr>
+                    <tr class="sp-compare-group"><th scope="colgroup" colspan="5" data-i18n="services.g_site">Your website</th></tr>
+                    <tr><th scope="row" data-i18n="services.r_site">Branded website</th><td><span class="sp-compare-text" data-i18n="services.c_site_link">Link page</span></td><td class="is-featured"><span class="sp-compare-text" data-i18n="services.c_site_1">1 page</span></td><td><span class="sp-compare-text" data-i18n="services.c_site_3">1–3 pages</span></td><td><span class="sp-compare-text" data-i18n="services.c_site_full">Full site</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_admin">Owner admin: quotes, inbox, and job list</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_edit">Change services, photos, and hours yourself</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_reviews">Reviews + English and Spanish</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_chat">Live chat, gallery, and extra forms</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_linktree">Branded Link Tree</th><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_hosting">Hosting</th><td><span class="sp-compare-text" data-i18n="services.c_setup_help">Setup help</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr class="sp-compare-group"><th scope="colgroup" colspan="5" data-i18n="services.g_seo">SEO and search</th></tr>
+                    <tr><th scope="row" data-i18n="services.r_google">Found on Google search</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_ai">Found in AI chats like ChatGPT, Gemini, and Claude</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_reviewlink">Review request link + QR card</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_local">Local service + city pages</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_maps">Bing + Apple Maps listings</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_report">Monthly search report</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_gbp">Google Business Profile setup</th><td><span class="sp-compare-text" data-i18n="services.c_addon">Add-on</span></td><td class="is-featured"><span class="sp-compare-text" data-i18n="services.c_addon">Add-on</span></td><td><span class="sp-compare-text" data-i18n="services.c_addon">Add-on</span></td><td><span class="sp-compare-text" data-i18n="services.c_addon">Add-on</span></td></tr>
+                    <tr class="sp-compare-group"><th scope="colgroup" colspan="5" data-i18n="services.g_app">App and operations</th></tr>
+                    <tr><th scope="row" data-i18n="services.r_apps">iOS &amp; Android apps for you and the crew</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_store">App store setup</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_alerts">Alerts on new inquiries</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_workflow">Calendar, crew, and job workflow</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_pay">Stripe, PDFs, and Tap to Pay</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_crew">Crew hours + before/after photos you approve</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr class="sp-compare-group"><th scope="colgroup" colspan="5" data-i18n="services.g_start">Getting started</th></tr>
+                    <tr><th scope="row" data-i18n="services.r_care">First month of care included</th><td><span class="sp-no" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_no">Not included</span></td><td class="is-featured"><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td><td><span class="sp-yes" aria-hidden="true"></span><span class="sr-only" data-i18n="services.cmp_yes">Included</span></td></tr>
+                    <tr><th scope="row" data-i18n="services.r_live">Live in</th><td><span class="sp-compare-text" data-i18n="services.c_35d">3–5 days</span></td><td class="is-featured"><span class="sp-compare-text" data-i18n="services.c_1w">~1 week</span></td><td><span class="sp-compare-text" data-i18n="services.c_12w">~1–2 weeks</span></td><td><span class="sp-compare-text" data-i18n="services.c_34w">3–4 weeks</span></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2244,39 +2253,6 @@
                   <ion-icon name="document-text-outline"></ion-icon>
                   <span data-i18n="services.buyout_cta">Discuss Ownership Transfer</span>
                 </a>
-              </div>
-            </div>
-
-            <div class="sp-extras" id="sp-extras">
-              <div class="sp-extras-col">
-                <div class="enterprise-grid standard-addons-grid">
-                  <div class="enterprise-card full-width">
-                    <span class="enterprise-card-badge" data-i18n="services.linktree_badge">Standalone</span>
-                    <h3 class="sp-extras-kicker" data-i18n="services.linktree_h3">Just need a bio link?</h3>
-                    <p class="sp-extras-lead" data-i18n="services.linktree_lead">A branded Link Tree for Instagram and TikTok — one link that sends people to book, call, or visit your site. No full website required.</p>
-                    <div class="enterprise-card-title" data-i18n="services.linktree_title">Link Tree</div>
-                    <div class="enterprise-card-sub" data-i18n="services.linktree_sub">
-                      One polished link-in-bio page with your brand — avatar, bio, stacked action links, and social icons. Perfect when you only need the bio link.
-                    </div>
-                    <div class="enterprise-price" data-package-price="linktree">$99–$199</div>
-                    <div class="enterprise-price-note" data-i18n="services.linktree_note">One-time · ~3–5 days · Design + setup</div>
-                    <ul class="enterprise-feature-list">
-                      <li data-i18n="services.linktree_f1">Branded page for Instagram, TikTok, and other social bios</li>
-                      <li data-i18n="services.linktree_f2">Avatar, business name, short bio, and your brand colors</li>
-                      <li data-i18n="services.linktree_f3">Stacked action links — book, call, website, menu, and more</li>
-                      <li data-i18n="services.linktree_f4">Social icons row + mobile-first, fast-loading layout</li>
-                      <li data-i18n="services.linktree_f5">One revision round · hosting setup help (subdomain or path)</li>
-                    </ul>
-                    <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('linktree'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
-                      <ion-icon name="link-outline"></ion-icon>
-                      <span data-i18n="services.linktree_cta" data-package-cta="linktree">Start from $99</span>
-                    </a>
-                    <button type="button" class="enterprise-examples-btn" data-package-examples="linktree" hidden>
-                      <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
-                      <span data-i18n="services.examples_btn">See examples</span>
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -9218,7 +9194,7 @@
   <script src="/assets/js/media-url.js?v=webm1-20261204"></script>
   <script src="/assets/js/portfolio-detail-shared.js?v=pages1-20261125"></script>
   <script src="/assets/js/email-templates-client.js?v=email-links-20261203"></script>
-  <script src="/assets/js/i18n.js?v=webapp-20261207"></script>
+  <script src="/assets/js/i18n.js?v=cards-20261207"></script>
   <!--
     - Admin-only scripts: loaded on /admin or after admin sign-in, never for
       public visitors (they were ~220 KB gz of the homepage). Order matches the
