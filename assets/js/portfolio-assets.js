@@ -141,6 +141,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
         "poster": "/assets/images/projects/cocinaviva/cocinaviva-demo-poster.webp"
       },
       {
+        "path": "/assets/images/projects/cocinaviva/cocinaviva-demo.webm",
+        "name": "cocinaviva-demo.webm",
+        "kind": "video",
+        "poster": "/assets/images/projects/cocinaviva/cocinaviva-demo-poster.webp"
+      },
+      {
         "path": "/assets/images/projects/cocinaviva/cocinaviva-home.webp",
         "name": "cocinaviva-home.webp",
         "kind": "image"
@@ -168,6 +174,13 @@ window.PORTFOLIO_ASSET_GROUPS = [
       {
         "path": "/assets/images/projects/cocinaviva/cocinaviva-phone-demo.mp4",
         "name": "cocinaviva-phone-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/cocinaviva/cocinaviva-phone-demo-poster.webp",
+        "portrait": true
+      },
+      {
+        "path": "/assets/images/projects/cocinaviva/cocinaviva-phone-demo.webm",
+        "name": "cocinaviva-phone-demo.webm",
         "kind": "video",
         "poster": "/assets/images/projects/cocinaviva/cocinaviva-phone-demo-poster.webp",
         "portrait": true
@@ -285,6 +298,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
       {
         "path": "/assets/images/projects/fiestarentals/fiestarentals-demo.mp4",
         "name": "fiestarentals-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/fiestarentals/fiestarentals-demo-poster.webp"
+      },
+      {
+        "path": "/assets/images/projects/fiestarentals/fiestarentals-demo.webm",
+        "name": "fiestarentals-demo.webm",
         "kind": "video",
         "poster": "/assets/images/projects/fiestarentals/fiestarentals-demo-poster.webp"
       },
@@ -545,6 +564,13 @@ window.PORTFOLIO_ASSET_GROUPS = [
         "portrait": true
       },
       {
+        "path": "/assets/images/projects/grippysocks/aimnshootrecords-phone-demo.webm",
+        "name": "aimnshootrecords-phone-demo.webm",
+        "kind": "video",
+        "poster": "/assets/images/projects/grippysocks/aimnshootrecords-phone-demo-poster.webp",
+        "portrait": true
+      },
+      {
         "path": "/assets/images/projects/grippysocks/grippysocks-1.webp",
         "name": "grippysocks-1.webp",
         "kind": "image"
@@ -772,6 +798,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
         "poster": "/assets/images/projects/masterscarpet/masterscarpet-demo-poster.webp"
       },
       {
+        "path": "/assets/images/projects/masterscarpet/masterscarpet-demo.webm",
+        "name": "masterscarpet-demo.webm",
+        "kind": "video",
+        "poster": "/assets/images/projects/masterscarpet/masterscarpet-demo-poster.webp"
+      },
+      {
         "path": "/assets/images/projects/masterscarpet/masterscarpet-home.webp",
         "name": "masterscarpet-home.webp",
         "kind": "image"
@@ -830,6 +862,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
       {
         "path": "/assets/images/projects/micheladas/micheladas-driver-demo.mp4",
         "name": "micheladas-driver-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/micheladas/micheladas-driver-demo-poster.webp"
+      },
+      {
+        "path": "/assets/images/projects/micheladas/micheladas-driver-demo.webm",
+        "name": "micheladas-driver-demo.webm",
         "kind": "video",
         "poster": "/assets/images/projects/micheladas/micheladas-driver-demo-poster.webp"
       },
@@ -1035,6 +1073,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
         "poster": "/assets/images/projects/rapidoroadside/rapidoroadside-demo-poster.webp"
       },
       {
+        "path": "/assets/images/projects/rapidoroadside/rapidoroadside-demo.webm",
+        "name": "rapidoroadside-demo.webm",
+        "kind": "video",
+        "poster": "/assets/images/projects/rapidoroadside/rapidoroadside-demo-poster.webp"
+      },
+      {
         "path": "/assets/images/projects/rapidoroadside/rapidoroadside-home-services.webp",
         "name": "rapidoroadside-home-services.webp",
         "kind": "image"
@@ -1212,6 +1256,42 @@ window.PORTFOLIO_ASSET_GROUPS = [
         "name": "video-listing.mp4",
         "kind": "video",
         "poster": "/assets/images/projects/realtor-template/video-listing-poster.webp"
+      },
+      {
+        "path": "/assets/images/projects/realtor-template/video-listing.webm",
+        "name": "video-listing.webm",
+        "kind": "video",
+        "poster": "/assets/images/projects/realtor-template/video-listing-poster.webp"
+      }
+    ]
+  },
+  {
+    "group": "redemptionink",
+    "label": "redemptionink",
+    "source": "images",
+    "files": [
+      {
+        "path": "/assets/images/projects/redemptionink/redemptionink-demo.mp4",
+        "name": "redemptionink-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/redemptionink/redemptionink-demo-poster.webp"
+      },
+      {
+        "path": "/assets/images/projects/redemptionink/redemptionink-home-services.webp",
+        "name": "redemptionink-home-services.webp",
+        "kind": "image"
+      },
+      {
+        "path": "/assets/images/projects/redemptionink/redemptionink-home.webp",
+        "name": "redemptionink-home.webp",
+        "kind": "image"
+      },
+      {
+        "path": "/assets/images/projects/redemptionink/redemptionink-phone-demo.mp4",
+        "name": "redemptionink-phone-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/redemptionink/redemptionink-phone-demo-poster.webp",
+        "portrait": true
       }
     ]
   },
@@ -1273,6 +1353,13 @@ window.PORTFOLIO_ASSET_GROUPS = [
         "kind": "video",
         "poster": "/assets/images/projects/restaurant-template/restaurant-phone-demo-poster.webp",
         "portrait": true
+      },
+      {
+        "path": "/assets/images/projects/restaurant-template/restaurant-phone-demo.webm",
+        "name": "restaurant-phone-demo.webm",
+        "kind": "video",
+        "poster": "/assets/images/projects/restaurant-template/restaurant-phone-demo-poster.webp",
+        "portrait": true
       }
     ]
   },
@@ -1289,6 +1376,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
       {
         "path": "/assets/images/projects/rizoajijic/rizoajijic-demo.mp4",
         "name": "rizoajijic-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/rizoajijic/rizoajijic-demo-poster.webp"
+      },
+      {
+        "path": "/assets/images/projects/rizoajijic/rizoajijic-demo.webm",
+        "name": "rizoajijic-demo.webm",
         "kind": "video",
         "poster": "/assets/images/projects/rizoajijic/rizoajijic-demo-poster.webp"
       },
@@ -1315,6 +1408,13 @@ window.PORTFOLIO_ASSET_GROUPS = [
       {
         "path": "/assets/images/projects/rizoajijic/rizoajijic-phone-demo.mp4",
         "name": "rizoajijic-phone-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/rizoajijic/rizoajijic-phone-demo-poster.webp",
+        "portrait": true
+      },
+      {
+        "path": "/assets/images/projects/rizoajijic/rizoajijic-phone-demo.webm",
+        "name": "rizoajijic-phone-demo.webm",
         "kind": "video",
         "poster": "/assets/images/projects/rizoajijic/rizoajijic-phone-demo-poster.webp",
         "portrait": true
@@ -1496,6 +1596,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
         "poster": "/assets/images/projects/squirreltree/squirreltree-demo-poster.webp"
       },
       {
+        "path": "/assets/images/projects/squirreltree/squirreltree-demo.webm",
+        "name": "squirreltree-demo.webm",
+        "kind": "video",
+        "poster": "/assets/images/projects/squirreltree/squirreltree-demo-poster.webp"
+      },
+      {
         "path": "/assets/images/projects/squirreltree/squirreltree-home-services.webp",
         "name": "squirreltree-home-services.webp",
         "kind": "image"
@@ -1591,6 +1697,12 @@ window.PORTFOLIO_ASSET_GROUPS = [
       {
         "path": "/assets/images/projects/valleyhaul/valleyhaul-demo.mp4",
         "name": "valleyhaul-demo.mp4",
+        "kind": "video",
+        "poster": "/assets/images/projects/valleyhaul/valleyhaul-demo-poster.webp"
+      },
+      {
+        "path": "/assets/images/projects/valleyhaul/valleyhaul-demo.webm",
+        "name": "valleyhaul-demo.webm",
         "kind": "video",
         "poster": "/assets/images/projects/valleyhaul/valleyhaul-demo-poster.webp"
       },

@@ -29,7 +29,9 @@ const VERTICALS = [
   ['rapidoroadside', 'https://roadsidefix.expo.app'],
   // Same template, own portfolio entries (lawncare: run `video` only; its numbered stills are owner screens).
   ['pawshine', 'https://pawshine.expo.app'],
-  ['lawncare', 'https://lawncare.expo.app']
+  ['lawncare', 'https://lawncare.expo.app'],
+  // Client sites on other templates: a third item lists their own pages ([] = home shots only).
+  ['redemptionink', 'https://redemptionink.expo.app', []]
 ].filter(([id]) => !ONLY || ONLY.includes(id));
 
 // 1280×800 CSS pixels at 1.5× = 1920×1200 files.
@@ -143,7 +145,7 @@ async function open(page, url) {
   return range;
 }
 
-async function stills(id, base) {
+async function stills(id, base, pages) {
   const dir = join(OUT, id);
   mkdirSync(dir, { recursive: true });
   const page = await newPage(false);
@@ -165,7 +167,7 @@ async function stills(id, base) {
   await page.evaluate(() => { const el = document.querySelector('[data-rec-scroller]'); el.scrollTop = el.clientHeight; });
   await sleep(1500);
   await shot('home-services');
-  for (const [name, path] of PAGES) {
+  for (const [name, path] of pages || PAGES) {
     await open(page, base + path);
     await shot(name);
   }
@@ -216,9 +218,9 @@ async function video(id, base) {
   return { secs: (n / FPS).toFixed(1), frames: n };
 }
 
-for (const [id, base] of VERTICALS) {
+for (const [id, base, pages] of VERTICALS) {
   try {
-    if (MODE !== 'video') await stills(id, base);
+    if (MODE !== 'video') await stills(id, base, pages);
     const v = MODE !== 'stills' ? await video(id, base) : null;
     console.log(`✓ ${id}${v ? `  video ${v.secs}s/${v.frames}f` : ''}`);
   } catch (err) {

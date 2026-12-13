@@ -444,19 +444,19 @@
                 <div class="cwr-hero-browser">
                   <span class="cwr-hero-browser-bar"></span>
                   <div class="cwr-hero-shot" data-screen="desktop">
-                      <video class="cwr-hero-shot-img is-current" muted playsinline preload="none" poster="/assets/video/showcase/realtor-desktop-poster.webp?v=6" width="960" height="600"></video>
+                      <video class="cwr-hero-shot-img is-current" muted playsinline preload="none" poster="/assets/video/showcase/procleaning-desktop-poster.webp?v=6" width="960" height="600"></video>
                       <video class="cwr-hero-shot-img" muted playsinline preload="none" width="960" height="600"></video>
                     </div>
                 </div>
                 <div class="cwr-hero-phone">
                   <div class="cwr-hero-shot" data-screen="mobile">
-                    <video class="cwr-hero-shot-img is-current" muted playsinline preload="none" poster="/assets/video/showcase/realtor-mobile-poster.webp?v=6" width="393" height="710"></video>
+                    <video class="cwr-hero-shot-img is-current" muted playsinline preload="none" poster="/assets/video/showcase/procleaning-mobile-poster.webp?v=6" width="393" height="710"></video>
                     <video class="cwr-hero-shot-img" muted playsinline preload="none" width="393" height="710"></video>
                   </div>
                 </div>
               </div>
               <a class="cwr-hero-caption" href="/portfolio" data-hero-caption>
-                <span class="cwr-hero-caption-name" data-hero-caption-name>Realtor &amp; Insurance Platform</span>
+                <span class="cwr-hero-caption-name" data-hero-caption-name>See all projects</span>
                 <span class="cwr-hero-caption-cta">View project <span aria-hidden="true">&rarr;</span></span>
               </a>
               <script>
@@ -468,16 +468,15 @@
                   var root = document.querySelector('[data-showcase]');
                   if (!root) return;
                   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                  var SLIDES = ['realtor', 'procleaning', 'roofcleaning', 'treeservice', 'carpet', 'sunergy',
-                    'pawshine', 'lawncare', 'beautysalon', 'barbershop', 'photographer',
-                    'cocinaviva', 'rizoajijic', 'micheladas', 'fiestarentals', 'valleyhaul', 'rapidoroadside', 'squirreltree'];
+                  // Paying clients' live web apps only (demo templates are in the section below).
+                  var SLIDES = ['procleaning', 'rizoajijic', 'redemptionink'];
                   var BASE = '/assets/video/showcase/';
                   // Shown in the phone's Safari address bar.
                   var HOSTS = { realtor: 'realtor.expo.app', procleaning: 'procleaning.expo.app',
                     roofcleaning: 'roofcleaning.expo.app', treeservice: 'treeservice.expo.app', carpet: 'carpet.expo.app',
                     sunergy: 'sunergyelectricservices.expo.app', pawshine: 'pawshine.expo.app', lawncare: 'lawncare.expo.app',
                     beautysalon: 'beautysalon.expo.app', barbershop: 'barbershoptemplate.expo.app', photographer: 'photographer.expo.app',
-                    cocinaviva: 'courses.expo.app', rizoajijic: 'rizo.expo.app', micheladas: 'micheladas.expo.app', fiestarentals: 'rentals.expo.app', valleyhaul: 'junk.expo.app', rapidoroadside: 'roadsidefix.expo.app', squirreltree: 'squirreltreeservice.expo.app' };
+                    cocinaviva: 'courses.expo.app', rizoajijic: 'rizo.expo.app', micheladas: 'micheladas.expo.app', fiestarentals: 'rentals.expo.app', valleyhaul: 'junk.expo.app', rapidoroadside: 'roadsidefix.expo.app', squirreltree: 'squirreltreeservice.expo.app', redemptionink: 'redemptionink.expo.app' };
                   var hostEl = root.querySelector('[data-safari-host]');
                   // Caption under the devices: the project on screen + a link to its page
                   // (found by the clip's site address among the portfolio projects).

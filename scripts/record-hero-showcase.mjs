@@ -42,7 +42,9 @@ const PROJECTS = [
   ['fiestarentals', 'https://rentals.expo.app'],
   ['valleyhaul', 'https://junk.expo.app'],
   ['rapidoroadside', 'https://roadsidefix.expo.app'],
-  ['squirreltree', 'https://squirreltreeservice.expo.app']
+  ['squirreltree', 'https://squirreltreeservice.expo.app'],
+  // December 2026 (client)
+  ['redemptionink', 'https://redemptionink.expo.app']
 ].filter(([id]) => !ONLY || ONLY.includes(id)).concat(EXTRA);
 
 const HOLD = 4;            // seconds on the hero before scrolling

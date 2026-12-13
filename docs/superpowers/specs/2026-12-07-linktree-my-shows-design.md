@@ -42,7 +42,7 @@ from their phone, without texting Ruben. First client: Los Hijos Del Valle (`pre
   deploys, plain HTML untested there. EAS stays for real Expo apps.
 
 ## Price (decided)
-- "My shows" is a monthly add-on on top of the one-time Link Tree: **$17/mo or $14/mo billed yearly ($168/yr)**,
+- Link Tree with "My shows" is **$17/mo or $14/mo billed yearly ($168/yr), no setup fee** (Ruben, 12/07),
   matching Linktree Pro. Goes in the admin Pricing tab as an add-on (no hand-typed figures in files).
 
 ## Approaches
