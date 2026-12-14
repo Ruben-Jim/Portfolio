@@ -5678,7 +5678,63 @@
 
   var cpActiveMobileTab = 'hub';
 
+  // Phone tab bar on the live-client page: ← Back, these three, More (the rest).
+  var CP_PAGE_BAR_TABS = ['tickets', 'maintenance', 'milestones'];
+  var CP_BAR_ICONS = {
+    tickets: 'receipt-outline', maintenance: 'construct-outline', milestones: 'flag-outline',
+    portal: 'globe-outline', hub: 'grid-outline', guide: 'book-outline', docs: 'document-text-outline',
+    health: 'pulse-outline', pipeline: 'trending-up-outline', portfolio: 'images-outline', email: 'mail-outline'
+  };
+
+  /** The admin phone layout (admin-mobile-nav.js) is on. */
+  function isCpPhoneBar() {
+    return cpPageMode && document.body.classList.contains('amn-on');
+  }
+
+  /**
+   * Phones, live-client page: the tabs are a bottom bar in place of the admin
+   * bars (style.css hides those while body.cp-client-page-open). More shows the
+   * active section's name when that section lives in its menu.
+   */
+  var cpPhoneBarTickets = 0;
+
+  function buildCpPhoneBarHtml(openTickets) {
+    cpPhoneBarTickets = openTickets || 0;
+    var overflow = CP_PAGE_TAB_ORDER.filter(function (id) { return CP_PAGE_BAR_TABS.indexOf(id) === -1; });
+    var moreActive = overflow.indexOf(cpActiveMobileTab) !== -1;
+    function btn(attrs, icon, label, active, badge) {
+      return '<button type="button" class="cp-bar-btn' + (active ? ' is-active' : '') + '" ' + attrs + '>' +
+        '<span class="cp-bar-icon"><ion-icon name="' + icon + '" aria-hidden="true"></ion-icon>' + (badge || '') + '</span>' +
+        '<span class="cp-bar-label">' + esc(label) + '</span></button>';
+    }
+    return (
+      '<div class="cp-mobile-tabs-wrap cp-phone-bar">' +
+      '<nav class="cp-mobile-tabs" aria-label="Client sections">' +
+      btn('data-cp-action="page-back" aria-label="Back to clients"', 'chevron-back', 'Back', false) +
+      CP_PAGE_BAR_TABS.map(function (id) {
+        var active = id === cpActiveMobileTab;
+        return btn('data-cp-action="mobile-tab" data-cp-tab="' + esc(id) + '"' + (active ? ' aria-current="page"' : ''),
+          CP_BAR_ICONS[id], CP_SECTION_LABELS[id] || id, active,
+          id === 'tickets' && openTickets ? '<span class="cp-bar-badge">' + openTickets + '</span>' : '');
+      }).join('') +
+      btn('data-cp-action="mobile-tab-more" aria-haspopup="true" aria-expanded="false"' + (moreActive ? ' aria-current="page"' : ''),
+        moreActive ? (CP_BAR_ICONS[cpActiveMobileTab] || 'ellipsis-horizontal') : 'ellipsis-horizontal',
+        moreActive ? (CP_SECTION_LABELS[cpActiveMobileTab] || 'More') : 'More', moreActive) +
+      '</nav>' +
+      '<div class="cp-mobile-tab-menu" data-cp-tab-menu hidden>' +
+      overflow.map(function (id) {
+        return '<button type="button" class="cp-mobile-tab-menu-item' + (id === cpActiveMobileTab ? ' is-active' : '') +
+          '" data-cp-action="mobile-tab" data-cp-tab="' + esc(id) + '">' +
+          '<ion-icon name="' + (CP_BAR_ICONS[id] || 'ellipse-outline') + '" aria-hidden="true"></ion-icon>' +
+          esc(CP_SECTION_LABELS[id] || id) + '</button>';
+      }).join('') +
+      '</div>' +
+      '</div>'
+    );
+  }
+
   function buildCpMobileTabsHtml(openTickets) {
+    if (isCpPhoneBar()) return buildCpPhoneBarHtml(openTickets);
     var order = cpPageMode ? CP_PAGE_TAB_ORDER : CP_SECTION_ORDER;
     var primary = cpPageMode ? CP_PAGE_PRIMARY_TABS : CP_PRIMARY_TABS;
     var overflow = order.filter(function (id) {
@@ -5766,6 +5822,8 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-cp-tab') === cpActiveMobileTab);
     });
     closeCpMobileTabMenu();
+    var phoneBar = workspace.querySelector('.cp-phone-bar');
+    if (phoneBar && isCpPhoneBar()) phoneBar.outerHTML = buildCpPhoneBarHtml(cpPhoneBarTickets);
     if (cpPageMode) {
       // The window scrolls the page; a new tab starts at the top of it.
       var drawer = document.getElementById('cp-client-drawer');
@@ -5780,7 +5838,7 @@
 
   function closeCpMobileTabMenu() {
     var menu = document.querySelector('[data-cp-tab-menu]');
-    var btn = document.querySelector('.cp-mobile-tab--more');
+    var btn = document.querySelector('[data-cp-action="mobile-tab-more"]');
     if (menu) menu.hidden = true;
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }
@@ -7379,6 +7437,11 @@
     }
     if (action === 'mobile-tab') {
       applyCpMobileTab(el.getAttribute('data-cp-tab'));
+      return;
+    }
+    if (action === 'page-back') {
+      var pageBack = document.getElementById('cp-client-page-back');
+      if (pageBack) pageBack.click();
       return;
     }
     if (action === 'mobile-tab-more') {

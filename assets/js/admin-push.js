@@ -131,7 +131,10 @@
       ['apple-mobile-web-app-title', 'CWR Admin'],
       ['apple-mobile-web-app-capable', 'yes'],
       ['mobile-web-app-capable', 'yes'],
-      ['apple-mobile-web-app-status-bar-style', 'black']
+      // See-through: the page runs under the clock and admin's own solid strip
+      // (.amn-topbar) covers it. With 'black', iOS 26.1+ draws its own bar that
+      // blurs whatever scrolls beneath it.
+      ['apple-mobile-web-app-status-bar-style', 'black-translucent']
     ].forEach(function (m) {
       if (doc.querySelector('meta[name="' + m[0] + '"]')) return;
       var meta = doc.createElement('meta');

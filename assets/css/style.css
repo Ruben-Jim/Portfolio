@@ -34490,6 +34490,9 @@ body.amn-on .amn-ps .amn-ps-body {
 }
 /* Some forms scroll an inner wrapper; inside the sheet the body does the scrolling. */
 body.amn-on .amn-ps .amn-ps-body .portfolio-editor-scroll { max-height: none !important; overflow: visible !important; }
+/* A body that is itself a flex column (the portfolio form) must not shrink its parts to
+   fit: they spilled out past Save / Cancel. Full height, so the body scrolls them. */
+body.amn-on .amn-ps .amn-ps-body > * { flex-shrink: 0 !important; }
 body.amn-on .amn-ps .amn-ps-foot {
   position: sticky; bottom: 0; z-index: 3; flex-shrink: 0;
   display: flex !important; flex-wrap: wrap; gap: 10px; margin: 0 !important;
@@ -34576,7 +34579,52 @@ body:not(.amn-on) .amn-ptr { display: none; }
   border-bottom: 1px solid hsla(45, 100%, 72%, 0.45); pointer-events: none;
 }
 body:not(.amn-on) .amn-topbar { display: none; }
+/* Above every sheet, drawer and full page too: nothing ever shows (or blurs) under the
+   clock. Confirm dialogs and toasts stay above it. */
+body.amn-on .amn-topbar { z-index: calc(var(--z-confirm, 100100) - 1); }
+/* Page-level sticky headers pin just under the strip, not under the clock. */
+body.amn-on .amn-chips { top: env(safe-area-inset-top, 0px); }
+body.amn-on .cp-client-drawer.cp-client-drawer--page { --cp-page-stick-top: env(safe-area-inset-top, 0px); }
 
+/* Live-client page on phones (agency-tools.js buildCpPhoneBarHtml): its tabs are the
+   bottom bar (← Back · Tickets · Maintenance · Milestones · More), in place of the
+   admin tabs, the section dock and the + button. */
+body.amn-on.cp-client-page-open .amn-bar,
+body.amn-on.cp-client-page-open .amn-dock,
+body.amn-on.cp-client-page-open .amn-fab { display: none !important; }
+body.amn-on.cp-client-page-open #admin-dashboard-content { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+body.amn-on .cp-client-drawer.cp-client-drawer--page .cp-mobile-tabs-wrap.cp-phone-bar {
+  position: fixed; top: auto; left: 0; right: 0; bottom: 0; margin: 0;
+  z-index: calc(var(--z-drawer, 10000) - 10);
+  background: hsla(240, 3%, 9%, 0.96); border: 1px solid var(--jet); border-bottom: 0; border-radius: 18px 18px 0 0;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+body.amn-on .cp-phone-bar .cp-mobile-tabs {
+  display: flex; gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); overflow: visible;
+}
+.cp-bar-btn {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; padding: 4px 0;
+  border: 0; background: none; color: var(--light-gray-70); font: inherit; font-size: 10.5px; font-weight: var(--fw-500);
+  cursor: pointer; -webkit-touch-callout: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.cp-bar-btn.is-active { color: var(--orange-yellow-crayola); }
+.cp-bar-btn:focus-visible { outline: 2px solid var(--orange-yellow-crayola); outline-offset: -2px; border-radius: 10px; }
+.cp-bar-icon { position: relative; display: grid; place-items: center; width: 44px; height: 28px; border-radius: 999px; font-size: 21px; }
+.cp-bar-btn.is-active .cp-bar-icon { background: hsla(45, 100%, 72%, 0.14); }
+.cp-bar-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-bar-badge {
+  position: absolute; top: -4px; right: 2px; display: inline-grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 9px; background: var(--orange-yellow-crayola); color: hsl(0, 0%, 7%); font-size: 10px; font-weight: 700; line-height: 1;
+}
+/* More's menu opens upward, above the bar. */
+body.amn-on .cp-phone-bar .cp-mobile-tab-menu {
+  top: auto; bottom: calc(100% + 8px); right: 8px; min-width: 200px; max-height: 60dvh; overflow-y: auto;
+}
+body.amn-on .cp-phone-bar .cp-mobile-tab-menu-item { display: flex; align-items: center; gap: 10px; padding: 11px 12px; font-size: 14px; }
+body.amn-on .cp-phone-bar .cp-mobile-tab-menu-item ion-icon { font-size: 18px; flex: none; }
+/* Keyboard up: the bar steps aside like the admin tabs do. */
+body.amn-on.amn-typing .cp-phone-bar { transform: translateY(110%); opacity: 0; pointer-events: none; }
 /* Kit sales in Studio Costs (agency-tools.js renderKitSales). */
 .kit-sales { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--jet); display: grid; gap: 12px; }
 .kit-sales .studio-costs-summary { margin: 0; }

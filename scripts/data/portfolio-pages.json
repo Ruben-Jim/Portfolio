@@ -2,6 +2,23 @@
   "note": "Written by npm run sync-projects. Do not edit.",
   "pages": [
     {
+      "slug": "redemption-ink",
+      "id": "-P8iNr0PM5EB4txDFeTX",
+      "title": "Redemption Ink",
+      "description": "A booking website for a Fresno tattoo shop that specializes in cover-ups.\n· For tattoo shops and solo artists\n· Clients see prices, book a time or a free consultation, and message the shop without calling\n· Works in English and Spanish with one tap\n· Clients can sign in to see their bookings and messages\n· Directions in Apple Maps or Google Maps, plus a map of the shop\n· Meet the artist section and a gallery of past work",
+      "outcome": "· Live and in use by a paying client\n· Bookings and questions come in online instead of by phone\n· Spanish-speaking clients can use the whole site in their language",
+      "bestFor": [
+        "Tattoo shops",
+        "Tattoo artists",
+        "Piercing studios",
+        "Barbershops",
+        "Nail and beauty studios",
+        "Any appointment-based shop"
+      ],
+      "image": "/assets/images/projects/redemptionink/redemptionink-home-services.webp",
+      "imageAlt": ""
+    },
+    {
       "slug": "courses-platform",
       "id": "-P6TkBLgIJikFHjmO1u5",
       "title": "Courses Platform",
