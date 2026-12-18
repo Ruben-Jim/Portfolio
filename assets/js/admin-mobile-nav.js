@@ -4,7 +4,7 @@
  *
  * - Each tab is a group of admin sections. The dock (icon + label buttons above the
  *   tabs) switches between the group's sections; a tab reopens the section last used.
- * - More opens a grid sheet (Pricing, Referrals, Documents, Studio Costs, Ops).
+ * - More opens a grid sheet (Pricing, Referrals, Documents, Studio Costs, Ops, Notifications).
  * - Badges: totals on tabs, split per dock button (Overview's counts, 'cwrAdminBadges').
  * - Optional round + button above the dock runs the selected section's own add action.
  * - Wide admin tables become cards (cells get data-label from their column header).
@@ -38,7 +38,8 @@
     },
     more: {
       label: 'More', icon: 'apps-outline', iconOn: 'apps',
-      tabs: [['pricing', 'Pricing'], ['referrals', 'Referrals'], ['docs', 'Documents'], ['studio-costs', 'Studio Costs'], ['ops', 'Ops Manual']]
+      tabs: [['pricing', 'Pricing'], ['referrals', 'Referrals'], ['docs', 'Documents'], ['studio-costs', 'Studio Costs'], ['ops', 'Ops Manual'],
+        ['notifications', 'Notifications']]
     }
   };
   var SECTION_ICONS = {
@@ -48,7 +49,7 @@
     portfolio: 'images-outline', testimonials: 'star-outline', linktree: 'link-outline', instagram: 'logo-instagram',
     'post-builder': 'color-palette-outline', blog: 'newspaper-outline', 'social-proof': 'ribbon-outline',
     pricing: 'pricetags-outline', referrals: 'people-circle-outline', docs: 'document-text-outline',
-    'studio-costs': 'wallet-outline', ops: 'book-outline'
+    'studio-costs': 'wallet-outline', ops: 'book-outline', notifications: 'notifications-outline'
   };
   var MIDDLE_DEFAULT = ['inbox', 'crm', 'content'];
   var DEFAULT_SETTINGS = { tabsAutoHide: true, fab: true };

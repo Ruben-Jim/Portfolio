@@ -472,18 +472,20 @@
     return p.max ? money(p.price) + '–' + money(p.max) : money(p.price);
   }
 
-  function shortDate(key) {
+  /** "Dec 31" in English, "31 de dic" in Spanish. */
+  function shortDate(key, lang) {
     if (!key) return '';
     var parts = key.split('-');
-    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
-      .toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (lang === 'es') return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace('.', '');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
 
   /** "until Oct 31", "for the next 3 clients", or both. */
   function offerLimitText(offer, lang) {
     var es = lang === 'es';
     var bits = [];
-    if (offer.endsAt) bits.push((es ? 'hasta el ' : 'until ') + shortDate(offer.endsAt));
+    if (offer.endsAt) bits.push((es ? 'hasta el ' : 'until ') + shortDate(offer.endsAt, lang));
     if (offer.spots) {
       bits.push(es
         ? (offer.spotsLeft === 1 ? 'para el próximo cliente' : 'para los próximos ' + offer.spotsLeft + ' clientes')
@@ -527,8 +529,11 @@
       : p.name + ' — ' + regularLabel(p);
   }
 
-  /** Services page + Hire Me: crossed-out price, offer price, badge. */
-  function priceHtml(id, lang) {
+  /**
+   * Services page + Hire Me: crossed-out price, offer price, badge.
+   * noBadge: the Services package cards share one banner above the grid instead.
+   */
+  function priceHtml(id, lang, noBadge) {
     var p = packageById(id);
     if (!p) return '';
     var offer = activeOffer(id);
@@ -537,9 +542,30 @@
     return (
       '<s class="package-price-was">' + regularLabel(p) + '</s> ' +
       '<span class="package-price-now">' + money(offer.price) + '</span>' +
-      '<span class="package-offer-badge">' + (lang === 'es' ? 'Oferta por tiempo limitado' : 'Limited-time offer') +
-      (limit ? ' · ' + limit : '') + '</span>'
+      (noBadge ? '' :
+        '<span class="package-offer-badge">' + (lang === 'es' ? 'Oferta por tiempo limitado' : 'Limited-time offer') +
+        (limit ? ' · ' + limit : '') + '</span>')
     );
+  }
+
+  /** One "Holiday pricing until Dec 31" line above the Services cards, shown only while a card's offer runs. */
+  function applyOfferBanner(lang) {
+    if (typeof document.getElementById !== 'function') return;
+    var banner = document.getElementById('sp-offer-banner');
+    if (!banner) return;
+    var offer = null;
+    document.querySelectorAll('.sp-packages-grid [data-package-price]').forEach(function (el) {
+      if (!offer) offer = activeOffer(el.getAttribute('data-package-price'));
+    });
+    if (!offer) {
+      banner.hidden = true;
+      return;
+    }
+    var label = typeof window.cwrT === 'function' ? window.cwrT('services.offer_banner') : '';
+    if (!label || label === 'services.offer_banner') label = lang === 'es' ? 'Precios de temporada' : 'Holiday pricing';
+    var limit = offerLimitText(offer, lang);
+    banner.textContent = label + (limit ? ' ' + limit : '');
+    banner.hidden = false;
   }
 
   function applyPackagesToPage() {
@@ -547,9 +573,10 @@
     var lang = typeof window.cwrGetLang === 'function' ? window.cwrGetLang() : 'en';
     document.querySelectorAll('[data-package-price]').forEach(function (el) {
       var id = el.getAttribute('data-package-price');
-      el.innerHTML = priceHtml(id, lang);
+      el.innerHTML = priceHtml(id, lang, !!el.closest('.sp-packages-grid'));
       el.classList.toggle('has-package-offer', !!activeOffer(id));
     });
+    applyOfferBanner(lang);
     // Typed copies marked with a template: "Starter Package ({pkg_starter_page}) demo".
     // data-price-attr names an attribute to fill instead of the text (meta tags).
     // Custom dropdowns are skipped: their owners rebuild options and label from
