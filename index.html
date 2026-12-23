@@ -140,7 +140,7 @@
     - custom css link
   -->
   <link rel="preload" as="image" href="/assets/images/hero/brand-r.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=cards-20261214">
+  <link rel="stylesheet" href="/assets/css/style.css?v=realproject-20261223">
   <link rel="stylesheet" href="/assets/css/customer-chat.css?v=cc-20261123">
   <link rel="stylesheet" href="/assets/css/portfolio-markdown.css?v=guide-lang-20261109">
   <style id="admin-auth-critical">
@@ -149,7 +149,7 @@
     .admin-auth-checking{display:none;align-items:center;justify-content:center;min-height:220px;padding:40px 20px;flex-direction:column;gap:12px}
     article.admin[data-page="admin"][data-admin-auth="checking"] .admin-auth-checking{display:flex!important}
   </style>
-  <link rel="stylesheet" href="/assets/css/agency-tools.css?v=reel1-20261203">
+  <link rel="stylesheet" href="/assets/css/agency-tools.css?v=noreel-20261223">
   <link rel="stylesheet" href="/assets/css/business-systems.css?v=business-systems-density-20260601">
 
   <!--
@@ -607,67 +607,54 @@
           </div>
         </section>
 
-        <!-- Section 2: Demo reel -->
-        <section class="cwr-landing-band cwr-landing-band--light" aria-labelledby="cwr-demo-title">
+        <!-- Section 2: Real project (template → launched), a before/after slider. Replaced the Demo reel 12/23. -->
+        <section class="cwr-landing-band cwr-landing-band--light" aria-labelledby="cwr-process-title">
           <div class="cwr-landing-band-inner cwr-landing-demo-grid">
             <div class="cwr-landing-demo-media">
-              <!-- demo-reel --><style>@keyframes cwrDemoReelFade3{0%{opacity:0}6.667%{opacity:1}33.333%{opacity:1}40%{opacity:0}100%{opacity:0}}.cwr-landing-demo-reel[data-reel-n] img{animation:cwrDemoReelFade3 12s linear infinite}.cwr-landing-demo-reel[data-reel-n] img:nth-child(1){animation-delay:0s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(2){animation-delay:4s}.cwr-landing-demo-reel[data-reel-n] img:nth-child(3){animation-delay:8s}</style>
-              <div class="cwr-landing-demo-reel" aria-hidden="true" data-reel-n="3">
-                <img src="/assets/images/projects/barbershop/barbershop-1.webp" alt="" loading="lazy" data-project-id="-OrulKx-hoZB8BZ1x3d8">
-                <img src="/assets/images/projects/inktattoo/inktattoo-demo-poster.webp" alt="" loading="lazy" data-project-id="-P-IaLi1K7uKInVld0L0">
-                <img src="/assets/images/projects/rizoajijic/rizoajijic-demo-poster.webp" alt="" loading="lazy" data-project-id="-P5sdB0V1iLBgYyNLAsq">
-              </div><!-- /demo-reel -->
-              <span class="cwr-landing-demo-badge" data-i18n="home.demo_badge"><ion-icon name="play-circle-outline"></ion-icon> Live demos</span>
+            <!-- Before/after: launched site (left, clipped top layer) vs. template (right). The range sets --v; script.js binds it. -->
+            <figure class="cwr-ba-wrap">
+              <div class="cwr-ba" style="--v:50">
+                <picture class="cwr-ba-img">
+                  <source media="(max-width: 600px)" srcset="/assets/images/process/tulare-phone.webp" width="390" height="844">
+                  <img src="/assets/images/process/tulare-desktop.webp" width="1280" height="800" alt="The tattoo shop template shown to the owner" loading="lazy" decoding="async">
+                </picture>
+                <picture class="cwr-ba-img cwr-ba-after">
+                  <source media="(max-width: 600px)" srcset="/assets/images/process/redemption-phone.webp" width="390" height="844">
+                  <img src="/assets/images/process/redemption-desktop.webp" width="1280" height="800" alt="The finished Redemption Ink website" loading="lazy" decoding="async">
+                </picture>
+                <span class="cwr-ba-label cwr-ba-label--before" data-i18n="home.ba_before">Template</span>
+                <span class="cwr-ba-label cwr-ba-label--after" data-i18n="home.ba_after">Launched</span>
+                <span class="cwr-ba-handle" aria-hidden="true"><span class="cwr-ba-knob"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+                <input class="cwr-ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the template and the finished site" data-i18n-aria-label="home.ba_aria">
+              </div>
+              <figcaption class="cwr-ba-links">
+                <a href="https://redemptionink.expo.app" target="_blank" rel="noopener" data-i18n="home.ba_open_after">Open Redemption Ink</a>
+                <a href="https://tulare-tattoo.rubenjimenez.dev" target="_blank" rel="noopener" data-i18n="home.ba_open_before">Open the template</a>
+              </figcaption>
+            </figure>
             </div>
             <div class="cwr-landing-demo-copy">
-              <p class="cwr-landing-band-kicker" data-i18n="home.demo_kicker">Demo reel</p>
-              <h2 class="cwr-landing-band-title" id="cwr-demo-title" data-i18n="home.demo_title">See what we ship for local businesses</h2>
-              <p class="cwr-landing-band-lead" data-i18n="home.demo_lead">Custom websites, booking flows, admin dashboards, and mobile apps — built for how service businesses actually run day to day.</p>
+              <p class="cwr-landing-band-kicker" data-i18n="home.process_kicker">Real project</p>
+              <h2 class="cwr-landing-band-title" id="cwr-process-title" data-i18n="home.process_title">From template to launched site</h2>
+              <p class="cwr-landing-band-lead" data-i18n="home.process_lead">Redemption Ink, a tattoo shop in Fresno. Drag the line to compare.</p>
+              <ol class="cwr-ba-steps">
+                <li>
+                  <h3 data-i18n="home.step1_title">1. Start from a template</h3>
+                  <p data-i18n="home.step1_desc">We visited the shop and showed the owner a ready-made tattoo shop site, live on a phone.</p>
+                </li>
+                <li>
+                  <h3 data-i18n="home.step2_title">2. Tell us what fits</h3>
+                  <p data-i18n="home.step2_desc">The owner shared the shop's style, photos, prices, and websites they liked.</p>
+                </li>
+                <li>
+                  <h3 data-i18n="home.step3_title">3. We build and launch</h3>
+                  <p data-i18n="home.step3_desc">The template became Redemption Ink: online booking, prices, and English and Spanish.</p>
+                </li>
+              </ol>
               <ul class="cwr-landing-demo-links">
                 <li><button type="button" data-i18n="home.demo_link_full" onclick="if(typeof switchToPage === 'function') { switchToPage('portfolio'); } return false;">Full portfolio</button></li>
               </ul>
             </div>
-          </div>
-        </section>
-
-        <!-- Section 3: How it works -->
-        <section class="cwr-landing-band cwr-landing-band--dark" aria-labelledby="cwr-process-title">
-          <div class="cwr-landing-band-inner">
-            <header class="cwr-landing-band-header">
-              <p class="cwr-landing-band-kicker" data-i18n="home.process_kicker">Process</p>
-              <h2 class="cwr-landing-band-title" id="cwr-process-title" data-i18n="home.process_title">How it works</h2>
-              <p class="cwr-landing-band-lead" data-i18n="home.process_lead">From first message to launch — clear milestones, no surprises.</p>
-            </header>
-            <ol class="cwr-landing-steps">
-              <li class="cwr-landing-step">
-                <span class="cwr-landing-step-num">01</span>
-                <div class="cwr-landing-step-body">
-                  <h3 data-i18n="home.step1_title">Share your idea</h3>
-                  <p data-i18n="home.step1_desc">Tell us your goals, timeline, and what tools you want to replace.</p>
-                </div>
-              </li>
-              <li class="cwr-landing-step">
-                <span class="cwr-landing-step-num">02</span>
-                <div class="cwr-landing-step-body">
-                  <h3 data-i18n="home.step2_title">Discovery call</h3>
-                  <p data-i18n="home.step2_desc">Quick call to align on scope, users, and the right stack.</p>
-                </div>
-              </li>
-              <li class="cwr-landing-step">
-                <span class="cwr-landing-step-num">03</span>
-                <div class="cwr-landing-step-body">
-                  <h3 data-i18n="home.step3_title">Build &amp; review</h3>
-                  <p data-i18n="home.step3_desc">We design, develop, and QA with check-ins so you see progress early.</p>
-                </div>
-              </li>
-              <li class="cwr-landing-step">
-                <span class="cwr-landing-step-num">04</span>
-                <div class="cwr-landing-step-body">
-                  <h3 data-i18n="home.step4_title">Launch &amp; support</h3>
-                  <p data-i18n="home.step4_desc">Ship to web and app stores with docs, training, and 1 month of the maintenance plan you pick.</p>
-                </div>
-              </li>
-            </ol>
           </div>
         </section>
 
@@ -2099,8 +2086,9 @@
                 <div class="sp-dev" aria-hidden="true"><div class="sp-phone"><i class="sp-av"></i><i class="sp-ln w60"></i><i class="sp-pill"></i><i class="sp-pill"></i><i class="sp-pill"></i></div></div>
                 <div class="enterprise-card-title" data-i18n="services.linktree_title">Link Tree</div>
                 <div class="enterprise-card-sub" data-i18n="services.linktree_sub">A branded link page for your Instagram and TikTok bio, with your links and social icons.</div>
-                <div class="enterprise-price" data-package-price="linktree">$99–$199</div>
-                <div class="enterprise-price-note" data-i18n="services.linktree_note">One time · About 3–5 days · Design + setup</div>
+                <!-- Link Tree is monthly (3 tiers, no setup fee); prices from the admin Pricing tab. -->
+                <div class="enterprise-price" data-package-price="linktree">$17–$35/mo</div>
+                <div class="enterprise-price-note" data-i18n="services.linktree_note">Or from $14/mo paid yearly · No setup fee</div>
                 <a href="#hire-me" class="enterprise-cta" onclick="if(typeof switchToHireMePackage === 'function') { switchToHireMePackage('linktree'); } else if(typeof switchToPage === 'function') { switchToPage('hire-me'); } return false;">
                       <ion-icon name="link-outline"></ion-icon>
                       <span data-i18n="services.linktree_cta" data-package-cta="linktree">Choose Link Tree</span>
@@ -2133,9 +2121,10 @@
               </div>
 
               <div class="enterprise-card featured-card">
+                <!-- Positioned on the card's top edge, so it is not one of the 9 subgrid rows. -->
+                <span class="sp-popular-badge" data-i18n="services.popular_badge">Most popular</span>
                 <div class="enterprise-card-tags">
                   <span class="enterprise-card-platform" data-i18n="services.platform_full_site">Full website + dashboard</span>
-                  <span class="enterprise-card-badge" data-i18n="services.popular_badge">Most popular</span>
                 </div>
                 <div class="sp-dev" aria-hidden="true"><div class="sp-laptop sp-multi"><i class="sp-back b2"></i><i class="sp-back b1"></i><div class="sp-screen"><i class="sp-tabs"><b></b><b></b><b></b></i><i class="sp-ln gold w50"></i><i class="sp-ln w80"></i><i class="sp-btn"></i></div><i class="sp-base"></i></div><div class="sp-phone sp-phone-sm"><i class="sp-ln gold w60"></i><i class="sp-ln w80"></i><i class="sp-btn"></i></div></div>
                 <div class="enterprise-card-title" data-i18n="services.web_title">Business Package</div>
@@ -2175,6 +2164,34 @@
             </div>
             <div class="sp-swipe-dots" id="sp-packages-dots" aria-hidden="true"></div>
 
+            <!-- Upgrade picker: care-pricing.js (applyUpgradePicker) fills the price from the live package prices, sale included. -->
+            <section class="sp-upgrade" id="sp-upgrade" aria-labelledby="sp-upgrade-title">
+              <h3 class="sp-upgrade-title" id="sp-upgrade-title" data-i18n="services.up_title">Already a client? Upgrade anytime</h3>
+              <p class="sp-upgrade-lead" data-i18n="services.up_lead">What you've paid counts toward the next package.</p>
+              <div class="sp-upgrade-grid">
+                <div class="sp-upgrade-field" role="radiogroup" aria-labelledby="sp-upgrade-have">
+                  <span class="sp-upgrade-label" id="sp-upgrade-have" data-i18n="services.up_have">I have</span>
+                  <div class="sp-upgrade-chips">
+                    <button type="button" class="sp-upgrade-chip" role="radio" data-up-from="starter-page" aria-checked="true" data-i18n="services.cmp_col_starter">Starter</button>
+                    <button type="button" class="sp-upgrade-chip" role="radio" data-up-from="website" aria-checked="false" data-i18n="services.cmp_col_business">Business</button>
+                  </div>
+                </div>
+                <div class="sp-upgrade-field" role="radiogroup" aria-labelledby="sp-upgrade-want">
+                  <span class="sp-upgrade-label" id="sp-upgrade-want" data-i18n="services.up_want">I want</span>
+                  <div class="sp-upgrade-chips">
+                    <button type="button" class="sp-upgrade-chip" role="radio" data-up-to="website" aria-checked="false" data-i18n="services.cmp_col_business">Business</button>
+                    <button type="button" class="sp-upgrade-chip" role="radio" data-up-to="growth" aria-checked="true" data-i18n="services.cmp_col_growth">Premium</button>
+                  </div>
+                </div>
+                <div class="sp-upgrade-result" aria-live="polite">
+                  <span class="sp-upgrade-label" data-i18n="services.up_pay">You pay</span>
+                  <strong class="sp-upgrade-price" id="sp-upgrade-price"></strong>
+                  <span class="sp-upgrade-math" id="sp-upgrade-math"></span>
+                </div>
+              </div>
+              <p class="sp-upgrade-note" data-i18n="services.up_note">At today's prices. Paid a different price? Your upgrade is the new package's price minus what you paid.</p>
+            </section>
+
             <!-- Plan comparison: Link Tree, Starter, Business, Website + App, grouped by section. Strings: services.cmp_* / r_* / c_* in i18n.js. Prices fill from the admin Pricing tab. -->
             <section class="sp-compare" id="sp-compare" aria-labelledby="sp-compare-title">
               <p class="sp-compare-eyebrow" data-i18n="services.cmp_eyebrow">Compare plans</p>
@@ -2184,7 +2201,7 @@
                   <thead>
                     <tr>
                       <th scope="col" class="sp-compare-feature"><span data-i18n="services.cmp_feature">What you get</span></th>
-                      <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_linktree">Link Tree</span><span class="sp-compare-price" data-price-template="{pkg_linktree}+">$99+</span></th>
+                      <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_linktree">Link Tree</span><span class="sp-compare-price" data-price-template="{pkg_linktree_range}">$17–$35/mo</span></th>
                       <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_starter">Starter</span><span class="sp-compare-price" data-price-template="{pkg_starter_page}">$499</span></th>
                       <th scope="col" class="is-featured"><span class="sp-compare-plan" data-i18n="services.cmp_col_business">Business</span><span class="sp-compare-price" data-price-template="{pkg_website}">$999</span></th>
                       <th scope="col"><span class="sp-compare-plan" data-i18n="services.cmp_col_growth">Premium</span><span class="sp-compare-price" data-price-template="{pkg_growth}">$1,500</span></th>
@@ -3061,7 +3078,7 @@
                   </button>
                   <div class="business-doc-select-menu has-scrollbar" role="listbox" aria-hidden="true">
                     <button type="button" class="business-doc-select-option is-active" role="option" aria-selected="true" data-value="" data-i18n="hire.package_none">Not sure yet / custom scope</button>
-                    <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="linktree" data-i18n="hire.package_linktree">Link Tree — $99–$199</button>
+                    <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="linktree" data-i18n="hire.package_linktree">Link Tree — $17–$35/mo</button>
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="starter-page" data-i18n="hire.package_page">Starter Package — $499</button>
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="website" data-i18n="hire.package_website">Business Package — $999</button>
                     <button type="button" class="business-doc-select-option" role="option" aria-selected="false" data-value="growth" data-i18n="hire.package_growth">Premium Package — $1,500</button>
@@ -4847,10 +4864,6 @@
                   <button type="button" class="btn btn-secondary" id="case-study-generate-btn">
                     <ion-icon name="document-text-outline"></ion-icon>
                     Case study
-                  </button>
-                  <button type="button" class="btn btn-secondary" id="demo-reel-btn" aria-haspopup="dialog" aria-controls="demo-reel-drawer">
-                    <ion-icon name="play-circle-outline"></ion-icon>
-                    Live demos
                   </button>
                   <div class="business-doc-select business-doc-select--compact admin-inline-select" data-select-name="case-study-project">
                     <button type="button" class="business-doc-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Project for case study">
@@ -9193,7 +9206,7 @@
   <script src="/assets/js/portfolio-built-in-data.js?v=chair-studio-20261015"></script>
   <script src="/assets/js/portfolio-assets.js?v=redemptionink-20261213"></script>
   <script src="/assets/js/business-systems-data.js?v=pricing-20261029"></script>
-  <script src="/assets/js/care-pricing.js?v=cards2-20261214"></script>
+  <script src="/assets/js/care-pricing.js?v=ltmonthly-20261222"></script>
   <script src="/assets/js/blog-covers.js?v=category-covers-20261015"></script>
   <script src="/assets/js/lead-match.js?v=leads-flow-20261010"></script>
   <script src="/assets/js/payment-methods.js?v=pay1-20261207"></script>
@@ -9206,7 +9219,7 @@
   <script src="/assets/js/media-url.js?v=webm1-20261204"></script>
   <script src="/assets/js/portfolio-detail-shared.js?v=pages1-20261125"></script>
   <script src="/assets/js/email-templates-client.js?v=email-links-20261203"></script>
-  <script src="/assets/js/i18n.js?v=cards-20261214"></script>
+  <script src="/assets/js/i18n.js?v=realproject-20261223"></script>
   <!--
     - Admin-only scripts: loaded on /admin or after admin sign-in, never for
       public visitors (they were ~220 KB gz of the homepage). Order matches the
@@ -9218,11 +9231,10 @@
         { src: 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js', integrity: 'sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==' },
         { src: '/assets/js/blog-tiptap-editor.js?v=dialogs-20261018' },
         { src: '/assets/js/ticket-shared.js?v=tickets-20261021' },
-        { src: '/assets/js/agency-tools.js?v=phonebar-20261213' },
+        { src: '/assets/js/agency-tools.js?v=ltmonthly-20261222' },
         { src: '/assets/js/ig-posts.js?v=uxpass-20261030' },
-        { src: '/assets/js/outreach-composer.js?v=premium-20261207' },
+        { src: '/assets/js/outreach-composer.js?v=ltmonthly-20261222' },
         { src: '/assets/js/prospects.js?v=prospect-edit-20261203' },
-        { src: '/assets/js/demo-reel-admin.js?v=reel1-20261203' },
         { src: '/assets/js/social-proof-admin.js?v=reviews-tab-20261020' },
         { src: '/assets/js/linktree-work.js?v=premium-20261207' },
         { src: '/assets/js/linktree-admin.js?v=phone-20261124' },
@@ -9265,7 +9277,7 @@
   </script>
   <script src="/assets/js/admin-ui.js?v=uxpass-20261030"></script>
   <script src="/assets/js/kits-catalog.js?v=gate3-20261128"></script>
-  <script src="/assets/js/script.js?v=alerts-20261218"></script>
+  <script src="/assets/js/script.js?v=realproject-20261223"></script>
   <script src="/assets/js/business-systems.js?v=pricing-20261029"></script>
 
   <!--

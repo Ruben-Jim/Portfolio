@@ -18,7 +18,7 @@ CWR's marketing site, plus the admin hub (pipeline CRM, DM inbox, blog/portfolio
 - **Admin JS is lazy-loaded.** Public pages don't load `agency-tools`, `post-builder`, `outreach-composer`, `prospects`, `ig-posts`, `blog-tiptap-editor`, `dm-migration`, `admin-push`, or html2pdf. `loadAdminBundle()` (inline in `index.html`, holding their `?v=`) loads them on `/admin` or at admin sign-in. A new admin-only script goes in that list, not in a `<script>` tag. Public code must `typeof`-guard any admin global.
 - **Portfolio projects are full pages** at `/portfolio/<slug>/`. The popup's contents move into `#portfolio-project-page` (`openPortfolioProjectPage` in `script.js`); slugs come from `PortfolioDetailShared.projectPages`. Their page files are made by the build from `scripts/data/portfolio-pages.json`; `npm run sync-projects` refreshes that snapshot (and the sitemap) from the live projects. Run it after editing projects in admin and commit the snapshot (preflight only warns).
 - **The landing marquee is pre-rendered** into `index.html` by `sync-spa-shells.mjs` from `LANDING_MARQUEE_PROJECTS` in `script.js`. Edit that list, then run `npm run build` (or `npm run sync`, the same thing) and commit `index.html`. Thumbnails live in `assets/images/landing-marquee/` (480px).
-- **The home "Live demos" box (Demo reel) is baked in, $0.** Admin → Portfolio → **Live demos** saves `demoReel` (1, 2, 3 …) on each project; `npm run sync-projects` writes `scripts/data/demo-reel.json` and stamps plain `<img>` tags into `index.html` (`scripts/lib/demo-reel.mjs`, between `<!-- demo-reel -->` markers; never hand-edit). Only images in `/assets` can be picked. Nothing picked = the built-in 8. The home page never reads the database for it.
+- **The home "Real project" band** (it replaced the Demo reel and its Admin → Live demos picker on 2026-12-23) is a before/after slider: Redemption Ink vs. the tulare-tattoo template, screenshots in `assets/images/process/` (`.cwr-ba*` in `style.css`, the range binding in `script.js`). Static images, no database read. Old `demoReel` fields on projects are unused.
 - **Admin popups: never use the browser's `confirm()` / `alert()` / `prompt()`.** Use `window.CwrUI` (`assets/js/admin-ui.js`): `await CwrUI.confirm({ title, message, confirmLabel, tone: 'danger' })`, `CwrUI.choose`, `CwrUI.prompt`, and `CwrUI.toast(msg, { tone })`. Preflight fails on browser popups.
 - **Admin overlays stack by layer, not by number.** Give a new drawer, modal or sheet root `data-layer="drawer|modal|modal-raised|confirm"` and no `z-index`. Variables are in `style.css` (`--z-drawer` … `--z-toast`). Floating buttons get `data-float` and hide while any overlay is open.
 
@@ -31,7 +31,7 @@ CWR's marketing site, plus the admin hub (pipeline CRM, DM inbox, blog/portfolio
 
 ### Commands
 - Local: `npm run dev` (builds `_site/`, serves it with wrangler at `localhost:8787`, same routing as production). A plain `python3 -m http.server` from the repo root has no `/about/`-style pages anymore.
-- Tests: `node scripts/test-*.mjs` (9 suites)
+- Tests: `node scripts/test-*.mjs` (one file per suite)
 - **Pre-push gate:** `.githooks/pre-push` runs `node scripts/preflight.mjs` (JS syntax, builds `_site/` and checks the generated pages, no page copies committed, tests, no secrets). Enable it on a fresh clone with `git config core.hooksPath .githooks`
 - **Ask first:** any `firebase deploy` (follow the deploy order in the security file). The site goes live when Ruben pushes.
 

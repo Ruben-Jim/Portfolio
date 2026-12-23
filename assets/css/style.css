@@ -2406,15 +2406,6 @@ article.home .cwr-landing-nav-cta:focus-visible {
   .cwr-landing-marquee-track {
     animation: none !important;
   }
-
-  .cwr-landing-demo-reel img {
-    animation: none !important;
-    opacity: 0;
-  }
-
-  .cwr-landing-demo-reel img:first-child {
-    opacity: 1;
-  }
 }
 
 /* Section ease-in reveal (fade up on scroll) */
@@ -2623,69 +2614,39 @@ article.home .cwr-landing-nav-cta:focus-visible {
   position: relative;
 }
 
-.cwr-landing-demo-reel {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 18px;
-  overflow: hidden;
-  background: hsl(0, 0%, 8%);
-  box-shadow: 0 24px 60px hsla(0, 0%, 0%, 0.28);
-  border: 1px solid hsla(0, 0%, 0%, 0.08);
+/* Home "Real project" band: the before/after slider (.cwr-ba) sits in the media column. */
+.cwr-landing-demo-media .cwr-ba-wrap {
+  max-width: none;
+  margin: 0;
 }
 
-.cwr-landing-band--light .cwr-landing-demo-reel {
+.cwr-landing-band--light .cwr-ba {
   border-color: hsla(0, 0%, 0%, 0.1);
 }
 
-.cwr-landing-demo-reel img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  opacity: 0;
-  animation: cwrDemoReelFade 44s linear infinite;
+.cwr-landing-band--light .cwr-ba-links a {
+  color: hsl(38, 72%, 38%);
 }
 
-.cwr-landing-demo-reel img:nth-child(1)  { animation-delay: 0s; }
-.cwr-landing-demo-reel img:nth-child(2)  { animation-delay: 4s; }
-.cwr-landing-demo-reel img:nth-child(3)  { animation-delay: 8s; }
-.cwr-landing-demo-reel img:nth-child(4)  { animation-delay: 12s; }
-.cwr-landing-demo-reel img:nth-child(5)  { animation-delay: 16s; }
-.cwr-landing-demo-reel img:nth-child(6)  { animation-delay: 20s; }
-.cwr-landing-demo-reel img:nth-child(7)  { animation-delay: 24s; }
-.cwr-landing-demo-reel img:nth-child(8)  { animation-delay: 28s; }
-.cwr-landing-demo-reel img:nth-child(9)  { animation-delay: 32s; }
-.cwr-landing-demo-reel img:nth-child(10) { animation-delay: 36s; }
-.cwr-landing-demo-reel img:nth-child(11) { animation-delay: 40s; }
-
-@keyframes cwrDemoReelFade {
-  0%, 9%, 100% { opacity: 0; }
-  2%, 7% { opacity: 1; }
+.cwr-ba-steps {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
 }
 
-.cwr-landing-demo-badge {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  font-size: 12px;
+.cwr-ba-steps h3 {
+  margin: 0 0 2px;
+  font-size: var(--fs-5);
   font-weight: var(--fw-600);
-  color: var(--white-1);
-  background: hsla(0, 0%, 0%, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
-.cwr-landing-demo-badge ion-icon {
-  font-size: 18px;
-  color: var(--orange-yellow-crayola);
+.cwr-ba-steps p {
+  margin: 0;
+  font-size: var(--fs-7);
+  line-height: 1.55;
+  opacity: 0.75;
 }
 
 .cwr-landing-demo-links {
@@ -2711,56 +2672,157 @@ article.home .cwr-landing-nav-cta:focus-visible {
   text-underline-offset: 3px;
 }
 
-.cwr-landing-steps {
-  display: grid;
-  gap: 16px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* How it works: before/after slider (template → launched site).
+   --v (0–100) comes from the range. The range thumb is 44px wide, so the split line
+   follows the thumb's centre: 22px in from each edge at 0 and 100. */
+.cwr-ba-wrap {
+  max-width: 960px;
+  margin: 0 auto 22px;
 }
 
-@media (min-width: 768px) {
-  .cwr-landing-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-
-@media (min-width: 1100px) {
-  .cwr-landing-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.cwr-landing-step {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px 18px;
+.cwr-ba {
+  --split: calc(22px + (100% - 44px) * var(--v, 50) / 100);
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border-radius: 16px;
   border: 1px solid hsla(0, 0%, 100%, 0.08);
-  background: hsla(0, 0%, 100%, 0.03);
+  background: var(--eerie-black-1);
+  user-select: none;
 }
 
-.cwr-landing-step-num {
-  font-size: 11px;
-  font-weight: var(--fw-600);
-  letter-spacing: 0.1em;
-  color: var(--orange-yellow-crayola);
+.cwr-ba-img,
+.cwr-ba-img img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.cwr-landing-step-body h3 {
-  margin: 0 0 8px;
-  font-size: var(--fs-4);
-  font-weight: var(--fw-600);
+.cwr-ba-img img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* The finished site sits on top, showing left of the line; the template shows to the
+   right. Both sites keep their headline on that side, so the default view shows both. */
+.cwr-ba-after {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.cwr-ba-label {
+  position: absolute;
+  bottom: 12px;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: hsla(0, 0%, 0%, 0.68);
   color: var(--white-1);
+  font-size: 12px;
+  font-weight: var(--fw-500);
+  pointer-events: none;
 }
 
-.cwr-landing-step-body p {
+.cwr-ba-label--after { left: 12px; }
+.cwr-ba-label--before { right: 12px; }
+
+.cwr-ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--white-1);
+  pointer-events: none;
+}
+
+.cwr-ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--white-1);
+  color: var(--smoky-black, #111);
+  transform: translate(-50%, -50%);
+}
+
+.cwr-ba:has(.cwr-ba-range:focus-visible) .cwr-ba-knob {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 3px;
+}
+
+/* The range covers the frame; only its tall, invisible thumb takes the drag,
+   so a vertical swipe on the picture still scrolls the page. */
+.cwr-ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.cwr-ba-range:focus { outline: none; }
+
+.cwr-ba-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.cwr-ba-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 2000px;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.cwr-ba-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.cwr-ba-range::-moz-range-thumb {
+  width: 44px;
+  height: 2000px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.cwr-ba-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-top: 12px;
+}
+
+.cwr-ba-links a {
   font-size: var(--fs-7);
-  line-height: 1.6;
-  color: hsla(0, 0%, 100%, 0.58);
+  color: var(--orange-yellow-crayola);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .cwr-ba {
+    aspect-ratio: 390 / 844;
+    width: min(100%, 300px);
+    margin: 0 auto;
+  }
 }
 
 .cwr-landing-clients {
@@ -31535,6 +31597,157 @@ body.admin-page-active .site-footer {
   font-size: 12px;
 }
 
+/* "Most popular" sits on the featured card's top edge, outside the tag row,
+   so every card keeps one tag line and the pictures stay level. */
+.services-pricing .sp-packages-grid > .featured-card {
+  overflow: visible;
+}
+
+.sp-popular-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+  font-size: 12px;
+  font-weight: var(--fw-600, 600);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Swipe row on phones: room above the cards so the badge isn't clipped. */
+.services-pricing .sp-packages-grid {
+  padding-top: 14px;
+}
+
+@container sp (min-width: 560px) {
+  .services-pricing .sp-packages-grid {
+    padding-top: 12px;
+  }
+}
+
+.enterprise-price-per,
+.sp-compare-price > span {
+  display: inline; /* the reset makes every span a block */
+}
+
+.enterprise-price-per {
+  margin-left: 2px;
+  font-size: 0.55em;
+  font-weight: var(--fw-500, 500);
+  color: var(--light-gray-70);
+}
+
+/* "Already a client?" upgrade picker (care-pricing.js applyUpgradePicker). */
+.sp-upgrade {
+  margin: 8px 0 28px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid hsla(45, 100%, 72%, 0.13);
+  background: var(--eerie-black-2);
+}
+
+.sp-upgrade-title {
+  margin: 0 0 4px;
+  color: var(--white-1);
+  font-size: var(--fs-5);
+  font-weight: var(--fw-600, 600);
+}
+
+.sp-upgrade-lead,
+.sp-upgrade-note {
+  margin: 0;
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  line-height: 1.5;
+}
+
+.sp-upgrade-note {
+  margin-top: 12px;
+  font-size: var(--fs-8);
+}
+
+.sp-upgrade-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (min-width: 768px) {
+  .sp-upgrade-grid {
+    grid-template-columns: auto auto 1fr;
+    align-items: end;
+    gap: 24px;
+  }
+}
+
+.sp-upgrade-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+}
+
+.sp-upgrade-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sp-upgrade-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid hsla(0, 0%, 100%, 0.12);
+  background: transparent;
+  color: var(--light-gray);
+  font: inherit;
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500, 500);
+  cursor: pointer;
+}
+
+.sp-upgrade-chip:hover {
+  border-color: hsla(45, 100%, 72%, 0.4);
+}
+
+.sp-upgrade-chip.is-on {
+  border-color: var(--orange-yellow-crayola);
+  color: var(--orange-yellow-crayola);
+}
+
+.sp-upgrade-chip[hidden] {
+  display: none;
+}
+
+.sp-upgrade-result {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid hsla(45, 100%, 72%, 0.4);
+}
+
+.sp-upgrade-result .sp-upgrade-label {
+  margin-bottom: 2px;
+}
+
+.sp-upgrade-price {
+  display: block;
+  color: var(--orange-yellow-crayola);
+  font-size: 1.6rem;
+  font-weight: var(--fw-600, 600);
+  line-height: 1.2;
+}
+
+.sp-upgrade-math {
+  display: block;
+  margin-top: 2px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+}
+
 .hire-package-banner-price .package-offer-badge {
   display: inline-block;
   margin: 0 0 0 8px;
@@ -31647,10 +31860,45 @@ body.admin-page-active .site-footer {
   padding: 8px 10px;
 }
 
+/* Link Tree: monthly, three tiers × (monthly, yearly). Name on top, tiers below. */
+.package-offers-row--monthly {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.package-offers-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--light-gray-70);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.package-offers-tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px 14px;
+}
+
+.package-offers-tier {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--jet);
+  border-radius: 10px;
+}
+
+.package-offers-tier-name {
+  grid-column: 1 / -1;
+  color: var(--white-2);
+  font-weight: 500;
+}
+
 @container pkgoffers (max-width: 560px) {
   .package-offers-head { display: none; }
   /* Price keeps its width; the switch takes the rest and the status wraps under it. */
   .package-offers-row { grid-template-columns: auto minmax(0, 1fr); }
+  .package-offers-row--monthly { grid-template-columns: minmax(0, 1fr); }
   .package-offers-offer { justify-content: flex-end; }
   .package-offers-name { grid-column: 1 / -1; }
   .package-offers-na { grid-column: 1 / -1; }

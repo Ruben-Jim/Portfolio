@@ -121,7 +121,7 @@ export function renderLlms(text, pricing) {
   let out = text;
   for (const p of PP.PACKAGES) {
     const name = p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    out = out.replace(new RegExp('(\\*\\*' + name + ' — )' + MONEY + '(?:–' + MONEY + ')?(\\*\\*)', 'g'), (m, a, b) => a + PP.regularLabel(p) + b);
+    out = out.replace(new RegExp('(\\*\\*' + name + ' — )' + MONEY + '(?:–' + MONEY + ')?(?:/mo)?(\\*\\*)', 'g'), (m, a, b) => a + PP.regularLabel(p) + b);
   }
   return out.replace(new RegExp('(fixed-price from )' + MONEY, 'g'), (m, a) => a + vars.pkg_from);
 }
@@ -132,8 +132,13 @@ export function renderClientDefaults(src, pricing) {
   const end = src.indexOf('// sync-prices: end defaults');
   if (start < 0 || end < start) throw new Error('care-pricing.js: sync-prices markers not found');
   let block = src.slice(start, end);
+  // price, then whichever of mid / max / yearly / midYearly / maxYearly the package has.
+  const fields = (p) => p.price + ['mid', 'max', 'yearly', 'midYearly', 'maxYearly']
+    .filter((f) => p[f] != null).map((f) => ', ' + f + ': ' + p[f]).join('');
   for (const p of pricing.PP.PACKAGES) {
-    block = block.replace(new RegExp("(\\{ id: '" + p.id + "',[^\\n]*?price: )\\d+(?:, max: \\d+)?"), (m, a) => a + p.price + (p.max ? ', max: ' + p.max : ''));
+    block = block.replace(
+      new RegExp("(\\{ id: '" + p.id + "',[^\\n]*?price: )\\d+(?:, mid: \\d+)?(?:, max: \\d+)?(?:, yearly: \\d+)?(?:, midYearly: \\d+)?(?:, maxYearly: \\d+)?"),
+      (m, a) => a + fields(p));
   }
   return src.slice(0, start) + block + src.slice(end);
 }
@@ -226,7 +231,7 @@ function stripMarked(file, src, en, pricing) {
   if (file === 'llms.txt') {
     for (const p of pricing.PP.PACKAGES) {
       const name = p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      out = out.replace(new RegExp('(\\*\\*' + name + ' — )' + MONEY + '(?:–' + MONEY + ')?', 'g'), '$1');
+      out = out.replace(new RegExp('(\\*\\*' + name + ' — )' + MONEY + '(?:–' + MONEY + ')?(?:/mo)?', 'g'), '$1');
     }
     out = out.replace(new RegExp('(fixed-price from )' + MONEY, 'g'), '$1');
   }
@@ -237,8 +242,7 @@ function stripMarked(file, src, en, pricing) {
 export function figurePatterns(PP) {
   const figures = new Set();
   for (const p of PP.PACKAGES) {
-    figures.add(p.price);
-    if (p.max) figures.add(p.max);
+    for (const f of ['price', 'mid', 'max', 'yearly', 'midYearly', 'maxYearly']) if (p[f]) figures.add(p[f]);
   }
   const res = [];
   for (const n of figures) {

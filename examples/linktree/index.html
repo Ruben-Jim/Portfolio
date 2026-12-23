@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Link Tree Examples — CodeWithRuben</title>
-<meta name="description" content="See three real Link Tree tiers — $99, $149, and $199 — branded for local Fresno businesses. Book yours with CodeWithRuben." data-price-template="See three real Link Tree tiers — {pkg_linktree}, $149, and {pkg_linktree_max} — branded for local Fresno businesses. Book yours with CodeWithRuben." data-price-attr="content">
+<meta name="description" content="See three real Link Tree tiers — $17/mo, $25/mo, and $35/mo, no setup fee — branded for local Fresno businesses. Book yours with CodeWithRuben." data-price-template="See three real Link Tree tiers — {pkg_linktree}, {pkg_linktree_mid}, and {pkg_linktree_max}, no setup fee — branded for local Fresno businesses. Book yours with CodeWithRuben." data-price-attr="content">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -179,13 +179,13 @@ body.in-frame .live-demo{display:none}
 </div>
 
 <div class="tier-nav">
-  <button class="tier-btn active" id="btn-99" onclick="showTier(99)" data-price-template="{pkg_linktree} — Foundation">$99 — Foundation</button>
-  <button class="tier-btn" id="btn-149" onclick="showTier(149)">$149 &mdash; Enhanced</button>
-  <button class="tier-btn" id="btn-199" onclick="showTier(199)" data-price-template="{pkg_linktree_max}+ — Premium">$199+ — Premium</button>
+  <button class="tier-btn active" id="btn-99" onclick="showTier(99)" data-price-template="{pkg_linktree} — Foundation">$17/mo — Foundation</button>
+  <button class="tier-btn" id="btn-149" onclick="showTier(149)" data-price-template="{pkg_linktree_mid} — Enhanced">$25/mo — Enhanced</button>
+  <button class="tier-btn" id="btn-199" onclick="showTier(199)" data-price-template="{pkg_linktree_max} — Premium">$35/mo — Premium</button>
 </div>
 
 <div class="tier-banner">
-  <p class="tier-price" id="tier-desc"><strong data-price-template="{pkg_linktree} one-time.">$99 one-time.</strong> Custom domain, hours, embedded map, EN/ES toggle, 2 reviews, action links. Real trust-builders free tools don't give you.</p>
+  <p class="tier-price" id="tier-desc"><strong data-price-template="{pkg_linktree} or {pkg_linktree_year}/yr. No setup fee.">$17/mo or $168/yr. No setup fee.</strong> Custom domain, hours, embedded map, EN/ES toggle, 2 reviews, action links. Real trust-builders free tools don't give you.</p>
 </div>
 
 <div class="examples-wrap">
@@ -329,15 +329,15 @@ body.in-frame .live-demo{display:none}
 <div class="cta-band">
   <h2>Want one for your business?</h2>
   <p>Pick a tier, tell me your business, and I'll have your branded Link Tree ready in 3&ndash;5 days.</p>
-  <a href="/hire-me" class="cta-btn" target="_top" data-price-template="Start from {pkg_linktree} →">Start from $99 →</a>
+  <a href="/hire-me" class="cta-btn" target="_top" data-price-template="Start from {pkg_linktree} →">Start from $17/mo →</a>
 </div>
 
-<script src="/assets/js/care-pricing.js?v=sales1-20261202"></script>
+<script src="/assets/js/care-pricing.js?v=ltmonthly-20261222"></script>
 <script>
 const tierData = {
-  99: "<strong>{pkg_linktree} one-time.</strong> Custom domain, hours, embedded map, EN/ES toggle, 2 reviews, action links. Real trust-builders free tools don't give you.",
-  149: "<strong>$149 one-time.</strong> Everything in {pkg_linktree}, plus: owner intro, video, before/after slider, FAQ, live chat, no CodeWithRuben branding, better analytics.",
-  199: "<strong>{pkg_linktree_max}+ one-time.</strong> Everything in $149, plus: team bios, IG feed, video testimonial, full analytics dashboard. The + means custom add-ons are available."
+  99: "<strong>{pkg_linktree} or {pkg_linktree_year}/yr. No setup fee.</strong> Custom domain, hours, embedded map, EN/ES toggle, 2 reviews, action links. Real trust-builders free tools don't give you.",
+  149: "<strong>{pkg_linktree_mid} or {pkg_linktree_mid_year}/yr. No setup fee.</strong> Everything in Foundation, plus: owner intro, video, before/after slider, FAQ, live chat, no CodeWithRuben branding, better analytics.",
+  199: "<strong>{pkg_linktree_max} or {pkg_linktree_max_year}/yr. No setup fee.</strong> Everything in Enhanced, plus: team bios, IG feed, video testimonial, full analytics dashboard. Custom add-ons are available."
 };
 function showTier(tier){
   document.querySelectorAll('.tier-btn').forEach(function(b){b.classList.remove('active','gold')});

@@ -263,8 +263,10 @@
   // in step with the package bullets in llms.txt and the Services page.
   // sync-prices: begin defaults
   var PACKAGES = [
-    { id: 'linktree', name: 'Link Tree', price: 99, max: 199, projectType: 'web', offerable: true,
-      summary: 'a branded link-in-bio page with your logo, links, and social icons' },
+    // Monthly, no setup fee. price/mid/max = Foundation/Enhanced/Premium per month;
+    // yearly/midYearly/maxYearly = the same tiers paid yearly.
+    { id: 'linktree', name: 'Link Tree', price: 17, mid: 25, max: 35, yearly: 168, midYearly: 264, maxYearly: 384, monthly: true, projectType: 'web', offerable: false,
+      summary: 'a branded link-in-bio page with your logo, links, and social icons, billed monthly with no setup fee' },
     { id: 'starter-page', name: 'Starter Package', price: 499, projectType: 'web', offerable: true,
       summary: 'one page plus an owner admin for quotes, messages, and jobs, in English and Spanish, and a branded Link Tree' },
     { id: 'website', name: 'Business Package', price: 999, projectType: 'web', offerable: true,
@@ -287,9 +289,18 @@
     return null;
   }
 
+  // A monthly package's six numbers (see Link Tree above).
+  var MONTHLY_FIELDS = ['price', 'mid', 'max', 'yearly', 'midYearly', 'maxYearly'];
+
   // The prices the code (and so every typed copy in the files) ships with.
   var DEFAULT_PRICES = {};
   PACKAGES.forEach(function (p) {
+    if (p.monthly) {
+      var d = { monthly: true };
+      MONTHLY_FIELDS.forEach(function (f) { d[f] = p[f]; });
+      DEFAULT_PRICES[p.id] = d;
+      return;
+    }
     DEFAULT_PRICES[p.id] = p.max ? { price: p.price, max: p.max } : { price: p.price };
   });
 
@@ -309,6 +320,20 @@
     PACKAGES.forEach(function (p) {
       var d = DEFAULT_PRICES[p.id];
       var o = (raw && raw[p.id]) || {};
+      if (p.monthly) {
+        // Only a row saved by the monthly admin counts (it carries `monthly`); an
+        // older one-time { price, max } is ignored, so the code defaults show.
+        var saved = o.monthly != null;
+        var row = { monthly: 0 };
+        MONTHLY_FIELDS.forEach(function (f) {
+          var n = Math.round(wholeDollars(f === 'price' ? o.monthly : o[f]));
+          row[f] = saved && n >= 1 ? n : d[f];
+        });
+        // `price` too: the leads Cloud Function reads it as the lead's value.
+        row.monthly = row.price;
+        out[p.id] = row;
+        return;
+      }
       var price = Math.round(wholeDollars(o.price));
       if (!(price >= 1)) price = d.price;
       var row = { price: price };
@@ -325,6 +350,10 @@
   function applyPackagePrices(raw) {
     var clean = normalizePrices(raw);
     PACKAGES.forEach(function (p) {
+      if (p.monthly) {
+        MONTHLY_FIELDS.forEach(function (f) { p[f] = clean[p.id][f]; });
+        return;
+      }
       p.price = clean[p.id].price;
       if (clean[p.id].max) p.max = clean[p.id].max;
       else delete p.max;
@@ -336,6 +365,21 @@
     var errors = [];
     PACKAGES.forEach(function (p) {
       var row = (prices && prices[p.id]) || {};
+      if (p.monthly) {
+        var tier = { monthly: 'Foundation monthly', mid: 'Enhanced monthly', max: 'Premium monthly',
+          yearly: 'Foundation yearly', midYearly: 'Enhanced yearly', maxYearly: 'Premium yearly' };
+        var bad = Object.keys(tier).filter(function (f) {
+          var n = wholeDollars(row[f]);
+          return !(n >= 1) || n !== Math.round(n);
+        });
+        if (bad.length) {
+          errors.push(p.name + ': ' + bad.map(function (f) { return tier[f]; }).join(', ') + ' must be whole dollars, at least $1.');
+          return;
+        }
+        var m = wholeDollars(row.monthly), mid = wholeDollars(row.mid), max = wholeDollars(row.max);
+        if (!(m < mid && mid < max)) errors.push(p.name + ': monthly prices must go up from Foundation to Enhanced to Premium.');
+        return;
+      }
       var price = wholeDollars(row.price);
       if (!(price >= 1)) {
         errors.push(p.name + ': the price must be at least $1.');
@@ -380,6 +424,7 @@
   function filesBehind() {
     return PACKAGES.filter(function (p) {
       var d = DEFAULT_PRICES[p.id];
+      if (p.monthly) return MONTHLY_FIELDS.some(function (f) { return d[f] !== p[f]; });
       return d.price !== p.price || (d.max || 0) !== (p.max || 0);
     }).map(function (p) {
       var d = DEFAULT_PRICES[p.id];
@@ -397,6 +442,25 @@
     var from = Infinity;
     PACKAGES.forEach(function (p) {
       var key = 'pkg_' + p.id.replace(/-/g, '_');
+      if (p.monthly) {
+        // "<price>/mo" for English text; the _n forms are bare amounts for "/mes" in Spanish.
+        var perYearMonth = function (n) { return money(Math.round(n / 12)); };
+        out[key] = money(p.price) + '/mo';
+        out[key + '_n'] = money(p.price);
+        out[key + '_range'] = regularLabel(p);
+        out[key + '_range_n'] = money(p.price) + '–' + money(p.max);
+        out[key + '_mid'] = money(p.mid) + '/mo';
+        out[key + '_mid_n'] = money(p.mid);
+        out[key + '_max'] = money(p.max) + '/mo';
+        out[key + '_max_n'] = money(p.max);
+        out[key + '_year'] = money(p.yearly);
+        out[key + '_mid_year'] = money(p.midYearly);
+        out[key + '_max_year'] = money(p.maxYearly);
+        out[key + '_year_mo'] = perYearMonth(p.yearly);
+        out[key + '_mid_year_mo'] = perYearMonth(p.midYearly);
+        out[key + '_max_year_mo'] = perYearMonth(p.maxYearly);
+        return;
+      }
       out[key] = money(p.price);
       out[key + '_k'] = moneyK(p.price);
       out[key + '_range'] = regularLabel(p);
@@ -469,6 +533,7 @@
   }
 
   function regularLabel(p) {
+    if (p.monthly) return money(p.price) + (p.max ? '–' + money(p.max) : '') + '/mo';
     return p.max ? money(p.price) + '–' + money(p.max) : money(p.price);
   }
 
@@ -536,6 +601,10 @@
   function priceHtml(id, lang, noBadge) {
     var p = packageById(id);
     if (!p) return '';
+    if (p.monthly) {
+      return money(p.price) + (p.max ? '–' + money(p.max) : '') +
+        '<span class="enterprise-price-per">' + (lang === 'es' ? '/mes' : '/mo') + '</span>';
+    }
     var offer = activeOffer(id);
     if (!offer) return regularLabel(p);
     var limit = offerLimitText(offer, lang);
@@ -568,6 +637,66 @@
     banner.hidden = false;
   }
 
+  /**
+   * Services "Already a client?" picker: what an upgrade costs at today's prices
+   * (sale included) = the new package's price − the current package's price.
+   * Ladder order decides which "I want" choices make sense for each "I have".
+   */
+  var UPGRADE_LADDER = ['starter-page', 'website', 'growth'];
+  var UPGRADE_NAME_KEYS = { 'starter-page': 'services.cmp_col_starter', website: 'services.cmp_col_business', growth: 'services.cmp_col_growth' };
+
+  function upgradeName(id) {
+    var t = typeof window.cwrT === 'function' ? window.cwrT(UPGRADE_NAME_KEYS[id]) : '';
+    return t || (packageById(id) || {}).name || id;
+  }
+
+  function setChip(btn, on) {
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    btn.classList.toggle('is-on', on);
+  }
+
+  function applyUpgradePicker() {
+    if (typeof document.getElementById !== 'function') return;
+    var root = document.getElementById('sp-upgrade');
+    if (!root) return;
+    var fromBtns = root.querySelectorAll('[data-up-from]');
+    var toBtns = root.querySelectorAll('[data-up-to]');
+    var from = root.getAttribute('data-from') || 'starter-page';
+    var to = root.getAttribute('data-to') || 'growth';
+    var fromRank = UPGRADE_LADDER.indexOf(from);
+    // "I want" must be above "I have"; jump to the next step up when it isn't.
+    if (UPGRADE_LADDER.indexOf(to) <= fromRank) to = UPGRADE_LADDER[fromRank + 1];
+    root.setAttribute('data-from', from);
+    root.setAttribute('data-to', to);
+    fromBtns.forEach(function (b) { setChip(b, b.getAttribute('data-up-from') === from); });
+    toBtns.forEach(function (b) {
+      var id = b.getAttribute('data-up-to');
+      var allowed = UPGRADE_LADDER.indexOf(id) > fromRank;
+      b.hidden = !allowed;
+      setChip(b, allowed && id === to);
+    });
+    var have = packagePrice(from);
+    var want = packagePrice(to);
+    var priceEl = document.getElementById('sp-upgrade-price');
+    var mathEl = document.getElementById('sp-upgrade-math');
+    if (priceEl) priceEl.textContent = money(Math.max(0, want - have));
+    if (mathEl) mathEl.textContent = upgradeName(to) + ' ' + money(want) + ' \u2212 ' + upgradeName(from) + ' ' + money(have);
+  }
+
+  function bindUpgradePicker() {
+    if (typeof document.getElementById !== 'function') return;
+    var root = document.getElementById('sp-upgrade');
+    if (!root || root.getAttribute('data-bound') === '1') return;
+    root.setAttribute('data-bound', '1');
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-up-from], [data-up-to]');
+      if (!btn) return;
+      if (btn.hasAttribute('data-up-from')) root.setAttribute('data-from', btn.getAttribute('data-up-from'));
+      else root.setAttribute('data-to', btn.getAttribute('data-up-to'));
+      applyUpgradePicker();
+    });
+  }
+
   function applyPackagesToPage() {
     if (typeof document === 'undefined') return;
     var lang = typeof window.cwrGetLang === 'function' ? window.cwrGetLang() : 'en';
@@ -577,6 +706,8 @@
       el.classList.toggle('has-package-offer', !!activeOffer(id));
     });
     applyOfferBanner(lang);
+    bindUpgradePicker();
+    applyUpgradePicker();
     // Typed copies marked with a template: "Starter Package ({pkg_starter_page}) demo".
     // data-price-attr names an attribute to fill instead of the text (meta tags).
     // Custom dropdowns are skipped: their owners rebuild options and label from

@@ -23,7 +23,7 @@ const M = require("./lead-match");
 // live price, edited in the admin Pricing tab, is read from
 // /agencyPricing/packagePrices for each inquiry.
 const PACKAGES = {
-  linktree: { name: "Link Tree", price: 99, projectType: "web" },
+  linktree: { name: "Link Tree", price: 17, projectType: "web" },
   "starter-page": { name: "Starter Package", price: 499, projectType: "web" },
   website: { name: "Business Package", price: 999, projectType: "web" },
   starter: { name: "Website + App (retired)", price: 1500, projectType: "both" },

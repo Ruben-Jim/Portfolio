@@ -113,7 +113,7 @@ ok(body().includes('Business Package — $499 (normally $999): 1–3 pages, live
   'package line shows price + what is included (with the live offer price)');
 ok(store['outreach-linktree'].checked === true && store['outreach-linktree-wrap'].hidden === false,
   'Link Tree checkbox shown and checked on a no-website script');
-ok(body().includes('Not ready for a full site? Our Link Tree package runs $99–$199, with your first month of care included. Example: rubenjimenez.dev/link-in-bio'),
+ok(body().includes('Not ready for a full site? Our Link Tree package runs $17–$35/mo, with no setup fee. Example: rubenjimenez.dev/link-in-bio'),
   'Link Tree line uses the agreed wording + example link');
 ok(!/\[(package line|link tree line)\]/.test(body()), 'no block tokens left in the message');
 
@@ -142,7 +142,8 @@ ok(!/\n{3,}/.test(body()) && !/\s$/.test(body()), 'no leftover blank lines when 
 store['outreach-var-package'].value = 'linktree';
 store['outreach-var-package'].change();
 ok(store['outreach-linktree-wrap'].hidden === true, 'Link Tree checkbox hidden when Link Tree is the package');
-ok(body().includes('Link Tree — $99–$199: a branded link-in-bio page'), 'package line follows the picker');
+ok(body().includes('Link Tree — $17–$35/mo: a branded link-in-bio page') && !/Link Tree[^\n]*first month of care/.test(body()),
+  'package line follows the picker (monthly Link Tree: no "first month of care")');
 
 // Offer-first: unavailable without an offer, then live once one exists.
 store['outreach-var-package'].value = 'growth';

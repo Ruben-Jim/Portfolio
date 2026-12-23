@@ -24,7 +24,7 @@
       id: 'link-tree',
       name: 'Link Tree',
       // {pkg_*}: fill with PackagePricing.fill() wherever this is shown.
-      price: '{pkg_linktree}+',
+      price: '{pkg_linktree_range}',
       industries: ['lawn', 'landscaping', 'home-service', 'barber', 'salon', 'beauty', 'ecommerce', 'retail', 'shop'],
       description: 'Branded Instagram/TikTok bio link page with stacked action links and social icons.'
     },
@@ -2023,9 +2023,33 @@
     if (!table || !PP) return;
     // Pricing-page packages first (Link Tree, Starter, Business, Premium), then
     // the ones that never show on the pricing page (scoped builds, retired).
-    var onPage = PP.PACKAGES.filter(function (p) { return p.offerable && !p.retired; });
-    var offPage = PP.PACKAGES.filter(function (p) { return !p.offerable || p.retired; });
+    var onPage = PP.PACKAGES.filter(function (p) { return (p.offerable || p.monthly) && !p.retired; });
+    var offPage = PP.PACKAGES.filter(function (p) { return !(p.offerable || p.monthly) || p.retired; });
+    // Monthly package (Link Tree): three tiers, each with a monthly and a yearly price.
+    var monthlyRowHtml = function (p) {
+      var tiers = [['Foundation', 'monthly', 'price', 'yearly'], ['Enhanced', 'mid', 'mid', 'midYearly'], ['Premium', 'max', 'max', 'maxYearly']];
+      var input = function (field, value, label) {
+        return '<input class="form-input" type="number" min="1" step="1" data-field="' + field + '" value="' + (value || '') +
+          '" aria-label="' + esc(p.name + ' ' + label) + '">';
+      };
+      return (
+        '<div class="package-offers-row package-offers-row--monthly" data-package="' + esc(p.id) + '" data-monthly="1">' +
+        '<div class="package-offers-name">' + esc(p.name) + '<span class="package-offers-sub">Monthly · no setup fee</span></div>' +
+        '<div class="package-offers-tiers">' +
+          tiers.map(function (t) {
+            return '<div class="package-offers-tier">' +
+              '<span class="package-offers-tier-name">' + t[0] + '</span>' +
+              '<label class="package-offers-field"><span>Monthly $</span>' + input(t[1], p[t[2]], t[0] + ' monthly price') + '</label>' +
+              '<label class="package-offers-field"><span>Yearly $</span>' + input(t[3], p[t[3]], t[0] + ' yearly price') + '</label>' +
+              '</div>';
+          }).join('') +
+        '</div>' +
+        '<div class="package-offers-na">Monthly plan · no limited-time offer. The Services card shows Foundation–Premium per month.</div>' +
+        '</div>'
+      );
+    };
     var rowHtml = function (p) {
+      if (p.monthly) return monthlyRowHtml(p);
       var range = !!PP.DEFAULT_PRICES[p.id].max;
       var head =
         '<div class="package-offers-name">' + esc(p.name) + '</div>' +
@@ -2088,6 +2112,11 @@
     document.querySelectorAll('#package-offers-table [data-package]').forEach(function (tr) {
       var id = tr.getAttribute('data-package');
       var get = function (f) { return tr.querySelector('[data-field="' + f + '"]'); };
+      if (tr.getAttribute('data-monthly') === '1') {
+        prices[id] = {};
+        ['monthly', 'mid', 'max', 'yearly', 'midYearly', 'maxYearly'].forEach(function (f) { prices[id][f] = get(f).value; });
+        return;
+      }
       prices[id] = { price: get('regular').value };
       if (get('regularMax')) prices[id].max = get('regularMax').value;
       if (!get('enabled')) return;

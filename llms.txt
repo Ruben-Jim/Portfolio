@@ -26,7 +26,7 @@ Every package is fixed-price and includes one month of a care plan.
 - **Premium Package — $1,500** (3–4 weeks): everything in Business Package, plus iOS and Android apps for you and the crew, app store setup, alerts on new inquiries, and an admin that runs leads, jobs, money and team. Calendar, crew and job workflow, Stripe, PDFs, Tap to Pay, crew hours, before/after approval.
 - **Business Platform — $6,000–$12,000** (scoped after discovery): website plus mobile app for field crews. Role-based staff logins (owner vs. worker), one shared app for customers and crew, custom field-ops scope.
 - **Studio Build — $15,000–$40,000** (custom scope): full field-service operations platform. Quote → estimate → job → invoice pipeline, recurring billing, multi-location, tax regions, tips, promo codes, back-office automation.
-- **Link Tree — $99–$199** (~3–5 days, standalone): one branded link-in-bio page for Instagram/TikTok with avatar, bio, stacked action links and social icons. No full website required.
+- **Link Tree — $17–$35/mo** (~3–5 days, standalone, monthly with no setup fee; three tiers, Foundation, Enhanced and Premium, each less per month when paid yearly): one branded link-in-bio page for Instagram/TikTok with avatar, bio, stacked action links and social icons. No full website required.
 
 ## Care plans (billed after the included first month)
 

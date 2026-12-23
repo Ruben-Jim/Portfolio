@@ -377,6 +377,8 @@
         ' (normally ' + PP.regularLabel(p) + ')' + (limit ? ' ' + limit : '') +
         '. First month of care included.';
     }
+    // A monthly package (Link Tree) has no setup price, so no "first month of care".
+    if (p.monthly) return p.name + ' — ' + PP.regularLabel(p) + (p.summary ? ': ' + p.summary : '') + '.';
     var offer = selectedOffer();
     var price = offer ? money(offer.price) + ' (normally ' + PP.regularLabel(p) + ')' : PP.regularLabel(p);
     return p.summary
@@ -391,7 +393,7 @@
     var phrase = PP.packagePhrase('linktree');
     if (!phrase) return '';
     return 'Not ready for a full site? ' + phrase.charAt(0).toUpperCase() + phrase.slice(1) +
-      ', with your first month of care included. Example: ' + LINK_TREE_EXAMPLE;
+      ', with no setup fee. Example: ' + LINK_TREE_EXAMPLE;
   }
 
   function templateHas(token) {

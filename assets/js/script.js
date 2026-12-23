@@ -8147,18 +8147,19 @@ var PRICING_PACKAGE_STATIC_EXAMPLES = {
       id: 'static-linktree-99',
       title: 'Ruiz Lawn Care',
       exampleHint: '{pkg_linktree} · Foundation',
+      // Monthly tiers: {pkg_linktree_mid} / {pkg_linktree_max} come from the admin Pricing tab.
       exampleUrl: '/assets/templates/client-linktree/99/index.html'
     },
     {
       id: 'static-linktree-149',
       title: 'Central Fades Barbershop',
-      exampleHint: '$149 · Enhanced',
+      exampleHint: '{pkg_linktree_mid} · Enhanced',
       exampleUrl: '/assets/templates/client-linktree/149/index.html'
     },
     {
       id: 'static-linktree-199',
       title: 'ProCleaning Seattle',
-      exampleHint: '{pkg_linktree_max}+ · Premium',
+      exampleHint: '{pkg_linktree_max} · Premium',
       exampleUrl: '/assets/templates/client-linktree/199/index.html'
     },
     {
@@ -9876,8 +9877,8 @@ var HIRE_ME_PACKAGES = {
   linktree: {
     id: 'linktree',
     pill: 'Link Tree',
-    price: '{pkg_linktree} – {pkg_linktree_max}',
-    bannerNote: 'Branded bio link · ~3–5 days · One revision round · Hosting setup help',
+    price: '{pkg_linktree_range}',
+    bannerNote: 'Branded bio link · Monthly, no setup fee · Ready in about 3–5 days',
     heroLabel: 'Link Tree package',
     heroTitle: 'Your one link for',
     heroTitleAccent: 'Instagram & TikTok',
@@ -19593,7 +19594,9 @@ window.addEventListener('load', function() {
       var limit = offer ? PP.offerLimitText(offer, 'en') : '';
       businessDocAddonsList.appendChild(createAddonCardEl({
         name: PP.withPackageWord(p.name),
-        description: offer
+        description: p.monthly
+          ? 'Monthly plan, no setup fee: ' + PP.regularLabel(p) + ' by tier, or less per month paid yearly.'
+          : offer
           ? 'Limited-time offer' + (limit ? ' — ' + limit : '') + '. Normally ' + PP.regularLabel(p) + '. First month of care included.'
           : 'Fixed-price setup package. First month of care included.',
         priceOptions: [{ label: '', amount: PP.packagePrice(p.id) }],
@@ -26795,7 +26798,7 @@ function initHomeLandingEaseIn(homeArticle) {
     },
     {
       el: homeArticle.querySelector('.cwr-landing-band--dark'),
-      items: '.cwr-landing-band-header, .cwr-landing-step',
+      items: '.cwr-landing-band-header',
       stagger: 85
     },
     {
@@ -26816,6 +26819,14 @@ function initHomeLandingEaseIn(homeArticle) {
     observeEaseInSection(band.el);
   });
 }
+
+// Home "How it works" before/after slider: the range's value (0–100) drives --v,
+// which the CSS turns into the split line and the clip on the "after" image.
+document.addEventListener('input', function (e) {
+  var range = e.target;
+  if (!range || !range.classList || !range.classList.contains('cwr-ba-range')) return;
+  range.parentElement.style.setProperty('--v', range.value);
+});
 
 function initAboutEaseIn(aboutArticle) {
   var sections = [
