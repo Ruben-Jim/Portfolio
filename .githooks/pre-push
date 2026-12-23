@@ -1,3 +1,21 @@
 #!/bin/sh
 # Pre-push gate — see scripts/preflight.mjs
+# Editors (Cursor's Git button) push with a bare PATH that has no node on it,
+# so look in the usual places too: nvm's default first, then Homebrew/system.
+if ! command -v node >/dev/null 2>&1; then
+  NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  if [ -s "$NVM_DIR/nvm.sh" ]; then
+    . "$NVM_DIR/nvm.sh" >/dev/null 2>&1
+    nvm use default >/dev/null 2>&1
+  fi
+fi
+if ! command -v node >/dev/null 2>&1; then
+  for dir in "$HOME"/.nvm/versions/node/*/bin /opt/homebrew/bin /usr/local/bin; do
+    [ -x "$dir/node" ] && PATH="$dir:$PATH" && break
+  done
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: node not found. Push from a terminal, or install Node." >&2
+  exit 1
+fi
 exec node "$(git rev-parse --show-toplevel)/scripts/preflight.mjs"
